@@ -1,0 +1,57 @@
+/* Visual do Sidebar legado, adaptado para o bloco BEM e o layout atual. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--largura-sidebar);
+  background-color: #070d1b;
+  color: #94a3b8;
+  border-right: 1px solid #1e293b;
+  --cor-menu-texto: #94a3b8;
+  --cor-menu-titulo: #94a3b8;
+  --cor-menu-hover: #1e293b;
+  --cor-menu-ativo: #0f766e;
+  --cor-menu-texto-ativo: #fff;
+}
+.sidebar__marca {
+  height: 72px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+.sidebar__navegacao {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sidebar__rodape {
+  padding: 12px;
+  font-size: 11px;
+  text-align: center;
+  border-top: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+/* Em telas pequenas o menu permanece visível, acima do conteúdo, sem sobreposição. */
+@media (max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+  }
+  .sidebar__navegacao {
+    flex: none;
+    max-height: 36vh;
+    min-height: 120px;
+  }
+}

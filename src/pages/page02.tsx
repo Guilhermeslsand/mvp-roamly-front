@@ -2,7 +2,7 @@
 // Import: Traz o arquivo de estilo CSS para página.
 import '../components/Card/Card.css';
 import '../components/Grid/Grid.css';
-import '../styles/botoes.css';
+
 
 // Funcao do componente :Função que representa a página inicial do aplicativopara mudar de tela.
 export function Page02({ onMudarTela }: { onMudarTela: (tela: number) => void }) {

@@ -1,0 +1,19 @@
+.grupo-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.grupo-nav__titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-menu-titulo, var(--cor-texto-secundario));
+  padding-left: 8px;
+  font-weight: 700;
+}
+.grupo-nav__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

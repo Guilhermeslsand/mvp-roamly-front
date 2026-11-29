@@ -1,45 +1,38 @@
-/*Para as caixinhas, hoteis, voos, destinos e widgets*/
-
-/*estrutura basica de qualquer bloco visual do site*/
 .card {
-  background: #ffffff;           /*Cor de fundo branca para destacar o card*/
-  border-radius: 12px;           /*Arredonda as pontas do card*/
-  padding: 20px;                 /*Espacamento interno em todas as direcoes*/
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);    /*efeito de profundidade*/
-  border: 1px solid #e5e7eb;     /*Borda fina e cinza claro para delimitar o card*/
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
 }
-
-/*Efeito para cards interativos (hoteis ou voos em que pode clicar)*/
-.card-interactive {
-  cursor: pointer;               /*Muda o cursor para a "maozinha"*/
-  transition: transform 0.2s, box-shadow 0.2s;  /*Suaviza a animacao de movimento e sombra*/
+.card--elevado {
+  box-shadow: var(--sombra-md);
 }
-.card-interactive:hover {
-  transform: translateY(-3px);   /*Move o card levemente para cima ao passar o mouse*/
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);   /*Aumenta a sombra dando destaque ao card*/
+.card--selecionado {
+  border-color: var(--cor-primaria-escura);
 }
-
-/*Cabecalho interno do card (titulo de um lado e botao do outro)*/
-.card-header {
-  display: flex;                    /*Coloca os itens internos lado a lado*/
-  justify-content: space-between;   /*Joga um item totalmente para a esquerda e outro para a direita*/
-  align-items: center;              /*Alinha os itens verticalmente ao centro */
-  margin-bottom: 12px;              /*Da um respiro (espaco) abaixo do cabecalho*/
-}
-
-/*Estilo base para os pequenos emblemas ou etiquetas nas telas*/
-.badge {
-  display: inline-flex;
+.card__cabecalho,
+.card__rodape {
+  display: flex;
+  gap: 12px;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
+}
+.card__corpo {
+  display: grid;
+  gap: 12px;
 }
 
-/*Variação de sucesso (selos verdes de compatibilidade ou "Adicionado")*/
-.badge-success {
-  background-color: #d1fae5;              /*Fundo verde bem claro*/
-  color: #065f46;                         /*Texto verde escuro*/
+/* Adaptação do cartão a telas pequenas. */
+@media (max-width: 480px) {
+  .card {
+    padding: 14px;
+  }
+}
+
+.card--sem-espacamento {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
 }

@@ -1,61 +1,93 @@
-/*Para inputs, labels e selects das telas de dados e pagamento*/
-
-/*empilha a etiqueta (label) em cima do campo (input)*/
-.form-group {
-  display: flex;                 /*Habilita o modelo flexbox*/
-  flex-direction: column;        /*Organiza os elementos de cima para baixo em coluna*/
-  gap: 6px;                      /*Espaco entre a label e o input*/
-  margin-bottom: 16px;           /*Espaco vazio abaixo de cada campo do formulario*/
-}
-
-/*Etiqueta/Nome do campo ("Nome Completo", "Data de Ida")*/
-.form-label {
-  font-size: 13px;               /*Tamanho pequeno e legivel para o texto da label*/
-  font-weight: 600;              /*Deixa o texto semi-negrito*/
-  color: #4b5563;                /*Cor cinza escuro para nao ficar pesado visualmente*/
-}
-
-/*Campo de digitacao e seletores*/
-.form-input, 
-.form-select {
-  width: 100%;                   /*Faz o campo ocupar toda a largura disponivel da caixa*/
-  padding: 10px 14px;            /*Espacamento interno para o texto nao colar nas bordas*/
-  border: 1px solid #d1d5db;     /*Borda cinza padrao do campo*/
-  border-radius: 8px;            /*Arredonda os cantos do campo*/
-  font-size: 14px;               /*Tamanho da fonte digitada pelo usuario*/
-  outline: none;                 /*Remove a borda azul padrao feia do navegador ao focar*/
-  background-color: #ffffff;     /*Fundo branco dentro do campo*/
-  transition: border-color 0.2s, box-shadow 0.2s;   /*Suaviza a transicao quando o usuario clicar no campo*/
-}
-
-/*Efeito quando o usuario clica para digitar em um input ou select*/
-.form-input:focus, 
-.form-select:focus {
-  border-color: #0066ff;         /*Muda a cor da borda para azul ao focar*/
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);    /*Cria um brilho/sombra azul ao redor do campo*/
-}
-
-/*barra deslizante de preço*/
-.form-range {
+/* Estrutura semântica e responsiva de formulários. */
+.formulario {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  accent-color: #0d9488;                  /*Colore a bolinha e a barra deslizante com o tom do app*/
-  cursor: pointer;
+  min-width: 0;
+  container-type: inline-size;
 }
-
-/*alinhar caixas de seleção com texto ao lado*/
-.checkbox-group {
+.formulario--pequeno {
+  gap: 8px;
+}
+.formulario--medio {
+  gap: 16px;
+}
+.formulario--grande {
+  gap: 24px;
+}
+.formulario__grupo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.formulario__grupo > * {
+  min-width: 0;
+}
+.formulario__grupo--1-colunas {
+  grid-template-columns: minmax(0, 1fr);
+}
+.formulario__grupo--2-colunas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.formulario__grupo--3-colunas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.formulario__grupo--4-colunas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.formulario__secao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.formulario__titulo {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cor-texto, #1f2937);
+}
+.formulario__descricao {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cor-texto-secundario, #6b7280);
+}
+.formulario__acoes {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #4b5563;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
 }
-
-/*Ajustes da caixas de seleção*/
-.checkbox-group input[type="checkbox"] {
-  accent-color: #0d9488;                  /*Deixa o fundo da seleção ao clicar em verde-água*/
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
+.formulario__acoes--inicio {
+  justify-content: flex-start;
+}
+.formulario__acoes--centro {
+  justify-content: center;
+}
+.formulario__acoes--fim {
+  justify-content: flex-end;
+}
+.formulario__acoes--entre {
+  justify-content: space-between;
+}
+/* A largura do próprio formulário, inclusive dentro de um modal, define o layout. */
+@container (max-width: 650px) {
+  .formulario__grupo--3-colunas,
+  .formulario__grupo--4-colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 440px) {
+  .formulario__grupo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formulario__acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
