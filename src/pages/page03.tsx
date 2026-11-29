@@ -1,49 +1,66 @@
+import { useState } from 'react';
 import '../components/Card/Card.css';
 import '../components/Grid/Grid.css';
 import '../styles/botoes.css';
 
-
-// 1. Componente do Card de Preferência isolado
+// 1. Componente do Card de Preferência isolado com suporte a seleção visual
 const PreferenceCard = ({ 
-  icon, title, onMudarTela 
+  icon, title, isSelected, onClick 
 }: { 
-  icon: string, title: string, onMudarTela: (tela: number) => void 
+  icon: string, title: string, isSelected: boolean, onClick: () => void 
 }) => (
   <article 
     className="card" 
-    onClick={(e) => { e.preventDefault(); onMudarTela(4); }}
-    style={{ padding: '32px 16px', textAlign: 'center', cursor: 'pointer', border: '1px solid #e5e7eb', borderRadius: '8px' }}
+    onClick={(e) => { e.preventDefault(); onClick(); }}
+    style={{ 
+      padding: '32px 16px', 
+      textAlign: 'center', 
+      cursor: 'pointer', 
+      // Muda a borda e o fundo se estiver selecionado
+      border: isSelected ? '2px solid #0d9488' : '1px solid #e5e7eb', 
+      backgroundColor: isSelected ? '#f0fdfa' : '#ffffff',
+      borderRadius: '8px',
+      transition: 'all 0.2s ease-in-out'
+    }}
   >
     <div style={{ fontSize: '24px', marginBottom: '12px', color: '#9ca3af' }}>
       {icon}
     </div>
-    <a href="#" className="nav-link" style={{ textDecoration: 'none', color: '#111827', fontWeight: 500 }}>
+    <span className="nav-link" style={{ textDecoration: 'none', color: '#111827', fontWeight: 500 }}>
       {title}
-    </a>
+    </span>
   </article>
 );
 
 // 2. Componente Principal da Página
 export function Page03({ onMudarTela }: { onMudarTela: (tela: number) => void }) {
   
-  // Cada opção agora aponta para um número de tela diferente
+  // Estado para armazenar qual tela o usuário selecionou
+  const [telaSelecionada, setTelaSelecionada] = useState<number | null>(null);
+
+  // Mapeamento apontando para as páginas específicas criadas
   const preferences = [
-    { id: 1, icon: '☀️', title: 'Praia & Sol', telaDestino: 41 },
-    { id: 2, icon: '❄️', title: 'Neve & Frio', telaDestino: 42 },
-    { id: 3, icon: '🏢', title: 'Urbano & Cultura', telaDestino: 43 },
-    { id: 4, icon: '🧭', title: 'Trilhas & Aventura', telaDestino: 44 }
+    { id: 1, icon: '☀️', title: 'Praia & Sol', telaDestino: 41 }, // Representa page04PRAIA.tsx
+    { id: 2, icon: '❄️', title: 'Neve & Frio', telaDestino: 42 }, // Representa page04NEVE.tsx
+    { id: 3, icon: '🏢', title: 'Urbano & Cultura', telaDestino: 43 }, // Representa page04URBANO.tsx
+    { id: 4, icon: '🧭', title: 'Trilhas & Aventura', telaDestino: 44 } // Representa page04TRILHA.tsx
   ];
+
+  // Função que verifica a seleção ao clicar no botão "Avançar"
+  const handleAvancar = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (telaSelecionada !== null) {
+      onMudarTela(telaSelecionada);
+    } else {
+      alert("Por favor, selecione um estilo de viagem antes de avançar.");
+    }
+  };
 
   return (
     <div className="main-content">
       
       {/* Cabeçalho da Página */}
       <header className="topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 32px', backgroundColor: '#ffffff', borderBottom: '1px solid #e5e7eb' }}>
-        {/* Ações do Cabeçalho (próxima e anterior) */}
-        <div className="topbar-actions">
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(2); }} className="btn-nav" style={{ textDecoration: 'none' }}>Anterior ›</a>
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(4); }} className="btn-nav primary" style={{ textDecoration: 'none' }}>Próxima ›</a>
-        </div>
       </header>
 
       {/* Corpo Principal */}
@@ -65,14 +82,15 @@ export function Page03({ onMudarTela }: { onMudarTela: (tela: number) => void })
                 Estilo de Viagem Favorito
               </label>
               
-              {/* Grid renderizado com Map */}
+              {/* Grid de opções renderizadas dinamicamente */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
                 {preferences.map((pref) => (
                   <PreferenceCard 
                     key={pref.id}
                     icon={pref.icon}
                     title={pref.title}
-                    onMudarTela={onMudarTela}
+                    isSelected={telaSelecionada === pref.telaDestino}
+                    onClick={() => setTelaSelecionada(pref.telaDestino)}
                   />
                 ))}
               </div>
@@ -90,7 +108,7 @@ export function Page03({ onMudarTela }: { onMudarTela: (tela: number) => void })
               </button>
               
               <button 
-                onClick={(e) => { e.preventDefault(); onMudarTela(4); }} 
+                onClick={handleAvancar} 
                 className="btn-success" 
                 style={{ backgroundColor: '#0d9488', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '12px 24px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', textDecoration: 'none', display: 'inline-block' }}
               >

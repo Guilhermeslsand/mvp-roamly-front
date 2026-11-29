@@ -80,20 +80,7 @@ export function Page04PRAIA({ onMudarTela }: { onMudarTela: (tela: number) => vo
   return (
     <div className="main-content">
       
-      {/* Cabeçalho da página */}
-      <header className="topbar">
-        <div className="topbar__info">
-          <span className="screen-indicator">Tela 4 de 16</span>
-          <h1 className="topbar__title">4. Sugestões Destinos</h1>
-        </div>
-        
-        {/* Ações do Cabeçalho (próxima e anterior) */}
-        <div className="topbar-actions">
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(3); }} className="btn-nav" style={{ textDecoration: 'none' }}>Anterior ›</a>
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(5); }} className="btn-nav primary" style={{ textDecoration: 'none' }}>Próxima ›</a>
-        </div>
-      </header>
-
+      
       {/* Corpo Principal */}
       <main style={{ backgroundColor: '#f3f4f6', padding: '32px', minHeight: '100vh', fontFamily: 'sans-serif' }}>
         <section style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '40px', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.05)', maxWidth: '1000px', margin: '0 auto' }}>

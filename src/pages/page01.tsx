@@ -1,9 +1,14 @@
+
+// Import: Traz o arquivo de estilo CSS para página.
 import '../components/Hero/Hero.css';
+
+// Funcao do componente :Função que representa a página inicial do aplicativopara mudar de tela.
 export function Page01({ onMudarTela }: { onMudarTela: (tela: number) => void }) {
+  
   
   return (
 
-
+//Banner Central: Envolve o conteúdo principal da página
       <main className="content-body">
         
         {/* Banner Central */}
@@ -12,6 +17,7 @@ export function Page01({ onMudarTela }: { onMudarTela: (tela: number) => void })
           <h2 className="hero__title">Para onde você quer ir?</h2>
           <p className="hero__text">Descubra destinos incríveis, planeje roteiros personalizados e economize na sua próxima viagem.</p>
 
+// Barra de Pesquisa: Formulário para busca de destinos
           <form className="search-bar">
             <div className="search__field">
               <span className="search__label">ORIGEM</span>
@@ -38,7 +44,7 @@ export function Page01({ onMudarTela }: { onMudarTela: (tela: number) => void })
           </form>
         </section>
 
-        {/* Destinos Populares */}
+        {/*Nova seção: Destinos Populares */}
         <section className="destinations">
           <div className="destinations__header">
             <div>
@@ -48,12 +54,12 @@ export function Page01({ onMudarTela }: { onMudarTela: (tela: number) => void })
             <a href="#" className="destinations__link">Ver todos ›</a>
           </div>
 
+// Grid: Exibe os destinos populares em um layout de grade, delimitando cada destino em um card com o mesmo tamanho e estilo.
           <div className="grid-4">
             
             <article className="card card-interactive">
               <div className="card__image-container">
                 <span className="badge">Aventura</span>
-                {/* Lembre-se de ajustar o caminho da imagem conforme a pasta do projeto React */}
                 <img className="card__image" src="/imagens/Nepal.PNG" alt="Kathmandu, Nepal" />
               </div>
               <div className="card__content">

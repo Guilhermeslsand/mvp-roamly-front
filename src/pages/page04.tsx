@@ -8,16 +8,7 @@ export function Page04({ onMudarTela }: { onMudarTela: (tela: number) => void })
     <div className="main-content">
       {/* Cabeçalho da página */}
       <header className="topbar">
-        <div className="topbar__info">
-          <span className="screen-indicator">Tela 4 de 16</span>
-          <h1 className="topbar__title">4. Sugestões Destinos</h1>
-        </div>
         
-        {/* Ações do Cabeçalho (próxima e anterior) */}
-        <div className="topbar-actions">
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(3); }} className="btn-nav" style={{ textDecoration: 'none' }}>Anterior ›</a>
-          <a href="#" onClick={(e) => { e.preventDefault(); onMudarTela(5); }} className="btn-nav primary" style={{ textDecoration: 'none' }}>Próxima ›</a>
-        </div>
       </header>
 
       {/* Corpo Principal */}

@@ -1,14 +1,14 @@
+
+// Import: Traz o arquivo de estilo CSS para página.
 import '../components/Card/Card.css';
 import '../components/Grid/Grid.css';
 import '../styles/botoes.css';
 
-
+// Funcao do componente :Função que representa a página inicial do aplicativopara mudar de tela.
 export function Page02({ onMudarTela }: { onMudarTela: (tela: number) => void }) {
   return (
     <div className="app-layout">
-        
-
-        
+        //Banner Central: Envolve o conteúdo principal da página
         <main style={{ backgroundColor: '#f3f4f6', padding: '32px', minHeight: '100vh', fontFamily: 'sans-serif' }}>
             <section className="form-wrapper" style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '40px', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.05)', maxWidth: '900px', margin: '0 auto' }}>
                 
