@@ -1,0 +1,259 @@
+body:has(.passeios) {
+  margin: 0;
+}
+
+.layout-principal:has(.passeios) .header,
+.layout-principal:has(.passeios) .layout-principal__navegacao {
+  display: none;
+}
+
+.layout-principal:has(.passeios) .layout-principal__pagina {
+  min-height: 100vh;
+  padding: 12px 32px 32px;
+}
+
+.passeios {
+  min-height: 100vh;
+  color: #172033;
+}
+
+.passeios__barra {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.passeios__progresso,
+.passeios__navegacao {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.passeios__progresso {
+  min-width: 0;
+  font-size: 13px;
+}
+
+.passeios__progresso span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #e3f7f5;
+  color: #087e76;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.passeios__progresso strong {
+  overflow: hidden;
+  color: #202939;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passeios__navegacao button {
+  min-height: 32px;
+  padding: 0 13px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  white-space: nowrap;
+}
+
+.passeios__navegacao .passeios__proximo {
+  border-color: #0d9488;
+  background: #0d9488;
+  color: #fff;
+}
+
+.passeios__painel {
+  min-height: clamp(385px, calc(100vh - 210px), 510px);
+  margin-top: 56px;
+  padding: 24px 27px 28px;
+  border: 1px solid #eef1f4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.passeios__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.passeios__cabecalho h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.passeios__cabecalho p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.passeios__cabecalho > button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #0d9488;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passeios__cabecalho > button span {
+  margin-left: 3px;
+  font-size: 11px;
+  vertical-align: -1px;
+}
+
+.passeios__lista {
+  display: grid;
+  gap: 12px;
+}
+
+.passeios__card {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #dfe5eb;
+  border-radius: 9px;
+}
+
+.passeios__detalhes {
+  min-width: 0;
+}
+
+.passeios__detalhes h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.passeios__duracao {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.passeios__detalhes p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.passeios__acoes {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.passeios__acoes strong {
+  color: #0f766e;
+  font-size: 15px;
+}
+
+.passeios__acoes button {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #111827;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.passeios__acoes button.passeios__adicionado {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.passeios button:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .layout-principal:has(.passeios) .layout-principal__pagina {
+    min-height: auto;
+  }
+
+  .passeios {
+    min-height: auto;
+  }
+
+  .passeios__painel {
+    height: auto;
+    min-height: 298px;
+    margin: 8px 12px;
+  }
+
+  .passeios__card {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 460px) {
+  .passeios__barra {
+    padding: 0 7px;
+  }
+
+  .passeios__progresso,
+  .passeios__navegacao {
+    gap: 4px;
+  }
+
+  .passeios__painel {
+    padding: 10px;
+  }
+
+  .passeios__card {
+    gap: 6px;
+    padding: 7px 6px;
+  }
+
+  .passeios__detalhes h2 {
+    display: block;
+  }
+
+  .passeios__duracao {
+    display: inline-block;
+    margin-left: 4px;
+  }
+}

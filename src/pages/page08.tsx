@@ -1,8 +1,6 @@
 // Passeios.tsx
 import { useState } from 'react';
-import '../components/Card/Card.css';
-import '../components/Grid/Grid.css';
-
+import './Passeiosetours/Passeiosetours.css';
 
 const TOURS = [
   {
@@ -64,63 +62,73 @@ export function Passeios({
     onNext?.();
   };
 
+  const voltar = () => {
+    onMudarTela?.(7);
+    onNavigate?.(7);
+  };
+
   return (
-    <div className="container">
-      <div className="passeios-header flex items-start justify-between">
-        <div>
-          <h2 className="passeios-titulo text-xl font-bold">
-            8. Adicionar Passeios e Experiências
-          </h2>
-          <p className="passeios-subtitulo text-xs text-slate-500">
-            Personalize seu pacote adicionando tours guiados ao seu roteiro.
-          </p>
+    <section className="passeios">
+      <div className="passeios__barra">
+        <div className="passeios__progresso">
+          <span>Tela 8 de 16</span>
+          <strong>8. Passeios &amp; Tours</strong>
         </div>
-        <button
-          type="button"
-          onClick={irParaResumo}
-          className="btn btn-primary"
-        >
-          Ir para Resumo da Compra &gt;
-        </button>
+        <nav className="passeios__navegacao" aria-label="Navegação da etapa">
+          <button type="button" onClick={voltar}>
+            <span aria-hidden="true">←</span> Anterior
+          </button>
+          <button
+            type="button"
+            className="passeios__proximo"
+            onClick={irParaResumo}
+          >
+            Próxima <span aria-hidden="true">→</span>
+          </button>
+        </nav>
       </div>
 
-      <div className="passeios-lista mt-5 space-y-3">
-        {TOURS.map((t) => {
-          const isAdded = added.includes(t.id);
-          return (
-            <article
-              key={t.id}
-              className="passeio-card flex items-center justify-between rounded-2xl border border-slate-200 px-5 py-4"
-            >
-              <div>
-                <h3 className="passeio-titulo flex items-center gap-2 font-bold">
-                  {t.title}
-                  <span className="passeio-duracao rounded bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                    {t.duration}
-                  </span>
-                </h3>
-                <p className="passeio-descricao mt-1 text-xs text-slate-500">
-                  {t.description}
-                </p>
-              </div>
+      <section className="passeios__painel" aria-labelledby="titulo-passeios">
+        <header className="passeios__cabecalho">
+          <div>
+            <h1 id="titulo-passeios">8. Adicionar Passeios e Experiências</h1>
+            <p>Personalize seu pacote adicionando tours guiados ao seu roteiro.</p>
+          </div>
+          <button type="button" onClick={irParaResumo}>
+            Ir para Resumo da Compra <span aria-hidden="true">›</span>
+          </button>
+        </header>
 
-              <div className="passeio-acoes ml-6 flex shrink-0 flex-col items-end gap-1.5">
-                <p className="passeio-preco text-base font-bold text-teal-800">
-                  {brl(t.price)}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => toggle(t.id)}
-                  className={`btn ${isAdded ? 'btn-success' : 'btn-secondary'}`}
-                >
-                  {isAdded ? '✓ Adicionado' : '+ Incluir no Pacote'}
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
+        <div className="passeios__lista">
+          {TOURS.map((tour) => {
+            const isAdded = added.includes(tour.id);
+
+            return (
+              <article className="passeios__card" key={tour.id}>
+                <div className="passeios__detalhes">
+                  <h2>
+                    {tour.title}
+                    <span className="passeios__duracao">{tour.duration}</span>
+                  </h2>
+                  <p>{tour.description}</p>
+                </div>
+                <div className="passeios__acoes">
+                  <strong>{brl(tour.price)}</strong>
+                  <button
+                    type="button"
+                    aria-pressed={isAdded}
+                    className={isAdded ? 'passeios__adicionado' : ''}
+                    onClick={() => toggle(tour.id)}
+                  >
+                    {isAdded ? '✓ Adicionado' : '+ Incluir no Pacote'}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </section>
   );
 }
 

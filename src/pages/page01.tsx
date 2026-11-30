@@ -1,5 +1,5 @@
 import '../components/Hero/Hero.css';
-export function Page01({ onMudarTela }: { onMudarTela: (tela: number) => void }) {
+export function Page01(_: { onMudarTela: (tela: number) => void }) {
   
   return (
 

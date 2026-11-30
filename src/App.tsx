@@ -9,8 +9,8 @@ import { Page04PRAIA } from './pages/page04PRAIA';
 import { Page04NEVE } from './pages/page04NEVE';
 import { Page04URBANO } from './pages/page04URBANO';
 import { Page04TRILHA } from './pages/page04TRILHA';
-import FlightSearchScreen from './pages/page05';
-import FlightCompareScreen from './pages/page06';
+import { PesquisaVoos } from './pages/PesquisaVoos/PesquisaVoos';
+import { CompararVoos} from './pages/CompararVoos/CompararVoos';
 import Hospedagem from './pages/page07';
 import Passeios from './pages/page08';
 import { Page09 } from './pages/page09';
@@ -64,11 +64,11 @@ function Rotas() {
         />
         <Route
           path={caminhos.voos}
-          element={<FlightSearchScreen onMudarTela={mudarTela} />}
+          element={<PesquisaVoos />}
         />
         <Route
           path={caminhos.compararVoos}
-          element={<FlightCompareScreen onMudarTela={mudarTela} />}
+          element={<CompararVoos onMudarTela={mudarTela} />}
         />
         <Route
           path={caminhos.hoteis}
