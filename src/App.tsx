@@ -5,16 +5,16 @@ import { Inicio } from './pages/Inicio/Inicio';
 import { DadosViagem } from './pages/DadosViagem/DadosViagem';
 import { Preferencias } from './pages/Preferencias/Preferencias';
 import { Destinos } from './pages/Destinos/Destinos';
-import FlightSearchScreen from './pages/page05';
-import FlightCompareScreen from './pages/page06';
+import { PesquisaVoos } from './pages/PesquisaVoos/PesquisaVoos';
+import { CompararVoos} from './pages/CompararVoos/CompararVoos';
 import Hospedagem from './pages/page07';
 import Passeios from './pages/page08';
-import { Page09 } from './pages/page09';
-import { Page10 } from './pages/page10';
-import { Page11 } from './pages/page11';
-import { Page12 } from './pages/page12';
+import { ResumoReserva } from './pages/Reserva/ResumoReserva/ResumoReserva';
+import { Confirmacao } from './pages/Reserva/Confirmação/Confirmacao';
 import { Financeiro } from './pages/Financeiro/Financeiro';
 import { MinhaConta } from './pages/MinhaConta/MinhaConta';
+import { Passageiros } from './pages/Reserva/Passageiros/Passageiros';
+import { Pagamento } from './pages/Reserva/Pagamento/Pagamento';
 
 function Rotas() {
   const navigate = useNavigate();
@@ -42,11 +42,11 @@ function Rotas() {
         <Route path={caminhos.destinosEstilo} element={<Destinos />} />
         <Route
           path={caminhos.voos}
-          element={<FlightSearchScreen onMudarTela={mudarTela} />}
+          element={<PesquisaVoos />}
         />
         <Route
           path={caminhos.compararVoos}
-          element={<FlightCompareScreen onMudarTela={mudarTela} />}
+          element={<CompararVoos onMudarTela={mudarTela} />}
         />
         <Route
           path={caminhos.hoteis}
@@ -56,22 +56,10 @@ function Rotas() {
           path={caminhos.passeios}
           element={<Passeios onMudarTela={mudarTela} />}
         />
-        <Route
-          path={caminhos.resumoReserva}
-          element={<Page09 onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.passageiros}
-          element={<Page10 onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.pagamento}
-          element={<Page11 onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.confirmacao}
-          element={<Page12 onMudarTela={mudarTela} />}
-        />
+        <Route path={caminhos.resumoReserva} element={<ResumoReserva/>} />
+        <Route path={caminhos.passageiros} element={<Passageiros />} />
+        <Route path={caminhos.pagamento} element={<Pagamento />} />
+        <Route path={caminhos.confirmacao} element={<Confirmacao />} />
         <Route path={caminhos.financeiro} element={<Financeiro />} />
         <Route path={caminhos.minhaConta} element={<MinhaConta />} />
         <Route
