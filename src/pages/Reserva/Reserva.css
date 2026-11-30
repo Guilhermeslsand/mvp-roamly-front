@@ -1,0 +1,169 @@
+/*css específico para páginas do bloco reserva */
+
+.btn-continuar-passageiros {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  background-color: #14b89a;
+  color: #06131a;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-continuar-passageiros:hover {
+  background-color: #10a388;
+}
+
+.btn-continuar-passageiros:active {
+  transform: scale(0.99);
+}
+
+.card.reserva-pagina__card.resumo-reserva__card {
+  max-width: none;
+  padding: 24px;
+  container-type: inline-size;
+}
+
+.resumo-reserva-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+@container (max-width: 760px) {
+  .resumo-reserva-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pagamento-pagina .cabecalho-pagina,
+.pagamento-pagina .cabecalho-pagina__identificacao {
+  justify-content: center;
+  text-align: center;
+}
+
+.pagamento-pagina__conteudo {
+  width: 100%;
+  max-width: 800px;
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.pagamento-pagina__conteudo > .card {
+  width: 100%;
+  margin: 0;
+}
+
+.metodos-pagamento {
+  width: 100%;
+}
+
+.metodos-pagamento .grupo-radio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pagamento-pagina__grupo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .pagamento-pagina__conteudo {
+    max-width: 100%;
+  }
+
+  .metodos-pagamento .grupo-radio,
+  .pagamento-pagina__grupo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.confirmacao-pagina .cabecalho-pagina,
+.confirmacao-pagina .cabecalho-pagina__identificacao {
+  justify-content: center;
+  text-align: center;
+}
+
+.confirmacao-pagina__acao {
+  display: flex;
+  justify-content: center;
+}
+
+.card.reserva-pagina__card {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.confirmacao-pagina__card {
+  text-align: left;
+}
+
+.confirmacao-pagina__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confirmacao-pagina__linha--codigo {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.confirmacao-pagina__linha--passageiro {
+  margin-bottom: 12px;
+}
+
+.confirmacao-pagina__rotulo {
+  color: #4b5563;
+}
+
+.confirmacao-pagina__codigo {
+  color: #0d9488;
+  font-weight: 700;
+}
+
+.confirmacao-pagina__valor {
+  font-weight: 600;
+}
+
+.passageiros__cartao--titular {
+  margin-bottom: 0;
+}
+
+.passageiros__cartao--secundario {
+  margin-bottom: 0;
+}
+
+.passageiros__secao--titular .formulario__titulo {
+  color: #0d9488;
+}
+
+.passageiros__secao--secundario .formulario__titulo {
+  color: #4b5563;
+}
+
+@media (max-width: 600px) {
+  .passageiros__grupo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card.reserva-pagina__card {
+    padding: 20px;
+  }
+}
