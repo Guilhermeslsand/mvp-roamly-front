@@ -1,18 +1,10 @@
 import { HashRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { LayoutPrincipal } from './layouts/LayoutPrincipal/LayoutPrincipal';
 import { caminhos, itensNavegacao } from './constantes/navegacao';
-import { Page01 } from './pages/page01';
-import { Page02 } from './pages/page02';
-import { Page03 } from './pages/page03';
-import { Page04PRAIA } from './pages/page04PRAIA';
-import { Page04NEVE } from './pages/page04NEVE';
-import { Page04URBANO } from './pages/page04URBANO';
-import { Page04TRILHA } from './pages/page04TRILHA';
-import { Page04 } from './pages/page04';
-import { Page04PRAIA } from './pages/page04PRAIA';
-import { Page04NEVE } from './pages/page04NEVE';
-import { Page04URBANO } from './pages/page04URBANO';
-import { Page04TRILHA } from './pages/page04TRILHA';
+import { Inicio } from './pages/Inicio/Inicio';
+import { DadosViagem } from './pages/DadosViagem/DadosViagem';
+import { Preferencias } from './pages/Preferencias/Preferencias';
+import { Destinos } from './pages/Destinos/Destinos';
 import FlightSearchScreen from './pages/page05';
 import FlightCompareScreen from './pages/page06';
 import Hospedagem from './pages/page07';
@@ -36,36 +28,18 @@ function Rotas() {
       <Route element={<LayoutPrincipal />}>
         <Route
           path={caminhos.inicio}
-          element={<Page01 onMudarTela={mudarTela} />}
+          element={<Inicio />}
         />
         <Route
           path={caminhos.viagem}
-          element={<Page02 onMudarTela={mudarTela} />}
+          element={<DadosViagem />}
         />
         <Route
           path={caminhos.preferencias}
-          element={<Page03 onMudarTela={mudarTela} />}
+          element={<Preferencias />}
         />
-        <Route
-          path={caminhos.destinos}
-          element={<Page04 onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.destinosPraia}
-          element={<Page04PRAIA onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.destinosNeve}
-          element={<Page04NEVE onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.destinosUrbano}
-          element={<Page04URBANO onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.destinosTrilha}
-          element={<Page04TRILHA onMudarTela={mudarTela} />}
-        />
+        <Route path={caminhos.destinos} element={<Destinos />} />
+        <Route path={caminhos.destinosEstilo} element={<Destinos />} />
         <Route
           path={caminhos.voos}
           element={<FlightSearchScreen onMudarTela={mudarTela} />}
@@ -100,6 +74,10 @@ function Rotas() {
         />
         <Route path={caminhos.financeiro} element={<Financeiro />} />
         <Route path={caminhos.minhaConta} element={<MinhaConta />} />
+        <Route
+          path={caminhos.sistemaDesign}
+          element={<p>Design System em desenvolvimento.</p>}
+        />
         {itensNavegacao
           .filter((_, i) => [12, 14].includes(i))
           .map((item) => (

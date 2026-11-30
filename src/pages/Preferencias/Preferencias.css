@@ -1,0 +1,23 @@
+.preferencias {
+  display: grid;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.preferencias__painel {
+  gap: 32px;
+  padding: 40px;
+}
+
+.preferencias__rodape {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+@media (max-width: 768px) {
+  .preferencias__painel {
+    padding: 24px;
+  }
+}

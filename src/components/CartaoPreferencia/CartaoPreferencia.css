@@ -1,0 +1,51 @@
+/* =========================================================
+   BLOCK: CARTAO PREFERENCIA
+   Opção selecionável em formato de cartão (radio escondido).
+   ========================================================= */
+
+.cartao-preferencia {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-superficie);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transicao-rapida),
+    background-color var(--transicao-rapida);
+}
+
+.cartao-preferencia:hover {
+  border-color: var(--cor-primaria);
+}
+
+.cartao-preferencia--selecionado {
+  border: 2px solid var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+/* Foco do teclado visível no cartão inteiro */
+.cartao-preferencia:has(.cartao-preferencia__entrada:focus-visible) {
+  outline: 2px solid var(--cor-primaria-escura);
+  outline-offset: 2px;
+}
+
+/* Esconde o radio sem tirar ele do teclado/leitor de tela */
+.cartao-preferencia__entrada {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cartao-preferencia__icone {
+  font-size: var(--fonte-2xl);
+}
+
+.cartao-preferencia__titulo {
+  color: var(--cor-texto);
+  font-weight: var(--peso-medio);
+}

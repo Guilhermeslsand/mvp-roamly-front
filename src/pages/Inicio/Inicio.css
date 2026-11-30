@@ -1,0 +1,111 @@
+/* ===== BLOCO 0: CARD BRANCO que guarda o hero (e, depois, os destinos) ===== */
+.home-card {
+  overflow: hidden; /* corta o hero no arredondado do card */
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== BLOCO 5: DESTINOS POPULARES ===== */
+.destinations {
+  padding: 24px 32px 32px;
+}
+
+.destinations__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.destinations__title {
+  font-size: 20px;
+}
+
+.destinations__subtitle {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.destinations__link {
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.destinations__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ===== BLOCO 6: CARD DE DESTINO ===== */
+.card.card--destination {
+  position: relative;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.card__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fonte-xs);
+  font-weight: 700;
+  background-color: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: #cbd5e1;
+}
+
+.card__body {
+  padding: 12px;
+}
+
+.card__title {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.card__price {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.card__price strong {
+  color: #0d9488;
+  font-size: 15px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1100px) {
+  .destinations__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .destinations {
+    padding: 24px 16px;
+  }
+  .destinations__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .destinations__grid {
+    grid-template-columns: 1fr;
+  }
+}

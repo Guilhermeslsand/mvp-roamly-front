@@ -1,0 +1,21 @@
+.dados-viagem {
+  display: grid;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dados-viagem__painel {
+  gap: 32px;
+  padding: 40px;
+}
+
+.dados-viagem__rodape {
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .dados-viagem__painel {
+    padding: 24px;
+  }
+}
