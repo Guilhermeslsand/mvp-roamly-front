@@ -10,14 +10,17 @@ import { GrupoRadio } from '../../components/OptionRadio/OptionRadio';
 import { PageActions } from '../../components/PageActions/PageActions';
 import { PlanningSteps } from '../../components/PlanningSteps/PlanningSteps';
 import { caminhos } from '../../constantes/navegacao';
+import { ReservaEmEdicao } from '../../components/ReservaEmEdicao/ReservaEmEdicao';
+import type { EdicaoReserva } from '../../components/ReservaEmEdicao/ReservaEmEdicao';
 import './Preferencias.css';
 
 /** Cada opção leva para a página de destinos filtrada por aquele estilo. */
 const PREFERENCIAS = [
-  { icone: '☀️', titulo: 'Praia & Sol', caminho: caminhos.destinosPraia },
-  { icone: '❄️', titulo: 'Neve & Frio', caminho: caminhos.destinosNeve },
-  { icone: '🏢', titulo: 'Urbano & Cultura', caminho: caminhos.destinosUrbano },
+  { estilo: 'beach', icone: '☀️', titulo: 'Praia & Sol', caminho: caminhos.destinosPraia },
+  { estilo: 'snow', icone: '❄️', titulo: 'Neve & Frio', caminho: caminhos.destinosNeve },
+  { estilo: 'urban', icone: '🏢', titulo: 'Urbano & Cultura', caminho: caminhos.destinosUrbano },
   {
+    estilo: 'adventure',
     icone: '🧭',
     titulo: 'Trilhas & Aventura',
     caminho: caminhos.destinosTrilha,
@@ -25,10 +28,10 @@ const PREFERENCIAS = [
 ];
 
 /** Preferências de viagem (passo 2 do planejamento). */
-export function Preferencias() {
+function FormularioPreferencias({ reserva }: EdicaoReserva) {
   const navigate = useNavigate();
   const [caminhoSelecionado, setCaminhoSelecionado] = useState<string | null>(
-    null
+    PREFERENCIAS.find(pref => pref.estilo === reserva.trip.style)?.caminho ?? null
   );
 
   return (
@@ -76,3 +79,7 @@ export function Preferencias() {
     </div>
   );
 }
+
+/** A preferência inicialmente exibida vem do rascunho; o filtro só é salvo ao escolher o destino. */
+export function Preferencias() { return <ReservaEmEdicao>{dados => <FormularioPreferencias {...dados} />}</ReservaEmEdicao>; }
+

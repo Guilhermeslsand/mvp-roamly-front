@@ -4,17 +4,13 @@ import {
   autenticar,
   sair as encerrarSessao,
   temSessao,
-  restaurarSessao,
 } from '../services/http/cliente';
 
-/** Compartilha a sessão e restaura o access token a partir do cookie HttpOnly. */
+/** Compartilha a sessão; os tokens continuam exclusivamente no cliente HTTP. */
 export function AutenticacaoProvider({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const [autenticado, setAutenticado] = useState(temSessao);
-  const [inicializando, setInicializando] = useState(!temSessao());
-  const [erroInicializacao, setErroInicializacao] = useState<string | null>(null);
-  const [tentativa, setTentativa] = useState(0);
   const [mensagem, setMensagem] = useState<string | null>(null);
   const [entrando, setEntrando] = useState(false);
   const operando = useRef(false);
@@ -29,25 +25,6 @@ export function AutenticacaoProvider({
     return () =>
       window.removeEventListener('roamly:sessao-expirada', sessaoExpirada);
   }, []);
-
-  useEffect(() => {
-    let ativo = true;
-    // A Promise single-flight do cliente também cobre a dupla montagem do StrictMode.
-    void restaurarSessao()
-      .then((valida) => { if (ativo) setAutenticado(valida); })
-      .catch((erro: unknown) => {
-        if (ativo) setErroInicializacao(erro instanceof Error ? erro.message : 'Não foi possível verificar a sessão.');
-      })
-      .finally(() => { if (ativo) setInicializando(false); });
-    return () => { ativo = false; };
-  }, [tentativa]);
-
-  /** Permite recuperar a sessão depois de uma falha temporária da API. */
-  function tentarRestaurar() {
-    setErroInicializacao(null);
-    setInicializando(true);
-    setTentativa((valor) => valor + 1);
-  }
 
   /** Coordena login/cadastro, bloqueia envios repetidos e atualiza o estado. */
   async function iniciar(
@@ -75,11 +52,12 @@ export function AutenticacaoProvider({
     try {
       await encerrarSessao();
       setMensagem(null);
-      setAutenticado(false);
     } catch {
-      // Não declarar logout concluído se o cookie/sessão ainda puder ser utilizado.
-      setMensagem('Não foi possível encerrar a sessão no servidor. Tente sair novamente.');
+      setMensagem(
+        'Sessão encerrada neste navegador, mas não foi possível confirmar o logout no servidor.'
+      );
     } finally {
+      setAutenticado(false);
       setEntrando(false);
       operando.current = false;
     }
@@ -89,9 +67,6 @@ export function AutenticacaoProvider({
     <AutenticacaoContext.Provider
       value={{
         autenticado,
-        inicializando,
-        erroInicializacao,
-        tentarRestaurar,
         mensagem,
         entrando,
         entrar: (email, senha) => iniciar({ email, senha }, false),

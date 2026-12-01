@@ -34,10 +34,6 @@ import { AutenticacaoProvider } from './contexts/AutenticacaoProvider';
 import { useAutenticacao } from './contexts/AutenticacaoContext';
 import { ReservaProvider } from './contexts/ReservaProvider';
 import { codigoReservaValido } from './utils/codigoReserva';
-import { Carregamento } from './components/Carregamento/Carregamento';
-import { Alert } from './components/Alert/Alert';
-import { Button } from './components/Button/Button';
-import './sessao.css';
 
 function RotasProtegidas() {
   const { autenticado } = useAutenticacao();
@@ -68,20 +64,10 @@ function RotasPlanejamento() {
 
 function Rotas() {
   const navigate = useNavigate();
-  const { inicializando, erroInicializacao, tentarRestaurar } = useAutenticacao();
   function mudarTela(tela: number) {
     const item = itensNavegacao[tela - 1];
     if (item) navigate(item.caminho);
   }
-
-  // Não monta rotas (nem redireciona para login) antes de consultar a sessão.
-  if (inicializando) return <Carregamento mensagem="Verificando sessão…" centralizado />;
-  if (erroInicializacao) return (
-    <main className="sessao-indisponivel">
-      <Alert variante="perigo">{erroInicializacao}</Alert>
-      <Button onClick={tentarRestaurar}>Tentar novamente</Button>
-    </main>
-  );
 
   return (
     <Routes>

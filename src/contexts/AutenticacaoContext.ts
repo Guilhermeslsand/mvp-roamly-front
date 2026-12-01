@@ -11,9 +11,6 @@ export interface DadosCadastro {
 /** Contrato do estado e das ações de autenticação compartilhadas. */
 interface EstadoAutenticacao {
   autenticado: boolean;
-  inicializando: boolean;
-  erroInicializacao: string | null;
-  tentarRestaurar: () => void;
   mensagem: string | null;
   entrando: boolean;
   entrar: (email: string, senha: string) => Promise<void>;

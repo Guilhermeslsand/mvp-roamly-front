@@ -1,4 +1,7 @@
 import type { Servicos } from './contratos';
 import { criarServicosHttp } from './http';
 
-export const servicos: Servicos = criarServicosHttp();
+
+/** Instância única dos serviços HTTP, usada pelas páginas e pelos layouts. */
+export const servicos: Servicos = criarServicosHttp()
+

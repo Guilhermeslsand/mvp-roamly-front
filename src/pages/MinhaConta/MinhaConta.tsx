@@ -16,7 +16,7 @@ import { useAutenticacao } from '../../contexts/AutenticacaoContext';
 import './MinhaConta.css';
 
 export function MinhaConta() {
-  const { sair, entrando, mensagem } = useAutenticacao();
+  const { sair, entrando } = useAutenticacao();
   const { atualizarPerfil } = useOutletContext<LayoutOutletContext>();
   const [profile, setProfile] = useState<Perfil | null>(null);
   const [draft, setDraft] = useState<Perfil>({
@@ -97,7 +97,6 @@ export function MinhaConta() {
   return (
     <div className="minha-conta-page" aria-busy={salvando}>
       {erro && <Alert variante="perigo">{erro}</Alert>}
-      {mensagem && <Alert variante="perigo">{mensagem}</Alert>}
       <CabecalhoPagina
         titulo="Minha conta"
         descricao="Gerencie os dados da sua conta. As alterações são salvas no servidor."
