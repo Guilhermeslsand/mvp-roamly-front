@@ -1,75 +1,16 @@
-# React + TypeScript + Vite
+# Documentação técnica — Roamly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+| Documento | Conteúdo |
+|---|---|
+| [01 — Services](01-services.md) | Cliente HTTP, contratos e mapeadores |
+| [02 — Types](02-types.md) | Modelos TypeScript e campos da API |
+| [03 — Utils](03-utils.md) | Formatação e metadados de rota |
+| [04 — Layouts](04-layouts.md) | Header, Sidebar, Outlet e layout público |
+| [05 — Context](05-context.md) | Autenticação, ReservaContext, ciclo de vida e estado local |
+| [06 — Autenticação](06-autenticacao.md) | Login, cadastro, JWT, refresh e logout |
+| [07 — Constantes](07-constantes.md) | Rotas, menu e filtros |
+| [08 — Backend e endpoints](08-endpoints.md) | URLs, entradas, respostas e páginas consumidoras |
+| [09 — Reservas](09-reservas.md) | Roteiro, financeiro e bagagem por código |
+| [10 — Validação](10-validacao.md) | Testes executados e verificação manual |
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+O código mantém a separação entre apresentação, estado React, serviços e persistência. Nomes externos da API estão em português; os tipos de domínio do frontend preservam os nomes usados pelo projeto original.
