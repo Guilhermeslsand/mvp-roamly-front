@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import type { ItemMenu } from '../../../types/navegacao.tipos';
 import './ItemNav.css';
 
+/** Dados e estado ativo do link de navegação. */
 export interface ItemNavProps {
   item: ItemMenu;
   ativo: boolean;
@@ -13,7 +14,7 @@ export function ItemNav({ item, ativo }: Readonly<ItemNavProps>) {
   return (
     <NavLink
       to={item.caminho}
-      end
+      end={item.caminho !== '/itinerary'}
       aria-label={item.rotulo}
       className={({ isActive }) =>
         `item-nav${isActive || ativo ? ' item-nav--ativo' : ''}`

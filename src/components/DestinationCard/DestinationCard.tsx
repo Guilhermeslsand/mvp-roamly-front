@@ -11,6 +11,7 @@ export interface DestinationCardProps {
   onSelect: () => void;
   recommended?: boolean;
   selected?: boolean;
+  disabled?: boolean;
 }
 
 /** Apresenta as informações de um destino de viagem. */
@@ -19,6 +20,7 @@ export function DestinationCard({
   onSelect,
   recommended = false,
   selected = false,
+  disabled = false,
 }: Readonly<DestinationCardProps>) {
   return (
     <Card
@@ -61,6 +63,7 @@ export function DestinationCard({
           <Button
             variante={selected ? 'contorno' : 'primario'}
             onClick={onSelect}
+            disabled={disabled}
           >
             {selected ? 'Selecionado' : 'Selecionar'}
           </Button>

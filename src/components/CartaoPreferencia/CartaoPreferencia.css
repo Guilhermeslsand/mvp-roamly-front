@@ -14,7 +14,8 @@
   background: var(--cor-superficie);
   text-align: center;
   cursor: pointer;
-  transition: border-color var(--transicao-rapida),
+  transition:
+    border-color var(--transicao-rapida),
     background-color var(--transicao-rapida);
 }
 

@@ -38,7 +38,9 @@ export function BarraBusca({
     <form className="barra-busca" role="search" onSubmit={enviar}>
       {CAMPOS.map(({ nome, rotulo }, i) => (
         <div key={nome} className="barra-busca__grupo">
-          {i > 0 && <span className="barra-busca__divisor" aria-hidden="true" />}
+          {i > 0 && (
+            <span className="barra-busca__divisor" aria-hidden="true" />
+          )}
           <label className="barra-busca__campo">
             <span className="barra-busca__rotulo">{rotulo}</span>
             <input

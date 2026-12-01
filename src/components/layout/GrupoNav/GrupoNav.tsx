@@ -2,6 +2,7 @@ import './GrupoNav.css';
 import type { GrupoMenu } from '../../../types/navegacao.tipos';
 import { ItemNav } from '../ItemNav/ItemNav';
 
+/** Dados de uma seção do menu e caminho ativo. */
 export interface GrupoNavProps {
   grupo: GrupoMenu;
   caminhoAtual: string;

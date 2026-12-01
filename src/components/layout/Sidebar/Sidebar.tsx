@@ -3,6 +3,7 @@ import { Logo } from '../Logo/Logo';
 import { GrupoNav } from '../GrupoNav/GrupoNav';
 import './Sidebar.css';
 
+/** Configura grupos de navegação e identificação da aplicação. */
 export interface SideBarProps {
   id?: string;
   grupos: readonly GrupoMenu[];

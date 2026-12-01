@@ -1,0 +1,62 @@
+/* BLOCK: lista-bagagem-page
+   Composição visual específica da página Checklist. */
+
+.lista-bagagem-page {
+  display: grid;
+  gap: 24px;
+}
+
+.lista-bagagem-page__list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.lista-bagagem-page__list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-bagagem-page__list-item:last-child {
+  border-bottom: 0;
+}
+
+.lista-bagagem-page__list-item--done {
+  text-decoration: line-through;
+  color: var(--cor-texto-secundario);
+}
+
+@media (max-width: 480px) {
+  .lista-bagagem-page__list-item {
+    flex-wrap: wrap;
+  }
+
+  .lista-bagagem-page {
+    gap: 16px;
+  }
+}
+
+.lista-bagagem-page {
+  min-width: 0;
+}
+
+.lista-bagagem-page__list-item--done .select-box {
+  text-decoration: line-through;
+}
+
+.lista-bagagem-page__formulario,
+.lista-bagagem-page__campo {
+  display: grid;
+  gap: 12px;
+}
+.lista-bagagem-page__entrada {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  font: inherit;
+}
