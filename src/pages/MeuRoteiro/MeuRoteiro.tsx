@@ -26,148 +26,36 @@ export function MeuRoteiro() {
 
   useEffect(() => {
     let ativo = true;
-    servicos.reserva
-      .listar()
-      .then((dados) => {
-        if (ativo) setReservas(dados);
-      })
-      .catch((e: unknown) => {
-        if (ativo)
-          setErro(
-            e instanceof Error
-              ? e.message
-              : 'Não foi possível carregar as reservas.'
-          );
-      })
-      .finally(() => {
-        if (ativo) setCarregando(false);
-      });
-    return () => {
-      ativo = false;
-    };
+    servicos.reserva.listar()
+      .then(dados => { if (ativo) setReservas(dados); })
+      .catch((e: unknown) => { if (ativo) setErro(e instanceof Error ? e.message : 'Não foi possível carregar as reservas.'); })
+      .finally(() => { if (ativo) setCarregando(false); });
+    return () => { ativo = false; };
   }, [tentativa]);
 
   return (
     <div className="meu-roteiro-page">
-      <CabecalhoPagina
-        titulo="Meu roteiro"
-        descricao="Selecione uma reserva para consultar o roteiro, os gastos ou a lista de bagagem."
-        acoes={
-          <Button onClick={() => navigate(caminhos.viagem)}>
-            Planejar viagem
-          </Button>
-        }
-      />
-      {carregando ? (
-        <Carregamento mensagem="Carregando reservas…" centralizado />
-      ) : erro ? (
-        <Alert variante="perigo">
-          {erro}{' '}
-          <Button
-            variante="contorno"
-            onClick={() => {
-              setErro('');
-              setCarregando(true);
-              setTentativa((n) => n + 1);
-            }}
-          >
-            Tentar novamente
-          </Button>
-        </Alert>
+      <CabecalhoPagina titulo="Meu roteiro" descricao="Selecione uma reserva para consultar o roteiro, os gastos ou a lista de bagagem."
+        acoes={<Button onClick={() => navigate(caminhos.viagem)}>Planejar viagem</Button>} />
+      {carregando ? <Carregamento mensagem="Carregando reservas…" centralizado /> : erro ? (
+        <Alert variante="perigo">{erro} <Button variante="contorno" onClick={() => { setErro(''); setCarregando(true); setTentativa(n => n + 1); }}>Tentar novamente</Button></Alert>
       ) : (
         <Card>
-          <Table
-            titulo="Minhas reservas confirmadas"
-            registros={reservas}
-            obterChave={(r) => r.bookingCode}
+          <Table titulo="Minhas reservas confirmadas" registros={reservas} obterChave={r => r.bookingCode}
             mensagemVazia="Você ainda não possui reservas confirmadas. Planeje uma viagem para começar."
             colunas={[
-              {
-                id: 'codigo',
-                titulo: 'Reserva',
-                renderizar: (r) => r.bookingCode,
-              },
-              {
-                id: 'destino',
-                titulo: 'Destino',
-                renderizar: (r) =>
-                  `${r.destination.city}, ${r.destination.country}`,
-              },
-              {
-                id: 'periodo',
-                titulo: 'Período',
-                renderizar: (r) =>
-                  `${formatarData(r.trip.departure)} – ${formatarData(r.trip.returnDate)}`,
-              },
-              {
-                id: 'total',
-                titulo: 'Valor',
-                renderizar: (r) => formatarMoeda(r.payable),
-              },
-              {
-                id: 'roteiro',
-                titulo: 'Roteiro',
-                renderizar: (r) => (
-                  <Button
-                    tamanho="pequeno"
-                    variante="contorno"
-                    iconeEsquerda={<CalendarDays size={16} />}
-                    aria-label={`Ver roteiro ${r.destination.city}, ${r.bookingCode}`}
-                    onClick={() =>
-                      navigate(caminhos.roteiroReserva(r.bookingCode))
-                    }
-                  >
-                    Detalhes
-                  </Button>
-                ),
-              },
-              {
-                id: 'financeiro',
-                titulo: 'Financeiro',
-                renderizar: (r) => (
-                  <Button
-                    tamanho="pequeno"
-                    variante="contorno"
-                    iconeEsquerda={<Wallet size={16} />}
-                    aria-label={`Financeiro ${r.destination.city}, ${r.bookingCode}`}
-                    onClick={() =>
-                      navigate(caminhos.financeiroReserva(r.bookingCode))
-                    }
-                  >
-                    Gastos
-                  </Button>
-                ),
-              },
-              {
-                id: 'bagagem',
-                titulo: 'Checklist',
-                renderizar: (r) => (
-                  <Button
-                    tamanho="pequeno"
-                    variante="contorno"
-                    iconeEsquerda={<Luggage size={16} />}
-                    aria-label={`Checklist ${r.destination.city}, ${r.bookingCode}`}
-                    onClick={() => setSelecionada(r)}
-                  >
-                    Bagagem
-                  </Button>
-                ),
-              },
-            ]}
-          />
+              { id: 'codigo', titulo: 'Reserva', renderizar: r => r.bookingCode },
+              { id: 'destino', titulo: 'Destino', renderizar: r => `${r.destination.city}, ${r.destination.country}` },
+              { id: 'periodo', titulo: 'Período', renderizar: r => `${formatarData(r.trip.departure)} – ${formatarData(r.trip.returnDate)}` },
+              { id: 'total', titulo: 'Valor', renderizar: r => formatarMoeda(r.payable) },
+              { id: 'roteiro', titulo: 'Roteiro', renderizar: r => <Button tamanho="pequeno" variante="contorno" iconeEsquerda={<CalendarDays size={16} />} aria-label={`Ver roteiro ${r.destination.city}, ${r.bookingCode}`} onClick={() => navigate(caminhos.roteiroReserva(r.bookingCode))}>Detalhes</Button> },
+              { id: 'financeiro', titulo: 'Financeiro', renderizar: r => <Button tamanho="pequeno" variante="contorno" iconeEsquerda={<Wallet size={16} />} aria-label={`Financeiro ${r.destination.city}, ${r.bookingCode}`} onClick={() => navigate(caminhos.financeiroReserva(r.bookingCode))}>Gastos</Button> },
+              { id: 'bagagem', titulo: 'Checklist', renderizar: r => <Button tamanho="pequeno" variante="contorno" iconeEsquerda={<Luggage size={16} />} aria-label={`Checklist ${r.destination.city}, ${r.bookingCode}`} onClick={() => setSelecionada(r)}>Bagagem</Button> },
+            ]} />
         </Card>
       )}
-      <Modal
-        aberto={selecionada !== null}
-        titulo={`Checklist da mala${selecionada ? ` — ${selecionada.destination.city}` : ''}`}
-        aoFechar={() => setSelecionada(null)}
-      >
-        {selecionada && (
-          <ChecklistBagagem
-            key={selecionada.bookingCode}
-            codigo={selecionada.bookingCode}
-          />
-        )}
+      <Modal aberto={selecionada !== null} titulo={`Checklist da mala${selecionada ? ` — ${selecionada.destination.city}` : ''}`} aoFechar={() => setSelecionada(null)}>
+        {selecionada && <ChecklistBagagem key={selecionada.bookingCode} codigo={selecionada.bookingCode} />}
       </Modal>
     </div>
   );

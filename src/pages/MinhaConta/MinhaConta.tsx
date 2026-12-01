@@ -8,16 +8,16 @@ import { CabecalhoPagina } from '../../components/CabecalhoPagina/CabecalhoPagin
 import { Campo } from '../../components/Field';
 import { Card } from '../../components/Card/Card';
 import { Carregamento } from '../../components/Carregamento/Carregamento';
-import type { DetalhesReserva } from '../../services/contratos';
 import { servicos } from '../../services';
 import type { Perfil } from '../../types/viagem';
 import { useOutletContext } from 'react-router-dom';
 import type { LayoutOutletContext } from '../../layouts/LayoutPrincipal/LayoutPrincipal';
+import { useAutenticacao } from '../../contexts/AutenticacaoContext';
 import './MinhaConta.css';
 
 export function MinhaConta() {
+  const { sair, entrando, mensagem } = useAutenticacao();
   const { atualizarPerfil } = useOutletContext<LayoutOutletContext>();
-  const [reserva, setReserva] = useState<DetalhesReserva | null>(null);
   const [profile, setProfile] = useState<Perfil | null>(null);
   const [draft, setDraft] = useState<Perfil>({
     name: '',
@@ -32,10 +32,9 @@ export function MinhaConta() {
 
   useEffect(() => {
     let ativo = true;
-    Promise.all([servicos.reserva.obter(), servicos.perfil.obter()])
-      .then(([resumo, perfil]) => {
+    servicos.perfil.obter()
+      .then((perfil) => {
         if (!ativo) return;
-        setReserva(resumo);
         setProfile(perfil);
         setDraft(perfil);
       })
@@ -78,7 +77,7 @@ export function MinhaConta() {
 
   if (carregando)
     return <Carregamento mensagem="Carregando dados…" centralizado />;
-  if (!reserva || !profile)
+  if (!profile)
     return (
       <Alert variante="perigo">
         {erro ?? 'Dados indisponíveis.'}
@@ -98,9 +97,11 @@ export function MinhaConta() {
   return (
     <div className="minha-conta-page" aria-busy={salvando}>
       {erro && <Alert variante="perigo">{erro}</Alert>}
+      {mensagem && <Alert variante="perigo">{mensagem}</Alert>}
       <CabecalhoPagina
         titulo="Minha conta"
         descricao="Gerencie os dados da sua conta. As alterações são salvas no servidor."
+        acoes={<Button variante="contorno" disabled={entrando || salvando} onClick={() => void sair()}>Sair da conta</Button>}
       />
       <Card>
         <div className="minha-conta-page__profile">

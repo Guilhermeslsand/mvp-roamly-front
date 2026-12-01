@@ -10,7 +10,7 @@ import { Etiqueta } from '../../components/Etiqueta/Etiqueta';
 import { Table } from '../../components/Table/Table';
 import { PageActions } from '../../components/PageActions/PageActions';
 import { caminhos } from '../../constantes/navegacao';
-import './MeuRoteiro.css';
+import '../MeuRoteiro/MeuRoteiro.css';
 
 import { formatarData } from '../../utils/formatacao';
 
@@ -159,11 +159,7 @@ export function DetalhesRoteiro({ codigo }: Readonly<{ codigo: string }>) {
           ]}
         />
       </Card>
-      <PageActions
-        back={caminhos.roteiro}
-        next={caminhos.financeiroReserva(codigo)}
-        label="Controle financeiro"
-      />
+      <PageActions back={caminhos.roteiro} next={caminhos.financeiroReserva(codigo)} label="Controle financeiro" />
     </div>
   );
 }

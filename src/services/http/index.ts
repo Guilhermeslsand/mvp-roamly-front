@@ -1,4 +1,5 @@
 import type { Servicos } from '../contratos';
+import { codificarReserva } from '../../utils/codigoReserva';
 import { requisitar } from './cliente';
 import {
   reserva,
@@ -30,19 +31,15 @@ export function criarServicosHttp(): Servicos {
   const r = (path = '', method = 'GET', body?: unknown) =>
     requisitar<ReservaApi>(`/reserva${path}`, method, body).then(reserva);
   /** Executa operações financeiras no caminho da reserva informada. */
-  const f = (codigo: string, path = '', method = 'GET', body?: unknown) =>
-    requisitar<FinanceiroApi>(
-      `/reservas/${encodeURIComponent(codigo)}/financeiro${path}`,
-      method,
-      body
-    ).then(financeiro);
+  const f = async (codigo: string, path = '', method = 'GET', body?: unknown) =>
+    requisitar<FinanceiroApi>(`/reservas/${codificarReserva(codigo)}/financeiro${path}`, method, body).then(
+      financeiro
+    );
   /** Executa operações de bagagem no caminho da reserva informada. */
-  const b = (codigo: string, path = '', method = 'GET', body?: unknown) =>
-    requisitar<BagagemApi[]>(
-      `/reservas/${encodeURIComponent(codigo)}/lista-bagagem${path}`,
-      method,
-      body
-    ).then((items) => items.map(bagagem));
+  const b = async (codigo: string, path = '', method = 'GET', body?: unknown) =>
+    requisitar<BagagemApi[]>(`/reservas/${codificarReserva(codigo)}/lista-bagagem${path}`, method, body).then(
+      (items) => items.map(bagagem)
+    );
   return {
     catalogo: {
       // Consulta o catálogo; envia o filtro de estilo quando informado.
@@ -57,15 +54,9 @@ export function criarServicosHttp(): Servicos {
       // Reinicia o rascunho preservando as reservas confirmadas.
       iniciar: () => r('/nova', 'POST'),
       // Retorna os resumos das reservas confirmadas do usuário.
-      listar: () =>
-        requisitar<ResumoReservaApi[]>('/reservas').then((items) =>
-          items.map(resumoReserva)
-        ),
+      listar: () => requisitar<ResumoReservaApi[]>('/reservas').then(items => items.map(resumoReserva)),
       // Carrega os detalhes históricos de uma reserva.
-      obterPorCodigo: (codigo) =>
-        requisitar<ReservaApi>(`/reservas/${encodeURIComponent(codigo)}`).then(
-          reserva
-        ),
+      obterPorCodigo: async (codigo) => requisitar<ReservaApi>(`/reservas/${codificarReserva(codigo)}`).then(reserva),
       // Consulta a programação do planejamento atual (endpoint legado).
       roteiro: () => requisitar<RoteiroApi>('/reserva/roteiro').then(roteiro),
       // Persiste campos alterados da viagem e recebe a nova cotação.
@@ -112,8 +103,7 @@ export function criarServicosHttp(): Servicos {
       // Carrega os itens do checklist correspondente.
       obter: (codigo) => b(codigo),
       // Inverte a conclusão de um item da reserva.
-      alternar: (codigo, id) =>
-        b(codigo, `/${encodeURIComponent(id)}/alternar`, 'POST'),
+      alternar: (codigo, id) => b(codigo, `/${encodeURIComponent(id)}/alternar`, 'POST'),
       // Cria um item de bagagem da reserva selecionada.
       adicionar: (codigo, descricao) => b(codigo, '', 'POST', { descricao }),
     },

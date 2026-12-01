@@ -14,7 +14,7 @@ export function ItemNav({ item, ativo }: Readonly<ItemNavProps>) {
   return (
     <NavLink
       to={item.caminho}
-      end={item.caminho !== '/itinerary'}
+      end={item.caminho !== "/itinerary"}
       aria-label={item.rotulo}
       className={({ isActive }) =>
         `item-nav${isActive || ativo ? ' item-nav--ativo' : ''}`

@@ -25,10 +25,7 @@ export function Header({ titulo, subtitulo, perfil }: Readonly<HeaderProps>) {
       </div>
       <Link className="header__perfil" to={caminhos.minhaConta}>
         <Avatar nome={perfil?.nome} imagem={perfil?.imagem} />
-        <span className="header__perfil-texto">
-          <strong>{perfil?.nome ?? 'Minha conta'}</strong>
-          <small>Minha conta</small>
-        </span>
+        <span className="header__perfil-texto"><strong>{perfil?.nome ?? 'Minha conta'}</strong><small>Minha conta</small></span>
         <ChevronRight size={16} aria-hidden className="header__perfil-icone" />
       </Link>
     </header>

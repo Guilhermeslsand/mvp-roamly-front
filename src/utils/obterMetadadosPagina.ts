@@ -12,17 +12,9 @@ import { itensNavegacao, caminhos } from '../constantes/navegacao';
  */
 export function obterMetadadosPagina(pathname: string) {
   if (pathname.startsWith(`${caminhos.roteiro}/`))
-    return {
-      titulo: pathname.endsWith('/finance')
-        ? 'Controle financeiro'
-        : 'Detalhes do roteiro',
-      descricao: 'Minha viagem · Roamly',
-    };
+    return { titulo: pathname.endsWith('/finance') ? 'Controle financeiro' : 'Detalhes do roteiro', descricao: 'Minha viagem · Roamly' };
   if (pathname.startsWith(`${caminhos.destinos}/`))
-    return {
-      titulo: 'Sugestões de destinos',
-      descricao: 'Planejamento · Roamly',
-    };
+    return { titulo: 'Sugestões de destinos', descricao: 'Planejamento · Roamly' };
   const index = itensNavegacao.findIndex((item) => item.caminho === pathname);
   return {
     titulo: index < 0 ? 'Página não encontrada' : itensNavegacao[index].rotulo,

@@ -25,7 +25,7 @@ import { MinhaConta } from './pages/MinhaConta/MinhaConta';
 import { Passageiros } from './pages/Reserva/Passageiros/Passageiros';
 import { Pagamento } from './pages/Reserva/Pagamento/Pagamento';
 
-import { DetalhesRoteiro } from './pages/MeuRoteiro/DetalhesRoteiro';
+import { DetalhesRoteiro } from './pages/DetalhesRoteiro/DetalhesRoteiro';
 import { NaoEncontrado } from './pages/NaoEncontrado/NaoEncontrado';
 import { MeuRoteiro } from './pages/MeuRoteiro/MeuRoteiro';
 import { Login } from './pages/Login/Login';
@@ -33,6 +33,11 @@ import { Cadastro } from './pages/Cadastro/Cadastro';
 import { AutenticacaoProvider } from './contexts/AutenticacaoProvider';
 import { useAutenticacao } from './contexts/AutenticacaoContext';
 import { ReservaProvider } from './contexts/ReservaProvider';
+import { codigoReservaValido } from './utils/codigoReserva';
+import { Carregamento } from './components/Carregamento/Carregamento';
+import { Alert } from './components/Alert/Alert';
+import { Button } from './components/Button/Button';
+import './sessao.css';
 
 function RotasProtegidas() {
   const { autenticado } = useAutenticacao();
@@ -45,16 +50,10 @@ function RotasPublicas() {
 }
 
 /** O código na URL é obrigatório e a API valida se pertence ao usuário. */
-function ReservaSelecionada({
-  financeiro = false,
-}: Readonly<{ financeiro?: boolean }>) {
+function ReservaSelecionada() {
   const { codigo } = useParams();
-  if (!codigo) return <Navigate to={caminhos.roteiro} replace />;
-  return financeiro ? (
-    <ControleFinanceiro key={codigo} />
-  ) : (
-    <DetalhesRoteiro key={codigo} codigo={codigo} />
-  );
+  if (!codigoReservaValido(codigo)) return <Navigate to={caminhos.roteiro} replace />;
+  return <DetalhesRoteiro key={codigo} codigo={codigo} />;
 }
 
 /** O Provider permanece montado enquanto somente a etapa interna muda. */
@@ -69,10 +68,20 @@ function RotasPlanejamento() {
 
 function Rotas() {
   const navigate = useNavigate();
+  const { inicializando, erroInicializacao, tentarRestaurar } = useAutenticacao();
   function mudarTela(tela: number) {
     const item = itensNavegacao[tela - 1];
     if (item) navigate(item.caminho);
   }
+
+  // Não monta rotas (nem redireciona para login) antes de consultar a sessão.
+  if (inicializando) return <Carregamento mensagem="Verificando sessão…" centralizado />;
+  if (erroInicializacao) return (
+    <main className="sessao-indisponivel">
+      <Alert variante="perigo">{erroInicializacao}</Alert>
+      <Button onClick={tentarRestaurar}>Tentar novamente</Button>
+    </main>
+  );
 
   return (
     <Routes>
@@ -106,20 +115,12 @@ function Rotas() {
             <Route path={caminhos.pagamento} element={<Pagamento />} />
             <Route path={caminhos.confirmacao} element={<Confirmacao />} />
           </Route>
-          <Route
-            path={caminhos.financeiro}
-            element={<Navigate to={caminhos.roteiro} replace />}
-          />
-          <Route
-            path={caminhos.roteiroDetalhe}
-            element={<ReservaSelecionada />}
-          />
-          <Route
-            path={caminhos.financeiroDetalhe}
-            element={<ReservaSelecionada financeiro />}
-          />
+          <Route path={caminhos.financeiro} element={<Navigate to={caminhos.roteiro} replace />} />
+          <Route path={caminhos.roteiroDetalhe} element={<ReservaSelecionada />} />
+          <Route path={caminhos.financeiroDetalhe} element={<ControleFinanceiro />} />
           <Route path={caminhos.minhaConta} element={<MinhaConta />} />
           <Route path={caminhos.roteiro} element={<MeuRoteiro />} />
+          
         </Route>
       </Route>
       <Route path="*" element={<NaoEncontrado />} />

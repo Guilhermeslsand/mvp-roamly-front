@@ -68,6 +68,8 @@ export interface ServicoReserva {
 
 /** Orçamento e despesas adicionais pertencentes à reserva selecionada. */
 export interface DadosFinanceiros {
+  /** Valor do pacote confirmado, calculado e persistido pelo backend. */
+  payable: number;
   budget: number;
   expenses: Despesa[];
 }

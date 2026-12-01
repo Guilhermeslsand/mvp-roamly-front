@@ -14,6 +14,7 @@ import {
   CalendarDays,
   UserRound,
 } from 'lucide-react';
+import { codificarReserva } from '../utils/codigoReserva';
 import type { GrupoMenu } from '../types/navegacao.tipos';
 
 /** Centraliza as rotas estáticas e as funções que incluem o código de uma reserva. */
@@ -41,10 +42,8 @@ export const caminhos = {
   financeiro: '/finance',
   roteiroDetalhe: '/itinerary/:codigo',
   financeiroDetalhe: '/itinerary/:codigo/finance',
-  roteiroReserva: (codigo: string) =>
-    `/itinerary/${encodeURIComponent(codigo)}`,
-  financeiroReserva: (codigo: string) =>
-    `/itinerary/${encodeURIComponent(codigo)}/finance`,
+  roteiroReserva: (codigo: string) => `/itinerary/${codificarReserva(codigo)}`,
+  financeiroReserva: (codigo: string) => `/itinerary/${codificarReserva(codigo)}/finance`,
   minhaConta: '/account',
 } as const;
 

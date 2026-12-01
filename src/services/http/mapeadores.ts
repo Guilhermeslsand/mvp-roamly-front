@@ -1,3 +1,4 @@
+import { codigoReservaValido } from '../../utils/codigoReserva';
 import type {
   DetalhesReserva,
   DadosFinanceiros,
@@ -170,6 +171,7 @@ export interface ReservaApi {
 }
 /** Formato HTTP do orçamento e da coleção de despesas. */
 export interface FinanceiroApi {
+  valor_pacote: number;
   orcamento: number;
   despesas?: { id: string; descricao: string; valor: number }[];
 }
@@ -336,14 +338,20 @@ export const reserva = (r: ReservaApi): DetalhesReserva => ({
   payable: r.valor_a_pagar,
 });
 /** Converte o orçamento e as despesas da reserva selecionada. */
-export const financeiro = (f: FinanceiroApi): DadosFinanceiros => ({
-  budget: f.orcamento,
-  expenses: (f.despesas ?? []).map((d) => ({
-    id: d.id,
-    description: d.descricao,
-    value: d.valor,
-  })),
-});
+export function financeiro(f: FinanceiroApi): DadosFinanceiros {
+  if (!Number.isFinite(f.valor_pacote)) {
+    throw new Error('A API não retornou o valor do pacote. Atualize o backend para a versão compatível.');
+  }
+  return {
+    payable: f.valor_pacote,
+    budget: f.orcamento,
+    expenses: (f.despesas ?? []).map((d) => ({
+      id: d.id,
+      description: d.descricao,
+      value: d.valor,
+    })),
+  };
+}
 /** Converte a descrição e o estado de conclusão de um item. */
 export const bagagem = (b: BagagemApi): ItemBagagem => ({
   id: b.id,
@@ -363,6 +371,7 @@ export const perfilApi = (p: Partial<Perfil>): Partial<PerfilApi> => ({
   telefone: p.phone,
 });
 
+
 /** Contrato compacto em português recebido pela listagem de reservas. */
 export interface ResumoReservaApi {
   codigo_reserva: string;
@@ -372,9 +381,14 @@ export interface ResumoReservaApi {
 }
 
 /** Converte a resposta compacta para os tipos utilizados nas telas. */
-export const resumoReserva = (r: ResumoReservaApi): ResumoReserva => ({
-  bookingCode: r.codigo_reserva,
-  destination: destino(r.destino),
-  trip: viagem(r.viagem),
-  payable: r.valor_a_pagar,
-});
+export function resumoReserva(r: ResumoReservaApi): ResumoReserva {
+  if (!codigoReservaValido(r.codigo_reserva)) {
+    throw new Error('A API retornou uma reserva sem código válido. Verifique o contrato de GET /reservas.');
+  }
+  return {
+    bookingCode: r.codigo_reserva,
+    destination: destino(r.destino),
+    trip: viagem(r.viagem),
+    payable: r.valor_a_pagar,
+  };
+}

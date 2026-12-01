@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Navigate, useParams } from 'react-router-dom';
+import { codigoReservaValido } from '../../utils/codigoReserva';
 import { Button } from '../../components/Button/Button';
 import { CabecalhoPagina } from '../../components/CabecalhoPagina/CabecalhoPagina';
 import { Card } from '../../components/Card/Card';
@@ -14,9 +16,18 @@ import { PageActions } from '../../components/PageActions/PageActions';
 import { caminhos } from '../../constantes/navegacao';
 import './ControleFinanceiro.css';
 
-export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
+/** Lê o parâmetro da rota e não monta a consulta sem uma reserva válida. */
+export function ControleFinanceiro() {
+  const { codigo } = useParams<'codigo'>();
+  if (!codigoReservaValido(codigo)) {
+    return <Navigate to={caminhos.roteiro} replace />;
+  }
+  return <FinanceiroDaReserva key={codigo} codigo={codigo} />;
+}
+
+/** Mantém os estados e as operações isolados por código de reserva. */
+function FinanceiroDaReserva({ codigo }: Readonly<{ codigo: string }>) {
   const [data, setData] = useState<DadosFinanceiros | null>(null);
-  const [payable, setPayable] = useState(0);
   const [carregando, setCarregando] = useState(true);
   const [tentativa, setTentativa] = useState(0);
   const [salvando, setSalvando] = useState(false);
@@ -27,13 +38,10 @@ export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
 
   useEffect(() => {
     let ativo = true;
-    Promise.all([
-      servicos.reserva.obterPorCodigo(codigo),
-      servicos.financeiro.obter(codigo),
-    ])
-      .then(([reserva, financeiro]) => {
+    // Uma única consulta retorna o preço confirmado, o orçamento e as despesas.
+    servicos.financeiro.obter(codigo)
+      .then((financeiro) => {
         if (!ativo) return;
-        setPayable(reserva.payable);
         setData(financeiro);
         setBudgetDraft(String(financeiro.budget));
       })
@@ -57,23 +65,27 @@ export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
     return <Carregamento mensagem="Carregando dados…" centralizado />;
   if (!data)
     return (
-      <Alert variante="perigo">
-        {erro ?? 'Dados indisponíveis.'}
-        <Button
-          variante="contorno"
-          tamanho="pequeno"
-          onClick={() => {
-            setErro(null);
-            setCarregando(true);
-            setTentativa((anterior) => anterior + 1);
-          }}
-        >
-          Tentar novamente
-        </Button>
-        <PageActions back={caminhos.roteiro} />
-      </Alert>
+      <div className="controle-financeiro-page">
+        <CabecalhoPagina titulo="Controle financeiro" descricao={`Reserva ${codigo}`} />
+        <Alert variante="perigo">
+          <span>Não foi possível carregar o financeiro da reserva {codigo}. {erro ?? 'Dados indisponíveis.'}</span>
+        </Alert>
+        <PageActions back={caminhos.roteiro}>
+          <Button
+            variante="contorno"
+            tamanho="pequeno"
+            onClick={() => {
+              setErro(null);
+              setCarregando(true);
+              setTentativa((anterior) => anterior + 1);
+            }}
+          >
+            Tentar novamente
+          </Button>
+        </PageActions>
+      </div>
     );
-  const { budget, expenses } = data;
+  const { payable, budget, expenses } = data;
 
   const extra = expenses.reduce((sum, item) => sum + item.value, 0);
   const spent = payable + extra;
@@ -84,8 +96,7 @@ export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
     setErro(null);
     try {
       const atualizado = await servicos.financeiro.atualizarOrcamento(
-        codigo,
-        Number(budgetDraft)
+        codigo, Number(budgetDraft)
       );
       setData(atualizado);
       setBudgetDraft(String(atualizado.budget));
@@ -105,11 +116,7 @@ export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
     setErro(null);
     try {
       setData(
-        await servicos.financeiro.adicionarDespesa(
-          codigo,
-          description,
-          Number(value)
-        )
+        await servicos.financeiro.adicionarDespesa(codigo, description, Number(value))
       );
       setDescription('');
       setValue('');
