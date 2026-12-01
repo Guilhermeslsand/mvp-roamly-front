@@ -1,4 +1,13 @@
-import { HashRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import {
+  HashRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useNavigate,
+  useLocation,
+  useParams,
+} from 'react-router-dom';
 import { LayoutPrincipal } from './layouts/LayoutPrincipal/LayoutPrincipal';
 import { caminhos, itensNavegacao } from './constantes/navegacao';
 import { Inicio } from './pages/Inicio/Inicio';
@@ -6,15 +15,57 @@ import { DadosViagem } from './pages/DadosViagem/DadosViagem';
 import { Preferencias } from './pages/Preferencias/Preferencias';
 import { Destinos } from './pages/Destinos/Destinos';
 import { PesquisaVoos } from './pages/PesquisaVoos/PesquisaVoos';
-import { CompararVoos} from './pages/CompararVoos/CompararVoos';
+import { CompararVoos } from './pages/CompararVoos/CompararVoos';
 import Hospedagem from './pages/page07';
 import Passeios from './pages/page08';
 import { ResumoReserva } from './pages/Reserva/ResumoReserva/ResumoReserva';
-import { Confirmacao } from './pages/Reserva/Confirmação/Confirmacao';
-import { Financeiro } from './pages/Financeiro/Financeiro';
+import { Confirmacao } from './pages/Reserva/Confirmacao/Confirmacao';
+import { ControleFinanceiro } from './pages/ControleFinanceiro/ControleFinanceiro';
 import { MinhaConta } from './pages/MinhaConta/MinhaConta';
 import { Passageiros } from './pages/Reserva/Passageiros/Passageiros';
 import { Pagamento } from './pages/Reserva/Pagamento/Pagamento';
+
+import { DetalhesRoteiro } from './pages/MeuRoteiro/DetalhesRoteiro';
+import { NaoEncontrado } from './pages/NaoEncontrado/NaoEncontrado';
+import { MeuRoteiro } from './pages/MeuRoteiro/MeuRoteiro';
+import { Login } from './pages/Login/Login';
+import { Cadastro } from './pages/Cadastro/Cadastro';
+import { AutenticacaoProvider } from './contexts/AutenticacaoProvider';
+import { useAutenticacao } from './contexts/AutenticacaoContext';
+import { ReservaProvider } from './contexts/ReservaProvider';
+
+function RotasProtegidas() {
+  const { autenticado } = useAutenticacao();
+  return autenticado ? <Outlet /> : <Navigate to={caminhos.login} replace />;
+}
+
+function RotasPublicas() {
+  const { autenticado } = useAutenticacao();
+  return autenticado ? <Navigate to={caminhos.inicio} replace /> : <Outlet />;
+}
+
+/** O código na URL é obrigatório e a API valida se pertence ao usuário. */
+function ReservaSelecionada({
+  financeiro = false,
+}: Readonly<{ financeiro?: boolean }>) {
+  const { codigo } = useParams();
+  if (!codigo) return <Navigate to={caminhos.roteiro} replace />;
+  return financeiro ? (
+    <ControleFinanceiro key={codigo} />
+  ) : (
+    <DetalhesRoteiro key={codigo} codigo={codigo} />
+  );
+}
+
+/** O Provider permanece montado enquanto somente a etapa interna muda. */
+function RotasPlanejamento() {
+  const { pathname } = useLocation();
+  return (
+    <ReservaProvider>
+      <Outlet key={pathname} />
+    </ReservaProvider>
+  );
+}
 
 function Rotas() {
   const navigate = useNavigate();
@@ -25,63 +76,53 @@ function Rotas() {
 
   return (
     <Routes>
-      <Route element={<LayoutPrincipal />}>
-        <Route
-          path={caminhos.inicio}
-          element={<Inicio />}
-        />
-        <Route
-          path={caminhos.viagem}
-          element={<DadosViagem />}
-        />
-        <Route
-          path={caminhos.preferencias}
-          element={<Preferencias />}
-        />
-        <Route path={caminhos.destinos} element={<Destinos />} />
-        <Route path={caminhos.destinosEstilo} element={<Destinos />} />
-        <Route
-          path={caminhos.voos}
-          element={<PesquisaVoos />}
-        />
-        <Route
-          path={caminhos.compararVoos}
-          element={<CompararVoos onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.hoteis}
-          element={<Hospedagem onMudarTela={mudarTela} />}
-        />
-        <Route
-          path={caminhos.passeios}
-          element={<Passeios onMudarTela={mudarTela} />}
-        />
-        <Route path={caminhos.resumoReserva} element={<ResumoReserva/>} />
-        <Route path={caminhos.passageiros} element={<Passageiros />} />
-        <Route path={caminhos.pagamento} element={<Pagamento />} />
-        <Route path={caminhos.confirmacao} element={<Confirmacao />} />
-        <Route path={caminhos.financeiro} element={<Financeiro />} />
-        <Route path={caminhos.minhaConta} element={<MinhaConta />} />
-        <Route
-          path={caminhos.sistemaDesign}
-          element={<p>Design System em desenvolvimento.</p>}
-        />
-        {itensNavegacao
-          .filter((_, i) => [12, 14].includes(i))
-          .map((item) => (
-            <Route
-              key={item.id}
-              path={item.caminho}
-              element={
-                <div className="container">
-                  <h2>{item.rotulo}</h2>
-                  <p>Conteúdo em desenvolvimento.</p>
-                </div>
-              }
-            />
-          ))}
-        <Route path="*" element={<p>Página não encontrada.</p>} />
+      <Route element={<RotasPublicas />}>
+        <Route path={caminhos.login} element={<Login />} />
+        <Route path={caminhos.cadastro} element={<Cadastro />} />
       </Route>
+      <Route element={<RotasProtegidas />}>
+        <Route element={<LayoutPrincipal />}>
+          <Route path={caminhos.inicio} element={<Inicio />} />
+          <Route element={<RotasPlanejamento />}>
+            <Route path={caminhos.viagem} element={<DadosViagem />} />
+            <Route path={caminhos.preferencias} element={<Preferencias />} />
+            <Route path={caminhos.destinos} element={<Destinos />} />
+            <Route path={caminhos.destinosEstilo} element={<Destinos />} />
+            <Route path={caminhos.voos} element={<PesquisaVoos />} />
+            <Route
+              path={caminhos.compararVoos}
+              element={<CompararVoos onMudarTela={mudarTela} />}
+            />
+            <Route
+              path={caminhos.hoteis}
+              element={<Hospedagem onMudarTela={mudarTela} />}
+            />
+            <Route
+              path={caminhos.passeios}
+              element={<Passeios onMudarTela={mudarTela} />}
+            />
+            <Route path={caminhos.resumoReserva} element={<ResumoReserva />} />
+            <Route path={caminhos.passageiros} element={<Passageiros />} />
+            <Route path={caminhos.pagamento} element={<Pagamento />} />
+            <Route path={caminhos.confirmacao} element={<Confirmacao />} />
+          </Route>
+          <Route
+            path={caminhos.financeiro}
+            element={<Navigate to={caminhos.roteiro} replace />}
+          />
+          <Route
+            path={caminhos.roteiroDetalhe}
+            element={<ReservaSelecionada />}
+          />
+          <Route
+            path={caminhos.financeiroDetalhe}
+            element={<ReservaSelecionada financeiro />}
+          />
+          <Route path={caminhos.minhaConta} element={<MinhaConta />} />
+          <Route path={caminhos.roteiro} element={<MeuRoteiro />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<NaoEncontrado />} />
     </Routes>
   );
 }
@@ -89,7 +130,9 @@ function Rotas() {
 export function App() {
   return (
     <HashRouter>
-      <Rotas />
+      <AutenticacaoProvider>
+        <Rotas />
+      </AutenticacaoProvider>
     </HashRouter>
   );
 }

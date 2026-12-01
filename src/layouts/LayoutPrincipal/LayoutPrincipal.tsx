@@ -1,8 +1,7 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { SideBar } from '../../components/layout/Sidebar/Sidebar';
 import { Header } from '../../components/layout/Header/Header';
-import { Button } from '../../components/Button/Button';
-import { GRUPOS_NAVEGACAO, itensNavegacao } from '../../constantes/navegacao';
+import { GRUPOS_NAVEGACAO } from '../../constantes/navegacao';
 import { obterMetadadosPagina } from '../../utils/obterMetadadosPagina';
 import { servicos } from '../../services';
 import { useEffect, useState } from 'react';
@@ -13,9 +12,9 @@ export interface LayoutOutletContext {
   atualizarPerfil: (perfil: Perfil) => void;
 }
 
+/** Monta sidebar, header e Outlet; carrega o perfil exibido no cabeçalho. */
 export function LayoutPrincipal() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const meta = obterMetadadosPagina(pathname);
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   useEffect(() => {
@@ -33,10 +32,8 @@ export function LayoutPrincipal() {
     };
   }, []);
   const outletContext: LayoutOutletContext = { atualizarPerfil: setPerfil };
-  const index = itensNavegacao.findIndex((i) => i.caminho === pathname);
-  function move(path: string) {
-    navigate(path);
-  }
+  // A navegação sequencial de demonstração não deve contornar as ações de reserva.
+
   return (
     <div className="layout-principal">
       <a
@@ -65,28 +62,8 @@ export function LayoutPrincipal() {
           tabIndex={-1}
           className="layout-principal__pagina"
         >
-          <Outlet key={pathname} context={outletContext} />
-          {index >= 0 && (
-            <nav
-              className="layout-principal__navegacao"
-              aria-label="Navegação de demonstração"
-            >
-              <Button
-                variante="contorno"
-                disabled={index === 0}
-                onClick={() => move(itensNavegacao[index - 1].caminho)}
-              >
-                ← Anterior
-              </Button>
-              <Button
-                variante="secundario"
-                disabled={index === itensNavegacao.length - 1}
-                onClick={() => move(itensNavegacao[index + 1].caminho)}
-              >
-                Próxima →
-              </Button>
-            </nav>
-          )}
+          {/* Não remontar o Provider de reserva ao trocar de etapa. */}
+          <Outlet context={outletContext} />
         </main>
       </div>
     </div>

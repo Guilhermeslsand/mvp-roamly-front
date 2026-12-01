@@ -1,0 +1,77 @@
+.autenticacao-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  background: var(--cor-fundo);
+}
+.autenticacao-layout__apresentacao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 5vw, 72px);
+  background: linear-gradient(145deg, #134e4a, #0f766e);
+  color: white;
+}
+.autenticacao-layout__apresentacao .logo__descricao {
+  color: #ccfbf1;
+}
+.autenticacao-layout__apresentacao h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  margin: 0 0 16px;
+}
+.autenticacao-layout__apresentacao p {
+  max-width: 42ch;
+  color: #ccfbf1;
+}
+.autenticacao-layout__conteudo {
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+.autenticacao-layout__cartao {
+  width: min(100%, 460px);
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-xl);
+  background: white;
+  box-shadow: var(--sombra-md);
+}
+.autenticacao-layout__cartao h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+.autenticacao-layout__descricao {
+  margin: 0 0 24px;
+  color: var(--cor-texto-secundario);
+}
+.autenticacao-layout__formulario {
+  display: grid;
+  gap: 16px;
+}
+.autenticacao-layout__campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.autenticacao-layout__entrada {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: var(--raio-md);
+  font: inherit;
+  font-weight: 400;
+  color: var(--cor-texto);
+  background: white;
+}
+.autenticacao-layout__link {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+.autenticacao-layout__link a {
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+}
