@@ -35,7 +35,7 @@ export function DestinationCard({
       <div className="destination-card__body">
         <Etiqueta variante="sucesso">
           {recommended
-            ? `${destination.match}% compatível (demo)`
+            ? `${destination.match}% compatível`
             : destination.country}
         </Etiqueta>
 
