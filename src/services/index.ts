@@ -1,7 +1,4 @@
 import type { Servicos } from './contratos';
-import { criarServicosLocais } from './local';
+import { criarServicosHttp } from './http';
 
-/** Ponto único de composição: trocar por criarServicosHttp() na integração REST. */
-export const servicos: Servicos = criarServicosLocais(
-  () => window.localStorage
-);
+export const servicos: Servicos = criarServicosHttp();
