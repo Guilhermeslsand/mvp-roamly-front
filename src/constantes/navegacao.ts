@@ -12,14 +12,15 @@ import {
   CreditCard,
   CircleCheck,
   CalendarDays,
-  Wallet,
-  Luggage,
   UserRound,
-  LayoutGrid,
 } from 'lucide-react';
 import type { GrupoMenu } from '../types/navegacao.tipos';
+
+/** Centraliza as rotas estáticas e as funções que incluem o código de uma reserva. */
 export const caminhos = {
   inicio: '/',
+  login: '/login',
+  cadastro: '/cadastro',
   viagem: '/trip',
   preferencias: '/preferences',
   destinos: '/destinations',
@@ -38,10 +39,16 @@ export const caminhos = {
   confirmacao: '/booking/confirmation',
   roteiro: '/itinerary',
   financeiro: '/finance',
-  listaBagagem: '/checklist',
+  roteiroDetalhe: '/itinerary/:codigo',
+  financeiroDetalhe: '/itinerary/:codigo/finance',
+  roteiroReserva: (codigo: string) =>
+    `/itinerary/${encodeURIComponent(codigo)}`,
+  financeiroReserva: (codigo: string) =>
+    `/itinerary/${encodeURIComponent(codigo)}/finance`,
   minhaConta: '/account',
-  sistemaDesign: '/design-system',
 } as const;
+
+/** Organiza as opções permanentes da sidebar; financeiro e bagagem não são links globais. */
 export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
   {
     id: 'planning',
@@ -139,18 +146,6 @@ export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
         icone: CalendarDays,
       },
       {
-        id: 'finance',
-        rotulo: 'Controle financeiro',
-        caminho: caminhos.financeiro,
-        icone: Wallet,
-      },
-      {
-        id: 'checklist',
-        rotulo: 'Checklist da mala',
-        caminho: caminhos.listaBagagem,
-        icone: Luggage,
-      },
-      {
         id: 'account',
         rotulo: 'Minha conta',
         caminho: caminhos.minhaConta,
@@ -158,19 +153,8 @@ export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
       },
     ],
   },
-  {
-    id: 'documentation',
-    titulo: 'Documentação',
-    itens: [
-      {
-        id: 'design-system',
-        rotulo: 'Design System',
-        caminho: caminhos.sistemaDesign,
-        icone: LayoutGrid,
-      },
-    ],
-  },
 ];
+/** Lista plana das opções para metadados e navegação entre etapas. */
 export const itensNavegacao = GRUPOS_NAVEGACAO.filter(
   (g) => g.id !== 'documentation'
 ).flatMap((g) => g.itens);

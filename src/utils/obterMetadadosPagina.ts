@@ -11,10 +11,17 @@ import { itensNavegacao, caminhos } from '../constantes/navegacao';
  * @returns Objeto contendo `titulo` e `descricao` para o cabeçalho da página.
  */
 export function obterMetadadosPagina(pathname: string) {
-  if (pathname === caminhos.sistemaDesign)
+  if (pathname.startsWith(`${caminhos.roteiro}/`))
     return {
-      titulo: 'Design System',
-      descricao: 'Documentação de componentes · Roamly',
+      titulo: pathname.endsWith('/finance')
+        ? 'Controle financeiro'
+        : 'Detalhes do roteiro',
+      descricao: 'Minha viagem · Roamly',
+    };
+  if (pathname.startsWith(`${caminhos.destinos}/`))
+    return {
+      titulo: 'Sugestões de destinos',
+      descricao: 'Planejamento · Roamly',
     };
   const index = itensNavegacao.findIndex((item) => item.caminho === pathname);
   return {
