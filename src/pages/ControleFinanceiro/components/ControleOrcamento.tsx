@@ -23,15 +23,14 @@ export function ControleOrcamento({
   salvando,
   aoAlterar,
   aoSalvar,
-}: ControleOrcamentoProps) {
-
+}: Readonly<ControleOrcamentoProps>) {
   const saldo = orcamento - total;
   const estourado = saldo < 0;
 
   return (
     <Card>
       <Formulario
-        className="finance-page__budget-edit"
+        className="controle-financeiro-page__budget-edit"
         onSubmit={aoSalvar}
       >
         <Campo
@@ -44,11 +43,7 @@ export function ControleOrcamento({
           onChange={(e) => aoAlterar(e.target.value)}
         />
 
-        <Button
-          type="submit"
-          tamanho="pequeno"
-          disabled={salvando}
-        >
+        <Button type="submit" tamanho="pequeno" disabled={salvando}>
           Salvar orçamento
         </Button>
       </Formulario>
@@ -61,9 +56,7 @@ export function ControleOrcamento({
       />
 
       <p>
-        {estourado
-          ? 'Acima do orçamento: '
-          : 'Saldo disponível: '}
+        {estourado ? 'Acima do orçamento: ' : 'Saldo disponível: '}
 
         {formatarMoeda(Math.abs(saldo))}
       </p>

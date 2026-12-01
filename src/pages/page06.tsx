@@ -3,7 +3,6 @@ import { Star } from 'lucide-react';
 import '../components/Card/Card.css';
 import '../components/Grid/Grid.css';
 
-
 const OPTIONS = [
   {
     id: 'qatar',
@@ -178,10 +177,14 @@ export function Comparacaodepassagens({ onMudarTela, onChoose }: Props) {
                     className={`w-full rounded-md py-2 text-xs font-semibold ${
                       buttonStyle[i]
                     } ${
-                      chosen === o.id ? 'ring-2 ring-teal-400 ring-offset-2' : ''
+                      chosen === o.id
+                        ? 'ring-2 ring-teal-400 ring-offset-2'
+                        : ''
                     }`}
                   >
-                    {chosen === o.id ? `✓ ${o.name} Selecionada` : `Escolher ${o.name}`}
+                    {chosen === o.id
+                      ? `✓ ${o.name} Selecionada`
+                      : `Escolher ${o.name}`}
                   </button>
                 </td>
               ))}

@@ -17,13 +17,19 @@ const PREFERENCIAS = [
   { icone: '☀️', titulo: 'Praia & Sol', caminho: caminhos.destinosPraia },
   { icone: '❄️', titulo: 'Neve & Frio', caminho: caminhos.destinosNeve },
   { icone: '🏢', titulo: 'Urbano & Cultura', caminho: caminhos.destinosUrbano },
-  { icone: '🧭', titulo: 'Trilhas & Aventura', caminho: caminhos.destinosTrilha },
+  {
+    icone: '🧭',
+    titulo: 'Trilhas & Aventura',
+    caminho: caminhos.destinosTrilha,
+  },
 ];
 
 /** Preferências de viagem (passo 2 do planejamento). */
 export function Preferencias() {
   const navigate = useNavigate();
-  const [caminhoSelecionado, setCaminhoSelecionado] = useState<string | null>(null);
+  const [caminhoSelecionado, setCaminhoSelecionado] = useState<string | null>(
+    null
+  );
 
   return (
     <div className="preferencias">
@@ -57,7 +63,9 @@ export function Preferencias() {
               <Button
                 disabled={caminhoSelecionado === null}
                 iconeDireita={<ArrowRight size={16} />}
-                onClick={() => caminhoSelecionado && navigate(caminhoSelecionado)}
+                onClick={() =>
+                  caminhoSelecionado && navigate(caminhoSelecionado)
+                }
               >
                 Avançar para Sugestões
               </Button>

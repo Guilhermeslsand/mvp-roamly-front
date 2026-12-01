@@ -20,23 +20,20 @@ export function FormularioDespesa({
   aoAlterarDescricao,
   aoAlterarValor,
   aoAdicionar,
-}: FormularioDespesaProps) {
-
+}: Readonly<FormularioDespesaProps>) {
   return (
     <>
       <h3>Adicionar despesa</h3>
 
       <Formulario
-        className="finance-page__budget-form"
+        className="controle-financeiro-page__budget-form"
         onSubmit={aoAdicionar}
       >
         <Campo
           rotulo="Descrição"
           required
           value={descricao}
-          onChange={(e) =>
-            aoAlterarDescricao(e.target.value)
-          }
+          onChange={(e) => aoAlterarDescricao(e.target.value)}
         />
 
         <Campo
@@ -46,15 +43,10 @@ export function FormularioDespesa({
           step="0.01"
           required
           value={valor}
-          onChange={(e) =>
-            aoAlterarValor(e.target.value)
-          }
+          onChange={(e) => aoAlterarValor(e.target.value)}
         />
 
-        <Button
-          type="submit"
-          disabled={salvando}
-        >
+        <Button type="submit" disabled={salvando}>
           Adicionar
         </Button>
       </Formulario>

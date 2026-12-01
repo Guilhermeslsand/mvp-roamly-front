@@ -7,9 +7,8 @@ import { Button } from '../../components/Button/Button';
 import { CabecalhoPagina } from '../../components/CabecalhoPagina/CabecalhoPagina';
 import { Campo } from '../../components/Field';
 import { Card } from '../../components/Card/Card';
-import { Etiqueta } from '../../components/Etiqueta/Etiqueta';
 import { Carregamento } from '../../components/Carregamento/Carregamento';
-import type { ResumoReserva } from '../../services/contratos';
+import type { DetalhesReserva } from '../../services/contratos';
 import { servicos } from '../../services';
 import type { Perfil } from '../../types/viagem';
 import { useOutletContext } from 'react-router-dom';
@@ -18,7 +17,7 @@ import './MinhaConta.css';
 
 export function MinhaConta() {
   const { atualizarPerfil } = useOutletContext<LayoutOutletContext>();
-  const [reserva, setReserva] = useState<ResumoReserva | null>(null);
+  const [reserva, setReserva] = useState<DetalhesReserva | null>(null);
   const [profile, setProfile] = useState<Perfil | null>(null);
   const [draft, setDraft] = useState<Perfil>({
     name: '',
@@ -96,25 +95,27 @@ export function MinhaConta() {
         </Button>
       </Alert>
     );
-  const { confirmed, destination } = reserva;
   return (
-    <div className="account-page" aria-busy={salvando}>
+    <div className="minha-conta-page" aria-busy={salvando}>
       {erro && <Alert variante="perigo">{erro}</Alert>}
       <CabecalhoPagina
         titulo="Minha conta"
-        descricao="Gerencie os dados fictícios do seu perfil. Os dados ficam salvos neste navegador."
+        descricao="Gerencie os dados da sua conta. As alterações são salvas no servidor."
       />
       <Card>
-        <div className="account-page__profile">
+        <div className="minha-conta-page__profile">
           <Avatar nome={profile.name} tamanho="grande" />
           <div>
             <h2>{profile.name}</h2>
-            <p className="account-page__muted">Perfil de demonstração</p>
+            <p className="minha-conta-page__muted">Seu perfil Roamly</p>
           </div>
         </div>
         <Formulario espacamento="grande" onSubmit={salvarPerfil}>
           <Campo
             rotulo="Nome"
+            disabled={salvando}
+            minLength={2}
+            maxLength={150}
             required
             value={draft.name}
             onChange={(e) => {
@@ -124,6 +125,7 @@ export function MinhaConta() {
           />
           <Campo
             rotulo="E-mail"
+            disabled={salvando}
             type="email"
             required
             value={draft.email}
@@ -134,6 +136,8 @@ export function MinhaConta() {
           />
           <Campo
             rotulo="Telefone"
+            disabled={salvando}
+            maxLength={40}
             type="tel"
             value={draft.phone}
             onChange={(e) => {
@@ -147,16 +151,9 @@ export function MinhaConta() {
             </Button>
           </FormularioAcoes>
           {saved && (
-            <Alert variante="sucesso">Perfil atualizado neste navegador.</Alert>
+            <Alert variante="sucesso">Perfil atualizado com sucesso.</Alert>
           )}
         </Formulario>
-      </Card>
-      <Card>
-        <h2>Minha compra</h2>
-        <p>Viagem para {destination.city}</p>
-        <Etiqueta variante={confirmed ? 'sucesso' : 'alerta'}>
-          {confirmed ? 'Confirmada (simulação)' : 'Em planejamento'}
-        </Etiqueta>
       </Card>
     </div>
   );

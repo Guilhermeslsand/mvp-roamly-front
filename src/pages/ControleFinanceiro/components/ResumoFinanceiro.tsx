@@ -11,8 +11,7 @@ export function ResumoFinanceiro({
   pacote,
   gastosExtras,
   total,
-}: ResumoFinanceiroProps) {
-
+}: Readonly<ResumoFinanceiroProps>) {
   const resumos = [
     { titulo: 'Pacote de viagem', valor: pacote },
     { titulo: 'Gastos extras', valor: gastosExtras },
@@ -20,12 +19,12 @@ export function ResumoFinanceiro({
   ];
 
   return (
-    <div className="finance-page__grid">
+    <div className="controle-financeiro-page__grid">
       {resumos.map(({ titulo, valor }) => (
         <Card key={titulo}>
           <h3>{titulo}</h3>
 
-          <strong className="finance-page__number">
+          <strong className="controle-financeiro-page__number">
             {formatarMoeda(valor)}
           </strong>
         </Card>

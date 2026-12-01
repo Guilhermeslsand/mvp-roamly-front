@@ -17,19 +17,13 @@ export function Confirmacao() {
         />
 
         <CardCorpo>
-          <div
-            className="confirmacao-pagina__linha confirmacao-pagina__linha--codigo"
-          >
+          <div className="confirmacao-pagina__linha confirmacao-pagina__linha--codigo">
             <span className="confirmacao-pagina__rotulo">
               Código da Reserva:
             </span>
-            <span className="confirmacao-pagina__codigo">
-              #TRV-89412-NEPAL
-            </span>
+            <span className="confirmacao-pagina__codigo">#TRV-89412-NEPAL</span>
           </div>
-          <div
-            className="confirmacao-pagina__linha confirmacao-pagina__linha--passageiro"
-          >
+          <div className="confirmacao-pagina__linha confirmacao-pagina__linha--passageiro">
             <span className="confirmacao-pagina__rotulo">
               Passageiro Principal:
             </span>

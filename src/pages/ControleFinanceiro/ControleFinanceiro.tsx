@@ -10,9 +10,11 @@ import { ControleOrcamento } from './components/ControleOrcamento';
 import { FormularioDespesa } from './components/FormularioDespesa';
 import { ResumoFinanceiro } from './components/ResumoFinanceiro';
 import { TabelaDespesas } from './components/TabelaDespesa';
-import './Financeiro.css';
+import { PageActions } from '../../components/PageActions/PageActions';
+import { caminhos } from '../../constantes/navegacao';
+import './ControleFinanceiro.css';
 
-export function Financeiro() {
+export function ControleFinanceiro({ codigo }: Readonly<{ codigo: string }>) {
   const [data, setData] = useState<DadosFinanceiros | null>(null);
   const [payable, setPayable] = useState(0);
   const [carregando, setCarregando] = useState(true);
@@ -25,7 +27,10 @@ export function Financeiro() {
 
   useEffect(() => {
     let ativo = true;
-    Promise.all([servicos.reserva.obter(), servicos.financeiro.obter()])
+    Promise.all([
+      servicos.reserva.obterPorCodigo(codigo),
+      servicos.financeiro.obter(codigo),
+    ])
       .then(([reserva, financeiro]) => {
         if (!ativo) return;
         setPayable(reserva.payable);
@@ -46,7 +51,7 @@ export function Financeiro() {
     return () => {
       ativo = false;
     };
-  }, [tentativa]);
+  }, [tentativa, codigo]);
 
   if (carregando)
     return <Carregamento mensagem="Carregando dados…" centralizado />;
@@ -65,21 +70,13 @@ export function Financeiro() {
         >
           Tentar novamente
         </Button>
+        <PageActions back={caminhos.roteiro} />
       </Alert>
     );
   const { budget, expenses } = data;
 
   const extra = expenses.reduce((sum, item) => sum + item.value, 0);
   const spent = payable + extra;
-  const saldo = budget - spent;
-  const estourado = saldo < 0;
-
-  const resumos = [
-    { titulo: 'Pacote de viagem', valor: payable },
-    { titulo: 'Gastos extras', valor: extra },
-    { titulo: 'Total estimado', valor: spent },
-  ];
-
   async function salvarOrcamento(e: FormEvent) {
     e.preventDefault();
     if (salvando) return;
@@ -87,6 +84,7 @@ export function Financeiro() {
     setErro(null);
     try {
       const atualizado = await servicos.financeiro.atualizarOrcamento(
+        codigo,
         Number(budgetDraft)
       );
       setData(atualizado);
@@ -107,7 +105,11 @@ export function Financeiro() {
     setErro(null);
     try {
       setData(
-        await servicos.financeiro.adicionarDespesa(description, Number(value))
+        await servicos.financeiro.adicionarDespesa(
+          codigo,
+          description,
+          Number(value)
+        )
       );
       setDescription('');
       setValue('');
@@ -125,7 +127,7 @@ export function Financeiro() {
     setSalvando(true);
     setErro(null);
     try {
-      setData(await servicos.financeiro.removerDespesa(id));
+      setData(await servicos.financeiro.removerDespesa(codigo, id));
     } catch (e) {
       setErro(
         e instanceof Error ? e.message : 'Não foi possível remover a despesa.'
@@ -136,52 +138,42 @@ export function Financeiro() {
   }
 
   return (
-  <div
-    className="finance-page"
-    aria-busy={salvando}
-  >
-    {erro && (
-      <Alert variante="perigo">
-        {erro}
-      </Alert>
-    )}
+    <div className="controle-financeiro-page" aria-busy={salvando}>
+      {erro && <Alert variante="perigo">{erro}</Alert>}
 
-    <CabecalhoPagina
-      titulo="Controle financeiro"
-      descricao="Acompanhe o custo do pacote e suas despesas adicionais."
-    />
-
-    <ResumoFinanceiro
-      pacote={payable}
-      gastosExtras={extra}
-      total={spent}
-    />
-
-    <ControleOrcamento
-      orcamento={budget}
-      total={spent}
-      valorFormulario={budgetDraft}
-      salvando={salvando}
-      aoAlterar={setBudgetDraft}
-      aoSalvar={salvarOrcamento}
-    />
-
-    <Card>
-      <FormularioDespesa
-        descricao={description}
-        valor={value}
-        salvando={salvando}
-        aoAlterarDescricao={setDescription}
-        aoAlterarValor={setValue}
-        aoAdicionar={adicionarDespesa}
+      <CabecalhoPagina
+        titulo="Controle financeiro"
+        descricao={`Acompanhe as despesas da reserva ${codigo}.`}
       />
 
-      <TabelaDespesas
-        despesas={expenses}
+      <ResumoFinanceiro pacote={payable} gastosExtras={extra} total={spent} />
+
+      <ControleOrcamento
+        orcamento={budget}
+        total={spent}
+        valorFormulario={budgetDraft}
         salvando={salvando}
-        aoRemover={removerDespesa}
+        aoAlterar={setBudgetDraft}
+        aoSalvar={salvarOrcamento}
       />
-    </Card>
-  </div>
-);
+
+      <Card>
+        <FormularioDespesa
+          descricao={description}
+          valor={value}
+          salvando={salvando}
+          aoAlterarDescricao={setDescription}
+          aoAlterarValor={setValue}
+          aoAdicionar={adicionarDespesa}
+        />
+
+        <TabelaDespesas
+          despesas={expenses}
+          salvando={salvando}
+          aoRemover={removerDespesa}
+        />
+      </Card>
+      <PageActions back={caminhos.roteiro} />
+    </div>
+  );
 }

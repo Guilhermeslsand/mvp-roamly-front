@@ -5,10 +5,7 @@ import { FormularioGrupo } from '../../../../components/Formulario/Formulario';
 export function DadosPagamento() {
   return (
     <Card className="pagamento-pagina__dados">
-      <Campo
-        rotulo="Número do Cartão"
-        defaultValue="4532 •••• •••• 8912"
-      />
+      <Campo rotulo="Número do Cartão" defaultValue="4532 •••• •••• 8912" />
 
       <FormularioGrupo colunas={2} className="pagamento-pagina__grupo">
         <Campo rotulo="Validade" defaultValue="08/30" />

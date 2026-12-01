@@ -1,14 +1,14 @@
-.account-page {
+.minha-conta-page {
   display: grid;
   gap: 24px;
 }
 
-.account-page__muted {
+.minha-conta-page__muted {
   color: var(--cor-texto-secundario);
   font-size: 0.875rem;
 }
 
-.account-page__profile {
+.minha-conta-page__profile {
   display: flex;
   gap: 16px;
   align-items: center;

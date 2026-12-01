@@ -21,25 +21,57 @@ export function DadosViagem() {
 
         <form className="dados-viagem__formulario">
           <Grid colunas={2}>
-            <Campo rotulo="Cidade de origem" name="origem" defaultValue="São Paulo - GRU" placeholder="Ex: São Paulo - GRU" />
-            <Campo rotulo="Cidade de destino" name="destino" defaultValue="Kathmandu - Nepal" placeholder="Ex: Kathmandu - Nepal" />
+            <Campo
+              rotulo="Cidade de origem"
+              name="origem"
+              defaultValue="São Paulo - GRU"
+              placeholder="Ex: São Paulo - GRU"
+            />
+            <Campo
+              rotulo="Cidade de destino"
+              name="destino"
+              defaultValue="Kathmandu - Nepal"
+              placeholder="Ex: Kathmandu - Nepal"
+            />
 
-            <Campo rotulo="Data de partida (ida)" name="data-ida" type="date" defaultValue="2026-05-12" />
-            <Campo rotulo="Data de retorno (volta)" name="data-volta" type="date" defaultValue="2026-05-25" />
+            <Campo
+              rotulo="Data de partida (ida)"
+              name="data-ida"
+              type="date"
+              defaultValue="2026-05-12"
+            />
+            <Campo
+              rotulo="Data de retorno (volta)"
+              name="data-volta"
+              type="date"
+              defaultValue="2026-05-25"
+            />
 
-            <CampoSelect rotulo="Quantidade de passageiros" name="passageiros" defaultValue="2-adultos">
+            <CampoSelect
+              rotulo="Quantidade de passageiros"
+              name="passageiros"
+              defaultValue="2-adultos"
+            >
               <option value="2-adultos">2 Adultos (Casal)</option>
               <option value="1-adulto">1 Adulto</option>
               <option value="familia">Família</option>
             </CampoSelect>
-            <CampoSelect rotulo="Motivo / tipo de viagem" name="motivo" defaultValue="ferias-lazer">
+            <CampoSelect
+              rotulo="Motivo / tipo de viagem"
+              name="motivo"
+              defaultValue="ferias-lazer"
+            >
               <option value="ferias-lazer">Férias & Lazer</option>
               <option value="negocios">Negócios</option>
             </CampoSelect>
           </Grid>
 
           <div className="dados-viagem__rodape">
-            <PageActions back={caminhos.inicio} next={caminhos.preferencias} label="Avançar para Preferências" />
+            <PageActions
+              back={caminhos.inicio}
+              next={caminhos.preferencias}
+              label="Avançar para Preferências"
+            />
           </div>
         </form>
       </Card>

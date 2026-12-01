@@ -1,0 +1,36 @@
+/* BLOCK: Meu Roteiro page
+   Composição visual específica da página Meu Roteiro. */
+
+.meu-roteiro-page {
+  display: grid;
+  gap: 24px;
+}
+
+.meu-roteiro-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.meu-roteiro-page__number {
+  font-size: 1.7rem;
+  color: var(--cor-primaria-escura);
+}
+
+.meu-roteiro-page,
+.meu-roteiro-page__grid > * {
+  min-width: 0;
+}
+
+.meu-roteiro-page__number {
+  overflow-wrap: anywhere;
+}
+
+.meu-roteiro-page .table__estrutura {
+  min-width: 760px;
+}
+.meu-roteiro-page .table__celula:first-child {
+  overflow-wrap: anywhere;
+  max-width: 240px;
+}

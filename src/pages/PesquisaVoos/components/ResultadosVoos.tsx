@@ -14,7 +14,10 @@ export function ResultadosVoos({
   onSelecionar,
 }: ResultadosVoosProps) {
   return (
-    <section className="pesquisa-voos__resultados" aria-label="Voos encontrados">
+    <section
+      className="pesquisa-voos__resultados"
+      aria-label="Voos encontrados"
+    >
       <div className="pesquisa-voos__lista">
         {voos.length === 0 ? (
           <p role="status" className="pesquisa-voos__sem-resultados">
@@ -36,9 +39,8 @@ export function ResultadosVoos({
                   <div className="pesquisa-voos__companhia-dados">
                     <p className="pesquisa-voos__nome">{voo.airline}</p>
                     <p className="pesquisa-voos__detalhe">
-                      {voo.stops}{' '}
-                      {voo.stops === 1 ? 'parada' : 'paradas'} ({voo.stopCity})
-                      {' • '}
+                      {voo.stops} {voo.stops === 1 ? 'parada' : 'paradas'} (
+                      {voo.stopCity}){' • '}
                       {voo.duration}
                     </p>
                   </div>

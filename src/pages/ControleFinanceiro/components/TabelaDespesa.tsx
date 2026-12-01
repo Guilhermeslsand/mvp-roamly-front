@@ -14,8 +14,7 @@ export function TabelaDespesas({
   despesas,
   salvando,
   aoRemover,
-}: TabelaDespesasProps) {
-
+}: Readonly<TabelaDespesasProps>) {
   return (
     <Table
       titulo="Despesas adicionais"
@@ -30,8 +29,7 @@ export function TabelaDespesas({
         {
           id: 'value',
           titulo: 'Valor',
-          renderizar: (despesa) =>
-            formatarMoeda(despesa.value),
+          renderizar: (despesa) => formatarMoeda(despesa.value),
         },
         {
           id: 'action',

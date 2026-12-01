@@ -55,16 +55,16 @@ const TABLE_ROWS: {
     label: 'Preço Total',
     className: (option) =>
       `comparar-voos__preco ${option.recommended ? 'comparar-voos__preco--recomendado' : ''}`,
-    render: (option) => (
-      brl(option.price)
-    ),
+    render: (option) => brl(option.price),
   },
   {
     label: 'Tempo de Voo Total',
     render: (option) => (
       <>
         {option.duration}{' '}
-        {option.durationNote && <span className="comparar-voos__nota">{option.durationNote}</span>}
+        {option.durationNote && (
+          <span className="comparar-voos__nota">{option.durationNote}</span>
+        )}
       </>
     ),
   },
@@ -110,7 +110,10 @@ export function CompararVoos({ onMudarTela, onChoose }: Props) {
           <span>Tela 6 de 16</span>
           <strong>6. Comparar Voos</strong>
         </div>
-        <nav className="comparar-voos__navegacao" aria-label="Navegação da etapa">
+        <nav
+          className="comparar-voos__navegacao"
+          aria-label="Navegação da etapa"
+        >
           <button
             type="button"
             className="comparar-voos__botao-navegacao"
@@ -128,7 +131,10 @@ export function CompararVoos({ onMudarTela, onChoose }: Props) {
         </nav>
       </div>
 
-      <section className="comparar-voos__painel" aria-labelledby="titulo-comparacao">
+      <section
+        className="comparar-voos__painel"
+        aria-labelledby="titulo-comparacao"
+      >
         <div className="comparar-voos__cabecalho">
           <div>
             <h1 id="titulo-comparacao">6. Tabela Comparativa de Voos</h1>
@@ -151,11 +157,17 @@ export function CompararVoos({ onMudarTela, onChoose }: Props) {
                 {OPTIONS.map((option) => (
                   <th
                     key={option.id}
-                    className={option.recommended ? 'comparar-voos__coluna--recomendada' : ''}
+                    className={
+                      option.recommended
+                        ? 'comparar-voos__coluna--recomendada'
+                        : ''
+                    }
                   >
                     {option.label}{' '}
                     {option.recommended && (
-                      <span className="comparar-voos__recomendacao">★ Recomendada</span>
+                      <span className="comparar-voos__recomendacao">
+                        ★ Recomendada
+                      </span>
                     )}
                   </th>
                 ))}
@@ -179,7 +191,9 @@ export function CompararVoos({ onMudarTela, onChoose }: Props) {
                     <button
                       type="button"
                       className={`comparar-voos__escolher comparar-voos__escolher--${index + 1} ${
-                        chosen === option.id ? 'comparar-voos__escolher--selecionado' : ''
+                        chosen === option.id
+                          ? 'comparar-voos__escolher--selecionado'
+                          : ''
                       }`}
                       aria-pressed={chosen === option.id}
                       onClick={() => choose(option.id)}

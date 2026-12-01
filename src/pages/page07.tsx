@@ -82,13 +82,16 @@ export function Hospedagem({
                   <div className="hospedagem__imagem" aria-hidden="true" />
                   <h2>{hotel.name}</h2>
                   <p>
-                    Café da manhã incluso • Wi-Fi Grátis • Vista para as Montanhas
+                    Café da manhã incluso • Wi-Fi Grátis • Vista para as
+                    Montanhas
                   </p>
                 </div>
                 <div className="hospedagem__rodape">
                   <div className="hospedagem__preco">
                     <strong>{brl(hotel.perNight)}</strong>
-                    <span>{brl(hotel.perNight * NIGHTS)} ({NIGHTS} noites)</span>
+                    <span>
+                      {brl(hotel.perNight * NIGHTS)} ({NIGHTS} noites)
+                    </span>
                   </div>
                   <button
                     type="button"

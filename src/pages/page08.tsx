@@ -38,12 +38,7 @@ interface Props {
   onChange?: (selectedIds: string[]) => void;
 }
 
-export function Passeios({
-  onMudarTela,
-  onNext,
-  onNavigate,
-  onChange,
-}: Props) {
+export function Passeios({ onMudarTela, onNext, onNavigate, onChange }: Props) {
   const [added, setAdded] = useState<string[]>(['everest']);
 
   const toggle = (id: string) => {
@@ -92,7 +87,9 @@ export function Passeios({
         <header className="passeios__cabecalho">
           <div>
             <h1 id="titulo-passeios">8. Adicionar Passeios e Experiências</h1>
-            <p>Personalize seu pacote adicionando tours guiados ao seu roteiro.</p>
+            <p>
+              Personalize seu pacote adicionando tours guiados ao seu roteiro.
+            </p>
           </div>
           <button type="button" onClick={irParaResumo}>
             Ir para Resumo da Compra <span aria-hidden="true">›</span>

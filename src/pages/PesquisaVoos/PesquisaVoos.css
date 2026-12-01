@@ -313,7 +313,9 @@
     height: 24px;
   }
 
-  .layout-principal:has(.pesquisa-voos) .logo__texto:has(.logo__descricao) strong {
+  .layout-principal:has(.pesquisa-voos)
+    .logo__texto:has(.logo__descricao)
+    strong {
     font-size: 10px;
   }
 

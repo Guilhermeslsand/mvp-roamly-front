@@ -24,10 +24,7 @@ export function Passageiros() {
             <FormularioGrupo colunas={2} className="passageiros__grupo">
               <Campo rotulo="Nome Completo" defaultValue="Ashik Kumar" />
               <Campo rotulo="Número do Passaporte" defaultValue="FP9823412" />
-              <Campo
-                rotulo="Data de Nascimento"
-                defaultValue="14/08/1995"
-              />
+              <Campo rotulo="Data de Nascimento" defaultValue="14/08/1995" />
               <Campo
                 rotulo="E-mail de Contato"
                 type="email"
@@ -44,10 +41,7 @@ export function Passageiros() {
           >
             <FormularioGrupo colunas={2} className="passageiros__grupo">
               <Campo rotulo="Nome Completo" defaultValue="Mariana Silva" />
-              <Campo
-                rotulo="Número do Passaporte"
-                defaultValue="FP4410923"
-              />
+              <Campo rotulo="Número do Passaporte" defaultValue="FP4410923" />
             </FormularioGrupo>
           </FormularioSecao>
         </Card>
