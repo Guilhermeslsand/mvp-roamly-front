@@ -6,15 +6,17 @@ import './ItemNav.css';
 export interface ItemNavProps {
   item: ItemMenu;
   ativo: boolean;
+  aoNavegar: () => void;
 }
 
 /** Link semântico com destaque para a rota atual. */
-export function ItemNav({ item, ativo }: Readonly<ItemNavProps>) {
+export function ItemNav({ item, ativo, aoNavegar }: Readonly<ItemNavProps>) {
   const Icone = item.icone;
   return (
     <NavLink
       to={item.caminho}
-      end={item.caminho !== "/itinerary"}
+      onClick={aoNavegar}
+      end={item.caminho !== '/itinerary'}
       aria-label={item.rotulo}
       className={({ isActive }) =>
         `item-nav${isActive || ativo ? ' item-nav--ativo' : ''}`

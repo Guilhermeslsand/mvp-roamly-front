@@ -4,8 +4,10 @@ import { GrupoNav } from '../GrupoNav/GrupoNav';
 import './Sidebar.css';
 
 /** Configura grupos de navegação e identificação da aplicação. */
-export interface SideBarProps {
+export interface SidebarProps {
   id?: string;
+  aberto: boolean;
+  aoNavegar: () => void;
   grupos: readonly GrupoMenu[];
   caminhoAtual: string;
   imagemLogo?: string;
@@ -13,21 +15,28 @@ export interface SideBarProps {
 }
 
 /** Menu permanente: reutiliza a composição do layout e o visual do menu legado. */
-export function SideBar({
+export function Sidebar({
   id = 'sidebar',
+  aberto,
+  aoNavegar,
   grupos,
   caminhoAtual,
   imagemLogo,
   versao,
-}: Readonly<SideBarProps>) {
+}: Readonly<SidebarProps>) {
   return (
-    <aside id={id} className="sidebar">
+    <aside id={id} className={`sidebar${aberto ? ' sidebar--aberta' : ''}`}>
       <div className="sidebar__marca">
         <Logo imagem={imagemLogo} nome="ROAMLY" descricao="Travel Planner" />
       </div>
       <nav className="sidebar__navegacao" aria-label="Navegação principal">
         {grupos.map((grupo) => (
-          <GrupoNav key={grupo.id} grupo={grupo} caminhoAtual={caminhoAtual} />
+          <GrupoNav
+            key={grupo.id}
+            grupo={grupo}
+            caminhoAtual={caminhoAtual}
+            aoNavegar={aoNavegar}
+          />
         ))}
       </nav>
       {versao && <footer className="sidebar__rodape">Roamly · {versao}</footer>}

@@ -24,11 +24,72 @@
   gap: 12px;
 }
 
-.header__perfil { min-width: 0; max-width: 50%; color: var(--cor-texto); text-decoration: none; border: 1px solid var(--cor-borda); padding: 6px 12px; border-radius: 12px; transition: background .2s; }
-.header__perfil:hover { background: var(--cor-primaria-clara); }
-.header__perfil .avatar { flex-shrink: 0; }
-.header__perfil-texto { display: flex; flex-direction: column; min-width: 0; }
-.header__perfil-texto strong { font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.header__perfil-texto small { font-size: .75rem; color: var(--cor-texto-secundario); }
-.header__perfil-icone { flex-shrink: 0; color: var(--cor-texto-secundario); }
-@media(max-width: 640px) { .header { padding: 0 12px; gap: 8px; } .header__perfil { padding: 4px 6px; gap: 6px; } .header__perfil-icone { display: none; } .header__informacoes { min-width: 0; } }
+.header__perfil {
+  min-width: 0;
+  max-width: 50%;
+  color: var(--cor-texto);
+  text-decoration: none;
+  border: 1px solid var(--cor-borda);
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.header__perfil:hover {
+  background: var(--cor-primaria-clara);
+}
+.header__perfil .avatar {
+  flex-shrink: 0;
+}
+.header__perfil-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.header__perfil-texto strong {
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header__perfil-texto small {
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+}
+.header__perfil-icone {
+  flex-shrink: 0;
+  color: var(--cor-texto-secundario);
+}
+@media (max-width: 640px) {
+  .header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .header__perfil {
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  .header__perfil-icone {
+    display: none;
+  }
+  .header__informacoes {
+    min-width: 0;
+  }
+}
+
+.header__menu {
+  display: none;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-2);
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-texto);
+}
+@media (max-width: 700px) {
+  .header__menu {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

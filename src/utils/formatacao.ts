@@ -4,7 +4,7 @@ export const formatarMoeda = (value: number) =>
 
 /** Resolve arquivos de public/images respeitando a base do Vite. */
 export const obterUrlImagem = (name: string) =>
-  `${import.meta.env.BASE_URL}images/${encodeURIComponent(name)}`;
+  `https://api-a3-usab.duckdns.org/images/${encodeURIComponent(name)}`;
 
 /** Apresenta datas civis ISO em DD/MM/AAAA sem conversão de fuso horário. */
 export const formatarData = (data: string) =>

@@ -340,7 +340,9 @@ export const reserva = (r: ReservaApi): DetalhesReserva => ({
 /** Converte o orçamento e as despesas da reserva selecionada. */
 export function financeiro(f: FinanceiroApi): DadosFinanceiros {
   if (!Number.isFinite(f.valor_pacote)) {
-    throw new Error('A API não retornou o valor do pacote. Atualize o backend para a versão compatível.');
+    throw new Error(
+      'A API não retornou o valor do pacote. Atualize o backend para a versão compatível.'
+    );
   }
   return {
     payable: f.valor_pacote,
@@ -371,7 +373,6 @@ export const perfilApi = (p: Partial<Perfil>): Partial<PerfilApi> => ({
   telefone: p.phone,
 });
 
-
 /** Contrato compacto em português recebido pela listagem de reservas. */
 export interface ResumoReservaApi {
   codigo_reserva: string;
@@ -383,7 +384,9 @@ export interface ResumoReservaApi {
 /** Converte a resposta compacta para os tipos utilizados nas telas. */
 export function resumoReserva(r: ResumoReservaApi): ResumoReserva {
   if (!codigoReservaValido(r.codigo_reserva)) {
-    throw new Error('A API retornou uma reserva sem código válido. Verifique o contrato de GET /reservas.');
+    throw new Error(
+      'A API retornou uma reserva sem código válido. Verifique o contrato de GET /reservas.'
+    );
   }
   return {
     bookingCode: r.codigo_reserva,

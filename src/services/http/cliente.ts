@@ -14,7 +14,6 @@ export const urlApi = endereco.endsWith('/api/v1')
   ? endereco
   : `${endereco}/api/v1`;
 
-
 //** Troca os tokens e invalida renovações iniciadas na sessão anterior. */
 export function definirSessao(novos: Tokens | null) {
   geracao++;
@@ -139,7 +138,12 @@ export async function autenticar(
   const anterior = geracao;
   // As rotas /auth/* recebem os campos originais em inglês e retornam JWTs em JSON.
   const corpo = cadastro
-    ? { name: dados.nome, email: dados.email, cpf: dados.cpf, password: dados.senha }
+    ? {
+        name: dados.nome,
+        email: dados.email,
+        cpf: dados.cpf,
+        password: dados.senha,
+      }
     : { email: dados.email, password: dados.senha };
   const novos = await ler<Tokens>(
     await enviar(cadastro ? '/auth/register' : '/auth/login', 'POST', corpo)

@@ -7,7 +7,9 @@ import { servicos } from '../services';
 import type { DetalhesReserva } from '../services/contratos';
 
 /** Mantém um único rascunho durante o fluxo de planejamento e compra. */
-export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>) {
+export function ReservaProvider({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   const [reserva, setReserva] = useState<DetalhesReserva | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [rotaSalvando, setRotaSalvando] = useState<string | null>(null);
@@ -17,17 +19,24 @@ export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>)
   const ativo = useRef(false);
   const { key } = useLocation();
   const rotaAtual = useRef(key);
-  const consulta = useRef<{ tentativa: number; promessa: Promise<DetalhesReserva> } | null>(null);
+  const consulta = useRef<{
+    tentativa: number;
+    promessa: Promise<DetalhesReserva>;
+  } | null>(null);
   const servico = servicos.reserva;
 
   // Uma resposta atrasada não deve atualizar um Provider já desmontado (ex.: logout).
   useLayoutEffect(() => {
     ativo.current = true;
-    return () => { ativo.current = false; };
+    return () => {
+      ativo.current = false;
+    };
   }, []);
 
   // Identifica a etapa atual sem remontar o contexto a cada navegação.
-  useLayoutEffect(() => { rotaAtual.current = key; }, [key]);
+  useLayoutEffect(() => {
+    rotaAtual.current = key;
+  }, [key]);
 
   // Recupera o rascunho ao entrar no fluxo ou ao solicitar uma nova consulta.
   useEffect(() => {
@@ -37,12 +46,21 @@ export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>)
       consulta.current = { tentativa, promessa: servico.obter() };
     }
     consulta.current.promessa
-      .then(dados => { if (vigente) setReserva(dados); })
-      .catch((e: unknown) => {
-        if (vigente) setErro(e instanceof Error ? e.message : 'Falha ao carregar a viagem.');
+      .then((dados) => {
+        if (vigente) setReserva(dados);
       })
-      .finally(() => { if (vigente) setCarregando(false); });
-    return () => { vigente = false; };
+      .catch((e: unknown) => {
+        if (vigente)
+          setErro(
+            e instanceof Error ? e.message : 'Falha ao carregar a viagem.'
+          );
+      })
+      .finally(() => {
+        if (vigente) setCarregando(false);
+      });
+    return () => {
+      vigente = false;
+    };
   }, [servico, tentativa]);
 
   /** Solicita uma nova leitura do servidor, sem alterar os dados persistidos. */
@@ -50,12 +68,23 @@ export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>)
     if (operando.current || carregando) return;
     setErro('');
     setCarregando(true);
-    setTentativa(n => n + 1);
+    setTentativa((n) => n + 1);
   }
 
   /** Persiste uma alteração por vez e substitui o estado pela resposta completa da API. */
-  async function executar(acao: () => Promise<DetalhesReserva>, aoConcluir?: () => void): Promise<boolean> {
-    if (operando.current || carregando || !reserva || !ativo.current) return false;
+  async function executar(
+    acao: () => Promise<DetalhesReserva>,
+    aoConcluir?: () => void,
+    permitirConfirmada = false
+  ): Promise<boolean> {
+    if (
+      operando.current ||
+      carregando ||
+      !reserva ||
+      !ativo.current ||
+      (reserva.confirmed && !permitirConfirmada)
+    )
+      return false;
     const origem = rotaAtual.current;
     operando.current = true;
     setRotaSalvando(origem);
@@ -68,7 +97,10 @@ export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>)
       if (rotaAtual.current === origem) aoConcluir?.();
       return true;
     } catch (e) {
-      if (ativo.current) setErro(e instanceof Error ? e.message : 'Não foi possível salvar a reserva.');
+      if (ativo.current)
+        setErro(
+          e instanceof Error ? e.message : 'Não foi possível salvar a reserva.'
+        );
       return false;
     } finally {
       operando.current = false;
@@ -84,15 +116,21 @@ export function ReservaProvider({ children }: Readonly<{ children: ReactNode }>)
     salvando: rotaSalvando !== null,
     erro,
     carregarReserva,
-    iniciarReserva: () => executar(() => servico.iniciar()),
-    atualizarViagem: (dados, aoConcluir) => executar(() => servico.atualizarViagem(dados), aoConcluir),
-    selecionarVoo: id => executar(() => servico.selecionarVoo(id)),
-    selecionarHotel: id => executar(() => servico.selecionarHotel(id)),
-    alternarPasseio: id => executar(() => servico.alternarPasseio(id)),
-    salvarPassageiros: (passageiros, aoConcluir) => executar(() => servico.salvarPassageiros(passageiros), aoConcluir),
-    selecionarPagamento: (metodo, parcelas) => executar(() => servico.selecionarPagamento(metodo, parcelas)),
-    confirmarReserva: (aceitou, valorEsperado, aoConcluir) => executar(() => servico.confirmar(aceitou, valorEsperado), aoConcluir),
+    iniciarReserva: () => executar(() => servico.iniciar(), undefined, true),
+    atualizarViagem: (dados, aoConcluir) =>
+      executar(() => servico.atualizarViagem(dados), aoConcluir),
+    selecionarVoo: (id) => executar(() => servico.selecionarVoo(id)),
+    selecionarHotel: (id) => executar(() => servico.selecionarHotel(id)),
+    alternarPasseio: (id) => executar(() => servico.alternarPasseio(id)),
+    salvarPassageiros: (passageiros, aoConcluir) =>
+      executar(() => servico.salvarPassageiros(passageiros), aoConcluir),
+    selecionarPagamento: (metodo, parcelas) =>
+      executar(() => servico.selecionarPagamento(metodo, parcelas)),
+    confirmarReserva: (aceitou, valorEsperado, aoConcluir) =>
+      executar(() => servico.confirmar(aceitou, valorEsperado), aoConcluir),
   };
 
-  return <ReservaContext.Provider value={valor}>{children}</ReservaContext.Provider>;
+  return (
+    <ReservaContext.Provider value={valor}>{children}</ReservaContext.Provider>
+  );
 }

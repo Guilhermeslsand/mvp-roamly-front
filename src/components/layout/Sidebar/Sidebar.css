@@ -41,17 +41,19 @@
   border-top: 1px solid #1e293b;
   flex-shrink: 0;
 }
-/* Em telas pequenas o menu permanece visível, acima do conteúdo, sem sobreposição. */
 @media (max-width: 700px) {
   .sidebar {
-    position: static;
-    width: 100%;
+    display: none;
+    position: fixed;
+    top: var(--altura-cabecalho);
+    left: 0;
+    bottom: 0;
     height: auto;
-    border-right: 0;
+    width: min(85vw, var(--largura-sidebar));
+    z-index: 250;
+    box-shadow: var(--sombra-lg);
   }
-  .sidebar__navegacao {
-    flex: none;
-    max-height: 36vh;
-    min-height: 120px;
+  .sidebar--aberta {
+    display: flex;
   }
 }
