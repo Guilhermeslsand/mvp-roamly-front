@@ -67,6 +67,13 @@ export function criarServicosHttp(): Servicos {
         requisitar<ReservaApi>(`/reservas/${codificarReserva(codigo)}`).then(
           reserva
         ),
+      // Edita exclusivamente o passageiro do registro histórico indicado (índice baseado em zero).
+      atualizarPassageiro: (codigo, indice, passageiro) =>
+        requisitar<ReservaApi>(
+          `/reservas/${codificarReserva(codigo)}/passageiros/${indice}`,
+          'PATCH',
+          passageiroApi(passageiro)
+        ).then(reserva),
       // Consulta a programação do planejamento atual (endpoint legado).
       roteiro: () => requisitar<RoteiroApi>('/reserva/roteiro').then(roteiro),
       // Persiste campos alterados da viagem e recebe a nova cotação.

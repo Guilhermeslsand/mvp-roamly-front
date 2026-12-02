@@ -1,8 +1,10 @@
+import type { DetalhesReserva } from '../../../../services/contratos';
+import { formatarMoeda } from '../../../../utils/formatacao';
 import { useNavigate } from 'react-router-dom';
 import { caminhos } from '../../../../constantes/navegacao';
 import '../../Reserva.css';
 
-export function ResumoFinanceiro() {
+export function ResumoFinanceiro({ reserva, salvando }: Readonly<{ reserva: DetalhesReserva; salvando: boolean }>) {
   const navigate = useNavigate();
 
   return (
@@ -30,20 +32,20 @@ export function ResumoFinanceiro() {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>Passagens (2x):</span>
-          <span>R$ 10.400</span>
+          <span>Passagens ({reserva.trip.passengers}x):</span>
+          <span>{formatarMoeda(reserva.costs.flights)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>Hospedagem (13nts):</span>
-          <span>R$ 3.640</span>
+          <span>Hospedagem ({reserva.nights}nts):</span>
+          <span>{formatarMoeda(reserva.costs.hotel)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>Passeios Adicionais:</span>
-          <span>R$ 1.450</span>
+          <span>{formatarMoeda(reserva.costs.tours)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>Taxas de Embarque:</span>
-          <span>R$ 380</span>
+          <span>{formatarMoeda(reserva.costs.fees)}</span>
         </div>
       </div>
 
@@ -59,13 +61,13 @@ export function ResumoFinanceiro() {
         }}
       >
         <span>TOTAL DA VIAGEM:</span>
-        <span>R$ 15.870</span>
+        <span>{formatarMoeda(reserva.total)}</span>
       </div>
 
       <button
         type="button"
         className="btn-continuar-passageiros"
-        onClick={() => navigate(caminhos.passageiros)}
+        disabled={salvando} onClick={() => navigate(caminhos.passageiros)}
       >
         Continuar para Passageiros
       </button>

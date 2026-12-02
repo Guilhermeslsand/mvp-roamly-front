@@ -1,19 +1,4 @@
-body:has(.passeios) {
-  margin: 0;
-}
-
-.layout-principal:has(.passeios) .header,
-.layout-principal:has(.passeios) .layout-principal__navegacao {
-  display: none;
-}
-
-.layout-principal:has(.passeios) .layout-principal__pagina {
-  min-height: 100vh;
-  padding: 12px 32px 32px;
-}
-
 .passeios {
-  min-height: 100vh;
   color: #172033;
 }
 
@@ -34,7 +19,7 @@ body:has(.passeios) {
 
 .passeios__progresso {
   min-width: 0;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .passeios__progresso span {
@@ -42,26 +27,26 @@ body:has(.passeios) {
   border-radius: 5px;
   background: #e3f7f5;
   color: #087e76;
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .passeios__progresso strong {
   overflow: hidden;
   color: #202939;
-  font-size: 14px;
+  font-size: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .passeios__navegacao button {
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 13px;
   border: 1px solid #dbe2ea;
   border-radius: 7px;
   background: #fff;
   color: #334155;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -75,8 +60,8 @@ body:has(.passeios) {
 }
 
 .passeios__painel {
-  min-height: clamp(385px, calc(100vh - 210px), 510px);
-  margin-top: 56px;
+  min-height: 0;
+  margin-top: 20px;
   padding: 24px 27px 28px;
   border: 1px solid #eef1f4;
   border-radius: 10px;
@@ -94,7 +79,7 @@ body:has(.passeios) {
 
 .passeios__cabecalho h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 750;
   line-height: 1.35;
 }
@@ -102,26 +87,26 @@ body:has(.passeios) {
 .passeios__cabecalho p {
   margin: 4px 0 0;
   color: #64748b;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .passeios__cabecalho > button {
   flex: 0 0 auto;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: 7px;
   background: #0d9488;
   color: #fff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .passeios__cabecalho > button span {
   margin-left: 3px;
-  font-size: 11px;
+  font-size: 14px;
   vertical-align: -1px;
 }
 
@@ -132,11 +117,11 @@ body:has(.passeios) {
 
 .passeios__card {
   display: flex;
-  min-height: 84px;
+  min-height: 108px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px;
+  padding: 20px;
   border: 1px solid #dfe5eb;
   border-radius: 9px;
 }
@@ -151,7 +136,7 @@ body:has(.passeios) {
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -161,7 +146,7 @@ body:has(.passeios) {
   border-radius: 4px;
   background: #f1f5f9;
   color: #475569;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -169,7 +154,7 @@ body:has(.passeios) {
 .passeios__detalhes p {
   margin: 4px 0 0;
   color: #64748b;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -183,17 +168,17 @@ body:has(.passeios) {
 
 .passeios__acoes strong {
   color: #0f766e;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .passeios__acoes button {
-  min-height: 28px;
+  min-height: 40px;
   padding: 0 12px;
   border: 0;
   border-radius: 5px;
   background: #111827;
   color: #fff;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -210,10 +195,6 @@ body:has(.passeios) {
 }
 
 @media (max-width: 700px) {
-  .layout-principal:has(.passeios) .layout-principal__pagina {
-    min-height: auto;
-  }
-
   .passeios {
     min-height: auto;
   }
@@ -221,11 +202,12 @@ body:has(.passeios) {
   .passeios__painel {
     height: auto;
     min-height: 298px;
-    margin: 8px 12px;
+    margin: 16px 0;
   }
 
   .passeios__card {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 }
 
@@ -244,8 +226,8 @@ body:has(.passeios) {
   }
 
   .passeios__card {
-    gap: 6px;
-    padding: 7px 6px;
+    gap: 12px;
+    padding: 14px;
   }
 
   .passeios__detalhes h2 {
@@ -255,5 +237,28 @@ body:has(.passeios) {
   .passeios__duracao {
     display: inline-block;
     margin-left: 4px;
+  }
+}
+
+@media (max-width: 700px) {
+  .passeios__cabecalho,
+  .passeios__barra {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .passeios__acoes {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1200px) {
+  .passeios__cabecalho,
+  .passeios__barra {
+    flex-wrap: wrap;
+    height: auto;
   }
 }

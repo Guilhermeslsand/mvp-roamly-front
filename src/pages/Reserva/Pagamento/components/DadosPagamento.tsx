@@ -1,21 +1,23 @@
 import { Card } from '../../../../components/Card/Card';
-import { Campo, CampoSelect } from '../../../../components/Field/Field';
-import { FormularioGrupo } from '../../../../components/Formulario/Formulario';
+import { CampoSelect } from '../../../../components/Field/Field';
+import { formatarMoeda } from '../../../../utils/formatacao';
+import type { DetalhesReserva } from '../../../../services/contratos';
+import { Alert } from '../../../../components/Alert/Alert';
 
-export function DadosPagamento() {
-  return (
-    <Card className="pagamento-pagina__dados">
-      <Campo rotulo="Número do Cartão" defaultValue="4532 •••• •••• 8912" />
-
-      <FormularioGrupo colunas={2} className="pagamento-pagina__grupo">
-        <Campo rotulo="Validade" defaultValue="08/30" />
-        <Campo rotulo="CVV" defaultValue="882" />
-      </FormularioGrupo>
-
-      <CampoSelect rotulo="Opções de Parcelamento" defaultValue="10x">
-        <option value="10x">10x de R$ 1.587,00 sem juros</option>
-        <option value="avista">À vista com desconto - R$ 15.000,00</option>
-      </CampoSelect>
-    </Card>
-  );
+export function DadosPagamento({ reserva, salvando, aoParcelar }: Readonly<{ reserva: DetalhesReserva; salvando: boolean; aoParcelar: (parcelas: number) => void }>) {
+  const condicao = reserva.paymentDetails;
+  const opcoes = reserva.paymentOptions.filter(p => p.method === reserva.payment);
+  return <Card className="pagamento-pagina__dados">
+    <p>Pagamento exclusivamente simulado. Não informe dados reais de cartão.</p>
+    {reserva.payment === 'card' && <CampoSelect rotulo="Opções de Parcelamento" value={reserva.installments} disabled={salvando || !opcoes.length} onChange={e => aoParcelar(Number(e.target.value))}>
+      {opcoes.map(p => <option key={p.installments} value={p.installments}>{p.installments}x de {formatarMoeda(p.installmentAmount)}{p.discount > 0 ? ` — desconto ${formatarMoeda(p.discount)}` : ''}</option>)}
+    </CampoSelect>}
+    {!condicao ? <Alert variante="perigo">Condições de pagamento indisponíveis. Verifique a versão do backend.</Alert> : <>
+      <p>Subtotal: {formatarMoeda(condicao.subtotal)}</p>
+      <p>Desconto: {formatarMoeda(condicao.discount)}</p>
+      <p>Juros: {formatarMoeda(condicao.interest)}</p>
+      <strong>Total a pagar: {formatarMoeda(condicao.payable)}</strong>
+      {condicao.installments > 1 && <p>{condicao.installments} parcelas; última parcela: {formatarMoeda(condicao.lastInstallmentAmount)}</p>}
+    </>}
+  </Card>;
 }

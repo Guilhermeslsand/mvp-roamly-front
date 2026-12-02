@@ -23,12 +23,11 @@ export function obterMetadadosPagina(pathname: string) {
       titulo: 'Sugestões de destinos',
       descricao: 'Planejamento · Roamly',
     };
+  if (pathname === caminhos.confirmacao)
+    return { titulo: 'Confirmação', descricao: 'Compra simulada · Roamly' };
   const index = itensNavegacao.findIndex((item) => item.caminho === pathname);
   return {
     titulo: index < 0 ? 'Página não encontrada' : itensNavegacao[index].rotulo,
-    descricao:
-      index < 0
-        ? 'Roamly'
-        : `Tela ${index + 1} de ${itensNavegacao.length} · MVP acadêmico`,
+    descricao: index < 0 ? 'Roamly' : 'Roamly · MVP acadêmico',
   };
 }

@@ -6,9 +6,11 @@
 .layout-principal__estrutura {
   flex: 1;
   min-width: 0;
+  min-height: 100vh;
 }
 .layout-principal__pagina {
-  max-width: 1600px;
+  width: 100%;
+  max-width: var(--largura-maxima-conteudo);
   margin: auto;
   padding: 32px;
   min-height: calc(100vh - 72px);

@@ -1,19 +1,100 @@
 import { CabecalhoPagina } from '../../../components/CabecalhoPagina/CabecalhoPagina';
 import { Button } from '../../../components/Button/Button';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import type { DetalhesReserva } from '../../../services/contratos';
+import { Alert } from '../../../components/Alert/Alert';
+import { Carregamento } from '../../../components/Carregamento/Carregamento';
+import { codigoReservaValido } from '../../../utils/codigoReserva';
+import { consultarConfirmacao } from './consultarConfirmacao';
+import { formatarData, formatarMoeda } from '../../../utils/formatacao';
 import { caminhos } from '../../../constantes/navegacao';
 import { Card, CardCorpo } from '../../../components/Card/Card';
 import '../Reserva.css';
 
 export function Confirmacao() {
   const navigate = useNavigate();
+  const { state, key } = useLocation();
+  const codigo = codigoReservaValido(state?.codigo) ? state.codigo : null;
+  const [tentativa, setTentativa] = useState(0);
+  // Identifica a consulta para não mostrar uma compra anterior durante outra leitura.
+  const chave = `${key}:${tentativa}`;
+  const [consulta, setConsulta] = useState<{
+    chave: string;
+    reserva: DetalhesReserva | null;
+    erro: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let ativo = true;
+    consultarConfirmacao(codigo)
+      .then((reserva) => {
+        if (ativo) setConsulta({ chave, reserva, erro: '' });
+      })
+      .catch((e: unknown) => {
+        if (ativo)
+          setConsulta({
+            chave,
+            reserva: null,
+            erro:
+              e instanceof Error
+                ? e.message
+                : 'Falha ao consultar confirmação.',
+          });
+      });
+    return () => {
+      ativo = false;
+    };
+  }, [codigo, chave]);
+
+  if (!consulta || consulta.chave !== chave)
+    return <Carregamento mensagem="Consultando confirmação…" centralizado />;
+  if (consulta.erro)
+    return (
+      <Alert variante="perigo">
+        {consulta.erro}{' '}
+        <Button onClick={() => setTentativa((n) => n + 1)}>
+          Tentar novamente
+        </Button>{' '}
+        <Button variante="contorno" onClick={() => navigate(caminhos.roteiro)}>
+          Meu roteiro
+        </Button>
+      </Alert>
+    );
+  const reserva = consulta.reserva;
+  if (!reserva)
+    return (
+      <div className="container confirmacao-pagina">
+        <Card className="reserva-pagina__card confirmacao-pagina__card">
+          <CabecalhoPagina
+            titulo="Confirmação da reserva"
+            descricao="A confirmação estará disponível após a conclusão da compra simulada."
+          />
+          <Alert variante="atencao" titulo="Reserva ainda não finalizada">
+            Você precisa finalizar a reserva para visualizar a confirmação da
+            compra.
+          </Alert>
+          <div className="confirmacao-pagina__acao">
+            <Button onClick={() => navigate(caminhos.pagamento)}>
+              Ir para pagamento
+            </Button>
+            <Button
+              variante="contorno"
+              onClick={() => navigate(caminhos.roteiro)}
+            >
+              Meu roteiro
+            </Button>
+          </div>
+        </Card>
+      </div>
+    );
 
   return (
     <div className="container confirmacao-pagina">
       <Card className="reserva-pagina__card confirmacao-pagina__card">
         <CabecalhoPagina
-          titulo="Sua viagem para o Nepal esta confirmada!"
-          descricao="Enviamos o voucher completo de confirmação e os e-tickets para o seu e-mail cadastrado."
+          titulo={`Sua viagem para ${reserva.destination.city} está confirmada!`}
+          descricao="Compra simulada concluída. Consulte a reserva em Meu roteiro."
         />
 
         <CardCorpo>
@@ -21,18 +102,28 @@ export function Confirmacao() {
             <span className="confirmacao-pagina__rotulo">
               Código da Reserva:
             </span>
-            <span className="confirmacao-pagina__codigo">#TRV-89412-NEPAL</span>
+            <span className="confirmacao-pagina__codigo">
+              {reserva.bookingCode}
+            </span>
           </div>
           <div className="confirmacao-pagina__linha confirmacao-pagina__linha--passageiro">
             <span className="confirmacao-pagina__rotulo">
               Passageiro Principal:
             </span>
-            <span className="confirmacao-pagina__valor">Ashik Kumar</span>
+            <span className="confirmacao-pagina__valor">
+              {reserva.passengers[0]?.name || 'Não informado'}
+            </span>
           </div>
           <div className="confirmacao-pagina__linha">
             <span className="confirmacao-pagina__rotulo">Data da Ida:</span>
             <span className="confirmacao-pagina__valor">
-              12 de Maio de 2026
+              {formatarData(reserva.trip.departure)}
+            </span>
+          </div>
+          <div className="confirmacao-pagina__linha">
+            <span className="confirmacao-pagina__rotulo">Valor da compra:</span>
+            <span className="confirmacao-pagina__valor">
+              {formatarMoeda(reserva.payable)}
             </span>
           </div>
         </CardCorpo>

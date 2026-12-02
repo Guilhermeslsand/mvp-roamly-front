@@ -4,22 +4,22 @@
 
 .pesquisa-voos__painel {
   width: 100%;
-  max-width: 1120px;
+  max-width: none;
   margin: 0 auto;
-  padding: 14px;
+  padding: 24px;
   background: #fff;
   border: 1px solid #dbe3ec;
   border-radius: 12px;
 }
 
 .pesquisa-voos__cabecalho {
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .pesquisa-voos__cabecalho h1 {
   margin: 0;
   color: #0f172a;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -27,24 +27,24 @@
 .pesquisa-voos__cabecalho p {
   margin: 3px 0 0;
   color: #64748b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .pesquisa-voos__conteudo {
   display: grid;
-  grid-template-columns: minmax(128px, 0.32fr) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 0.3fr) minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 20px;
 }
 
 .pesquisa-voos__filtros {
   min-width: 0;
-  padding: 12px;
+  padding: 16px;
   color: #1e293b;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .pesquisa-voos__filtros-cabecalho,
@@ -60,7 +60,7 @@
 
 .pesquisa-voos__filtros-titulo {
   gap: 6px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -83,7 +83,7 @@
 
 .pesquisa-voos__preco-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -106,7 +106,7 @@
 .pesquisa-voos__grupo legend {
   margin-bottom: 5px;
   padding: 0;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -114,16 +114,16 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 5px 0;
-  font-size: 10px;
+  margin: 8px 0;
+  font-size: 14px;
   line-height: 1.35;
   cursor: pointer;
 }
 
 .pesquisa-voos__checkbox {
   flex: 0 0 auto;
-  width: 13px;
-  height: 13px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   accent-color: #0f9f92;
 }
@@ -136,19 +136,19 @@
 .pesquisa-voos__lista {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .pesquisa-voos__voo {
   display: grid;
-  grid-template-columns: minmax(100px, 0.9fr) minmax(120px, 1.35fr) minmax(
-      82px,
-      0.55fr
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1.2fr) minmax(
+      132px,
+      0.7fr
     );
   align-items: center;
   gap: 8px;
-  min-height: 56px;
-  padding: 8px 10px;
+  min-height: 92px;
+  padding: 16px;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 9px;
@@ -170,9 +170,10 @@
 }
 
 .pesquisa-voos__codigo {
-  flex: 0 0 26px;
+  flex: 0 0 48px;
+  overflow-wrap: anywhere;
   color: #475569;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   text-align: center;
 }
@@ -192,14 +193,14 @@
 .pesquisa-voos__nome,
 .pesquisa-voos__trajeto {
   color: #0f172a;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .pesquisa-voos__detalhe,
 .pesquisa-voos__bagagem {
   color: #64748b;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .pesquisa-voos__horario {
@@ -208,7 +209,7 @@
 }
 
 .pesquisa-voos__trajeto {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .pesquisa-voos__bagagem {
@@ -220,23 +221,23 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  white-space: nowrap;
 }
 
 .pesquisa-voos__valor {
   color: #0f766e;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .pesquisa-voos__selecionar {
-  padding: 5px 9px;
+  min-height: 40px;
+  padding: 8px 12px;
   color: #0f766e;
   background: #fff;
   border: 1px solid #0f9f92;
   border-radius: 6px;
   font: inherit;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -254,192 +255,13 @@
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 16px;
   text-align: center;
 }
 
-@media (min-width: 701px) and (max-width: 900px) {
-  .layout-principal:has(.pesquisa-voos) .sidebar {
-    width: 142px;
-    --largura-sidebar: 142px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .layout-principal__pagina {
-    padding: 6px 23px 20px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .header {
-    height: 36px;
-    gap: 8px;
-    padding: 0 12px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .header__informacoes strong {
-    font-size: 10px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .header__informacoes small {
-    font-size: 7px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .header__perfil {
-    gap: 6px;
-    font-size: 8px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .avatar {
-    width: 24px;
-    height: 24px;
-    font-size: 8px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .sidebar__marca {
-    height: 40px;
-    padding: 0 7px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .sidebar__navegacao {
-    gap: 10px;
-    padding: 8px 6px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .logo {
-    gap: 6px;
-    font-size: 12px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .logo__icone {
-    width: 24px;
-    height: 24px;
-  }
-
-  .layout-principal:has(.pesquisa-voos)
-    .logo__texto:has(.logo__descricao)
-    strong {
-    font-size: 10px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .logo__descricao {
-    font-size: 7px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .grupo-nav {
-    gap: 3px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .grupo-nav__titulo {
-    padding-left: 4px;
-    font-size: 7px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .grupo-nav__lista {
-    padding: 0;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .item-nav {
-    min-height: 18px;
-    gap: 5px;
-    padding: 2px 4px;
-    font-size: 7px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .item-nav__icone {
-    width: 11px;
-    height: 11px;
-  }
-
-  .layout-principal:has(.pesquisa-voos) .sidebar__rodape {
-    padding: 6px 4px;
-    font-size: 7px;
-  }
-
-  .pesquisa-voos__painel {
-    padding: 12px;
-  }
-
-  .pesquisa-voos__cabecalho {
-    margin-bottom: 8px;
-  }
-
-  .pesquisa-voos__cabecalho h1 {
-    font-size: 15px;
-  }
-
-  .pesquisa-voos__cabecalho p {
-    font-size: 9px;
-  }
-
-  .pesquisa-voos__filtros {
-    min-height: 242px;
-    padding: 10px;
-    font-size: 9px;
-  }
-
-  .pesquisa-voos__filtros-titulo {
-    font-size: 10px;
-  }
-
-  .pesquisa-voos__divisor {
-    margin: 8px 0;
-  }
-
-  .pesquisa-voos__preco-label,
-  .pesquisa-voos__grupo legend,
-  .pesquisa-voos__opcao {
-    font-size: 9px;
-  }
-
-  .pesquisa-voos__slider {
-    height: 14px;
-  }
-
-  .pesquisa-voos__grupo {
-    margin-top: 10px;
-  }
-
-  .pesquisa-voos__opcao {
-    gap: 5px;
-    margin: 3px 0;
-  }
-
-  .pesquisa-voos__checkbox {
-    width: 11px;
-    height: 11px;
-  }
-
-  .pesquisa-voos__voo {
-    min-height: 50px;
-    padding: 6px 8px;
-  }
-
-  .pesquisa-voos__codigo {
-    flex-basis: 22px;
-    font-size: 10px;
-  }
-
-  .pesquisa-voos__nome,
-  .pesquisa-voos__trajeto {
-    font-size: 9px;
-  }
-
-  .pesquisa-voos__detalhe,
-  .pesquisa-voos__bagagem {
-    font-size: 8px;
-  }
-
-  .pesquisa-voos__valor {
-    font-size: 10px;
-  }
-
-  .pesquisa-voos__selecionar {
-    padding: 4px 7px;
-    font-size: 8px;
-  }
-}
-
-@media (max-width: 740px) {
+@media (max-width: 1200px) {
   .pesquisa-voos__conteudo {
-    grid-template-columns: minmax(128px, 0.33fr) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 0.33fr) minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -464,9 +286,9 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1000px) {
   .pesquisa-voos__painel {
-    padding: 12px;
+    padding: 16px;
   }
 
   .pesquisa-voos__conteudo {
@@ -488,7 +310,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .pesquisa-voos__voo {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -502,6 +324,7 @@
   }
 
   .pesquisa-voos__preco {
+    flex-wrap: wrap;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;

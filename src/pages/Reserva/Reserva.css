@@ -101,6 +101,8 @@
 
 .confirmacao-pagina__acao {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
 }
 
@@ -168,4 +170,21 @@
   .card.reserva-pagina__card {
     padding: 20px;
   }
+}
+
+/* Mantém o espaçamento original dos cartões dentro do formulário dinâmico. */
+.passageiros__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passageiros__quantidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+}
+.passageiros__quantidade > :first-child {
+  min-width: 180px;
 }

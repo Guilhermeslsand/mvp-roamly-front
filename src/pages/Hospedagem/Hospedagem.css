@@ -1,20 +1,10 @@
-.layout-principal:has(.hospedagem) .header,
-.layout-principal:has(.hospedagem) .layout-principal__navegacao {
-  display: none;
-}
-
-.layout-principal:has(.hospedagem) .layout-principal__pagina {
-  min-height: 100vh;
-  padding: 12px 32px 32px;
-}
-
 .hospedagem {
   color: #172033;
 }
 
 .hospedagem__painel {
   display: flex;
-  min-height: clamp(385px, calc(100vh - 210px), 510px);
+  min-height: 0;
   flex-direction: column;
   padding: 20px;
   border: 1px solid #e3e8ee;
@@ -33,7 +23,7 @@
 
 .hospedagem__cabecalho h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 750;
   line-height: 1.35;
 }
@@ -41,26 +31,26 @@
 .hospedagem__cabecalho p {
   margin: 1px 0 0;
   color: #64748b;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .hospedagem__cabecalho button {
   flex: 0 0 auto;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 14px;
   border: 0;
   border-radius: 5px;
   background: #111827;
   color: #fff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .hospedagem__cabecalho button span {
   margin-left: 4px;
-  font-size: 14px;
+  font-size: 16px;
   vertical-align: -1px;
 }
 
@@ -75,41 +65,48 @@
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 316px;
+  min-height: 360px;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px;
+  padding: 18px;
   border: 1px solid #dfe5eb;
   border-radius: 9px;
   background: #fff;
 }
 
 .hospedagem__hotel--selecionado {
-  padding: 13px;
+  padding: 17px;
   border: 2px solid #14b8a6;
   box-shadow: 0 1px 4px #0f766e1a;
 }
 
 .hospedagem__avaliacao {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
   padding: 2px 5px;
   border-radius: 4px;
   background: #374151;
   color: #fbbf24;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .hospedagem__imagem {
-  height: clamp(130px, 25vh, 180px);
+  display: block;
+  width: 100%;
+  height: clamp(180px, 26vh, 240px);
+  object-fit: cover;
+  background: #f1f5f9;
+  border-radius: 6px;
+  margin-bottom: 12px;
 }
 
 .hospedagem__detalhes h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 750;
   line-height: 1.4;
 }
@@ -117,7 +114,7 @@
 .hospedagem__detalhes p {
   margin: 2px 0 0;
   color: #64748b;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -127,6 +124,7 @@
   justify-content: space-between;
   gap: 8px;
   min-height: 44px;
+  flex-wrap: wrap;
   padding-top: 9px;
   border-top: 1px solid #edf0f3;
 }
@@ -139,24 +137,24 @@
 
 .hospedagem__preco strong {
   color: #0f766e;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.2;
 }
 
 .hospedagem__preco span {
   color: #64748b;
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.3;
 }
 
 .hospedagem__rodape button {
-  min-height: 28px;
+  min-height: 40px;
   padding: 0 12px;
   border: 0;
   border-radius: 5px;
   background: #f1f5f9;
   color: #334155;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -171,17 +169,13 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 700px) {
-  .layout-principal:has(.hospedagem) .layout-principal__pagina {
-    min-height: auto;
-    padding: 16px;
-  }
-
+@media (max-width: 1000px) {
   .hospedagem__painel {
     min-height: 0;
   }
 
   .hospedagem__cabecalho {
+    flex-wrap: wrap;
     align-items: flex-start;
   }
 
@@ -190,10 +184,22 @@
   }
 
   .hospedagem__hotel {
-    min-height: 230px;
+    min-height: 0;
   }
 
   .hospedagem__imagem {
-    height: clamp(110px, 20vh, 150px);
+    height: clamp(180px, 25vh, 220px);
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .hospedagem__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hospedagem__cabecalho {
+    flex-wrap: wrap;
+  }
+  .hospedagem__rodape {
+    flex-wrap: wrap;
   }
 }

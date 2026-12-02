@@ -50,6 +50,11 @@ export interface ServicoReserva {
   listar(): Promise<ResumoReserva[]>;
   iniciar(): Promise<DetalhesReserva>;
   obterPorCodigo(codigo: string): Promise<DetalhesReserva>;
+  atualizarPassageiro(
+    codigo: string,
+    indice: number,
+    passageiro: Passageiro
+  ): Promise<DetalhesReserva>;
   roteiro(): Promise<Roteiro>;
   atualizarViagem(patch: Partial<Viagem>): Promise<DetalhesReserva>;
   selecionarVoo(id: string): Promise<DetalhesReserva>;

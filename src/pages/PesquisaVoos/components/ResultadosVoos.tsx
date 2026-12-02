@@ -1,8 +1,9 @@
-import type { Voo } from './FiltrosVoos';
+import type { Voo } from '../../../types/viagem';
 
 interface ResultadosVoosProps {
   voos: Voo[];
   selecionado: string | null;
+  salvando: boolean;
   onSelecionar: (id: string) => void;
 }
 
@@ -11,6 +12,7 @@ const brl = (valor: number) => `R$ ${valor.toLocaleString('pt-BR')}`;
 export function ResultadosVoos({
   voos,
   selecionado,
+  salvando,
   onSelecionar,
 }: ResultadosVoosProps) {
   return (
@@ -39,8 +41,11 @@ export function ResultadosVoos({
                   <div className="pesquisa-voos__companhia-dados">
                     <p className="pesquisa-voos__nome">{voo.airline}</p>
                     <p className="pesquisa-voos__detalhe">
-                      {voo.stops} {voo.stops === 1 ? 'parada' : 'paradas'} (
-                      {voo.stopCity}){' • '}
+                      {voo.stops === null
+                        ? voo.connection
+                        : `${voo.stops} ${voo.stops === 1 ? 'parada' : 'paradas'}`}
+                      {voo.stopCity ? ` (${voo.stopCity})` : ''}
+                      {' • '}
                       {voo.duration}
                     </p>
                   </div>
@@ -51,7 +56,13 @@ export function ResultadosVoos({
                     {voo.departure} ➔ {voo.arrival}
                   </p>
                   <p className="pesquisa-voos__bagagem">
-                    Bagagem de mão + despachada inclusa
+                    {voo.bags} bagagem(ns) despachada(s)
+                    {voo.baggageWeightKg !== null
+                      ? ` de ${voo.baggageWeightKg} kg`
+                      : ''}
+                    {voo.handBaggageIncluded === true
+                      ? ' + bagagem de mão'
+                      : ''}
                   </p>
                 </div>
 
@@ -62,6 +73,8 @@ export function ResultadosVoos({
                     className={`pesquisa-voos__selecionar ${
                       isSelected ? 'pesquisa-voos__selecionar--ativo' : ''
                     }`}
+                    aria-pressed={isSelected}
+                    disabled={salvando}
                     onClick={() => onSelecionar(voo.id)}
                   >
                     {isSelected ? 'Selecionado' : 'Selecionar Voo'}

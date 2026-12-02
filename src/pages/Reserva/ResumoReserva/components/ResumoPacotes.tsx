@@ -1,15 +1,17 @@
-export function ResumoPacotes() {
+import type { DetalhesReserva } from '../../../../services/contratos';
+import { formatarData } from '../../../../utils/formatacao';
+export function ResumoPacotes({ reserva }: Readonly<{ reserva: DetalhesReserva }>) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div className="card">
         <div className="card-header">
           <span className="badge badge-success">Voo Escolhido</span>
           <span style={{ fontWeight: 600, color: '#0d9488' }}>
-            Qatar Airways
+            {reserva.flight.airline}
           </span>
         </div>
         <p style={{ fontSize: '14px', color: '#4b5563' }}>
-          São Paulo (GRU) → Kathmandu (KTM) • 12 Mai - 25 Mai (2 Passageiros)
+          {reserva.trip.origin} → {reserva.destination.city} ({reserva.destination.airport}) • {formatarData(reserva.trip.departure)} - {formatarData(reserva.trip.returnDate)} ({reserva.trip.passengers} passageiros)
         </p>
       </div>
 
@@ -17,11 +19,11 @@ export function ResumoPacotes() {
         <div className="card-header">
           <span className="badge badge-success">Hospedagem</span>
           <span style={{ fontWeight: 600, color: '#0d9488' }}>
-            Himalayan Boutique Hotel
+            {reserva.hotel.name}
           </span>
         </div>
         <p style={{ fontSize: '14px', color: '#4b5563' }}>
-          13 noites • Quarto Duplo Deluxe com Vista para Montanhas
+          {reserva.nights} noites{reserva.hotel.roomType ? ` • ${reserva.hotel.roomType}` : ''}
         </p>
       </div>
 
@@ -29,11 +31,11 @@ export function ResumoPacotes() {
         <div className="card-header">
           <span className="badge badge-success">Passeios Incluídos</span>
           <span style={{ fontSize: '13px', fontWeight: 600 }}>
-            1 selecionado(s)
+            {reserva.selectedTours.length} selecionado(s)
           </span>
         </div>
         <p style={{ fontSize: '14px', color: '#4b5563' }}>
-          Trekking Helicóptero Everest Acampamento Base
+          {reserva.selectedTours.map(t => t.title).join(' • ') || 'Nenhum passeio selecionado'}
         </p>
       </div>
     </div>

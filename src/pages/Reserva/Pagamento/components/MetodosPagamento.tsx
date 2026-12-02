@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import type { MetodoPagamento } from '../../../../types/viagem';
 import {
   GrupoRadio,
   OpcaoRadio,
 } from '../../../../components/OptionRadio/OptionRadio';
 
-export function MetodosPagamento() {
-  const [metodo, setMetodo] = useState<'cartao' | 'pix' | 'boleto'>('cartao');
+export function MetodosPagamento({ metodo, disponiveis, salvando, aoSelecionar }: Readonly<{ metodo: MetodoPagamento; disponiveis: MetodoPagamento[]; salvando: boolean; aoSelecionar: (metodo: MetodoPagamento) => void }>) {
 
   return (
     <div className="metodos-pagamento">
@@ -15,24 +14,27 @@ export function MetodosPagamento() {
           valor="cartao"
           rotulo="💳 Cartão de Crédito"
           variante="cartao"
-          checked={metodo === 'cartao'}
-          onChange={() => setMetodo('cartao')}
+          disabled={salvando || !disponiveis.includes('card')}
+          checked={metodo === 'card'}
+          onChange={() => aoSelecionar('card')}
         />
         <OpcaoRadio
           nome="metodo-pagamento"
           valor="pix"
-          rotulo="⚡ PIX (5% Desconto)"
+          rotulo="⚡ PIX"
           variante="cartao"
+          disabled={salvando || !disponiveis.includes('pix')}
           checked={metodo === 'pix'}
-          onChange={() => setMetodo('pix')}
+          onChange={() => aoSelecionar('pix')}
         />
         <OpcaoRadio
           nome="metodo-pagamento"
           valor="boleto"
           rotulo="📄 Boleto Bancário"
           variante="cartao"
+          disabled={salvando || !disponiveis.includes('boleto')}
           checked={metodo === 'boleto'}
-          onChange={() => setMetodo('boleto')}
+          onChange={() => aoSelecionar('boleto')}
         />
       </GrupoRadio>
     </div>

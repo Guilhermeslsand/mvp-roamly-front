@@ -1,25 +1,10 @@
 import { Filter } from 'lucide-react';
 
-export interface Voo {
-  id: string;
-  code: string;
-  airline: string;
-  stops: number;
-  stopCity: string;
-  duration: string;
-  departure: string;
-  arrival: string;
-  price: number;
-}
-
-export interface FiltroParadas {
-  direto: boolean;
-  umaParada: boolean;
-  variasParadas: boolean;
-}
+import type { FiltroParadas } from '../../../utils/filtrarVoos';
 
 interface FiltrosVoosProps {
   precoMaximo: number;
+  limitePreco: number;
   onPrecoMaximoChange: (preco: number) => void;
   paradas: FiltroParadas;
   onParadasChange: (paradas: FiltroParadas) => void;
@@ -31,6 +16,7 @@ interface FiltrosVoosProps {
 
 export function FiltrosVoos({
   precoMaximo,
+  limitePreco,
   onPrecoMaximoChange,
   paradas,
   onParadasChange,
@@ -68,9 +54,9 @@ export function FiltrosVoos({
         Preço Máximo: R$ {precoMaximo.toLocaleString('pt-BR')}
         <input
           type="range"
-          min={2000}
-          max={8000}
-          step={100}
+          min={0}
+          max={limitePreco}
+          step={1}
           value={precoMaximo}
           onChange={(event) => onPrecoMaximoChange(Number(event.target.value))}
           className="pesquisa-voos__slider"

@@ -1,111 +1,121 @@
-import { useMemo, useState } from 'react';
-import {
-  FiltrosVoos,
-  type FiltroParadas,
-  type Voo,
-} from './components/FiltrosVoos';
+import { useReserva } from '../../contexts/ReservaContext';
+import { Alert } from '../../components/Alert/Alert';
+import { Carregamento } from '../../components/Carregamento/Carregamento';
+import { Button } from '../../components/Button/Button';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { caminhos } from '../../constantes/navegacao';
+import { PageActions } from '../../components/PageActions/PageActions';
+import { filtrarVoos } from '../../utils/filtrarVoos';
+import { FiltrosVoos } from './components/FiltrosVoos';
 import { ResultadosVoos } from './components/ResultadosVoos';
 import './PesquisaVoos.css';
 
-const voos: Voo[] = [
-  {
-    id: 'qatar',
-    code: 'QA',
-    airline: 'Qatar Airways',
-    stops: 1,
-    stopCity: 'Doha',
-    duration: '18h 45m',
-    departure: '14:30 GRU',
-    arrival: '19:15 KTM (+1d)',
-    price: 5200,
-  },
-  {
-    id: 'emirates',
-    code: 'AE',
-    airline: 'Emirates',
-    stops: 1,
-    stopCity: 'Dubai',
-    duration: '20h 15m',
-    departure: '01:25 GRU',
-    arrival: '08:40 KTM (+1d)',
-    price: 4950,
-  },
-  {
-    id: 'turkish',
-    code: 'TR',
-    airline: 'Turkish Airlines',
-    stops: 1,
-    stopCity: 'Istambul',
-    duration: '22h 35m',
-    departure: '22:40 GRU',
-    arrival: '06:15 KTM (+1d)',
-    price: 4600,
-  },
-];
-
-const companhias = [...new Set(voos.map((voo) => voo.airline))];
-
 export function PesquisaVoos() {
-  const [precoMaximo, setPrecoMaximo] = useState(6000);
-  const [paradas, setParadas] = useState<FiltroParadas>({
-    direto: true,
-    umaParada: true,
-    variasParadas: false,
-  });
-  const [companhiasSelecionadas, setCompanhiasSelecionadas] =
-    useState(companhias);
-  const [vooSelecionado, setVooSelecionado] = useState<string | null>(
-    voos[0]?.id ?? null
+  const navigate = useNavigate();
+  const {
+    reserva,
+    carregando,
+    salvando,
+    erro,
+    carregarReserva,
+    selecionarVoo,
+    filtrosVoos,
+    alterarFiltrosVoos,
+    limparFiltrosVoos,
+  } = useReserva();
+  if (carregando)
+    return <Carregamento mensagem="Carregando viagem…" centralizado />;
+  if (!reserva)
+    return (
+      <Alert variante="perigo">
+        {erro || 'Dados indisponíveis.'}{' '}
+        <Button variante="contorno" onClick={carregarReserva}>
+          Tentar novamente
+        </Button>
+      </Alert>
+    );
+  if (reserva.confirmed) return <Navigate to={caminhos.viagem} replace />;
+  const voos = reserva.flights;
+  const limitePreco = Math.max(
+    1,
+    Math.ceil(Math.max(0, ...voos.map((v) => v.price)))
   );
-
-  const voosFiltrados = useMemo(
-    () =>
-      voos.filter((voo) => {
-        const paradaSelecionada =
-          (voo.stops === 0 && paradas.direto) ||
-          (voo.stops === 1 && paradas.umaParada) ||
-          (voo.stops >= 2 && paradas.variasParadas);
-
-        return (
-          voo.price <= precoMaximo &&
-          paradaSelecionada &&
-          companhiasSelecionadas.includes(voo.airline)
-        );
-      }),
-    [precoMaximo, paradas, companhiasSelecionadas]
+  const preco = Math.min(filtrosVoos.precoMaximo ?? limitePreco, limitePreco);
+  const companhias = [...new Set(voos.map((v) => v.airline))];
+  const companhiasSelecionadas = filtrosVoos.companhias ?? companhias;
+  const voosFiltrados = filtrarVoos(voos, filtrosVoos);
+  const selecionadoVisivel = voosFiltrados.some(
+    (v) => v.id === reserva.flight.id
   );
-
-  function limparFiltros() {
-    setPrecoMaximo(6000);
-    setParadas({ direto: true, umaParada: true, variasParadas: false });
-    setCompanhiasSelecionadas(companhias);
-  }
-
   return (
-    <div className="pesquisa-voos">
+    <div className="pesquisa-voos" aria-busy={salvando}>
+      {erro && (
+        <Alert variante="perigo">
+          {erro}{' '}
+          <Button
+            variante="contorno"
+            tamanho="pequeno"
+            disabled={salvando}
+            onClick={carregarReserva}
+          >
+            Atualizar dados
+          </Button>
+        </Alert>
+      )}
       <section className="pesquisa-voos__painel">
         <header className="pesquisa-voos__cabecalho">
-          <h1>5. Pesquisa de Passagens Aéreas</h1>
-          <p>Voos encontrados para: São Paulo (GRU) ➔ Kathmandu (KTM)</p>
+          <h1>Pesquisa de Passagens Aéreas</h1>
+          <p>
+            Voos encontrados para: {reserva.trip.origin} ➔{' '}
+            {reserva.destination.city} ({reserva.destination.airport})
+          </p>
         </header>
         <div className="pesquisa-voos__conteudo">
           <FiltrosVoos
-            precoMaximo={precoMaximo}
-            onPrecoMaximoChange={setPrecoMaximo}
-            paradas={paradas}
-            onParadasChange={setParadas}
+            precoMaximo={preco}
+            limitePreco={limitePreco}
+            onPrecoMaximoChange={(precoMaximo) =>
+              alterarFiltrosVoos({ precoMaximo })
+            }
+            paradas={filtrosVoos.paradas}
+            onParadasChange={(paradas) => alterarFiltrosVoos({ paradas })}
             companhias={companhias}
             companhiasSelecionadas={companhiasSelecionadas}
-            onCompanhiasSelecionadasChange={setCompanhiasSelecionadas}
-            onLimpar={limparFiltros}
+            onCompanhiasSelecionadasChange={(companhias) =>
+              alterarFiltrosVoos({ companhias })
+            }
+            onLimpar={limparFiltrosVoos}
           />
           <ResultadosVoos
             voos={voosFiltrados}
-            selecionado={vooSelecionado}
-            onSelecionar={setVooSelecionado}
+            selecionado={reserva.flight.id}
+            salvando={salvando}
+            onSelecionar={(id) => void selecionarVoo(id)}
           />
         </div>
       </section>
+      {!selecionadoVisivel && (
+        <Alert variante="atencao">
+          O voo selecionado não corresponde aos filtros. Escolha outro voo ou
+          limpe os filtros para continuar.
+        </Alert>
+      )}
+      {!salvando && (
+        <PageActions back={caminhos.viagem}>
+          <Button
+            variante="contorno"
+            onClick={() => navigate(caminhos.compararVoos)}
+          >
+            Comparar voos
+          </Button>
+          <Button
+            disabled={!selecionadoVisivel}
+            onClick={() => navigate(caminhos.hoteis)}
+          >
+            Ir para hospedagem
+          </Button>
+        </PageActions>
+      )}
     </div>
   );
 }

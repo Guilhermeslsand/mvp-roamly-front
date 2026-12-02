@@ -4,7 +4,8 @@
   gap: 8px;
 }
 .grupo-nav__titulo {
-  font-size: 11px;
+  margin: 0;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--cor-menu-titulo, var(--cor-texto-secundario));
@@ -13,6 +14,8 @@
 }
 .grupo-nav__lista {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;

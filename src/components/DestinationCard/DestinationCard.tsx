@@ -3,7 +3,11 @@ import type { Destino } from '../../types/viagem';
 import { Button } from '../Button/Button';
 import { Card } from '../Card/Card';
 import { Etiqueta } from '../Etiqueta/Etiqueta';
-import { obterUrlImagem, formatarMoeda } from '../../utils/formatacao';
+import {
+  obterUrlImagem,
+  formatarMoeda,
+  usarImagemAlternativa,
+} from '../../utils/formatacao';
 
 /** Propriedades do cartão de destino. */
 export interface DestinationCardProps {
@@ -31,6 +35,8 @@ export function DestinationCard({
       <img
         className="destination-card__image"
         src={obterUrlImagem(destination.image)}
+        onError={usarImagemAlternativa}
+        loading="lazy"
         alt={`${destination.city}, ${destination.country}`}
       />
 

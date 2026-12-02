@@ -29,6 +29,9 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
   padding: 16px 12px;
   display: flex;
   flex-direction: column;

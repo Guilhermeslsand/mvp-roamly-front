@@ -43,7 +43,8 @@ export const caminhos = {
   roteiroDetalhe: '/itinerary/:codigo',
   financeiroDetalhe: '/itinerary/:codigo/finance',
   roteiroReserva: (codigo: string) => `/itinerary/${codificarReserva(codigo)}`,
-  financeiroReserva: (codigo: string) => `/itinerary/${codificarReserva(codigo)}/finance`,
+  financeiroReserva: (codigo: string) =>
+    `/itinerary/${codificarReserva(codigo)}/finance`,
   minhaConta: '/account',
 } as const;
 
@@ -55,12 +56,6 @@ export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
     itens: [
       { id: 'home', rotulo: 'Início', caminho: caminhos.inicio, icone: House },
       {
-        id: 'trip',
-        rotulo: 'Dados da viagem',
-        caminho: caminhos.viagem,
-        icone: MapPin,
-      },
-      {
         id: 'preferences',
         rotulo: 'Preferências',
         caminho: caminhos.preferencias,
@@ -70,6 +65,12 @@ export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
         id: 'destinations',
         rotulo: 'Sugestões de destinos',
         caminho: caminhos.destinos,
+        caminhosRelacionados: [
+          caminhos.destinosPraia,
+          caminhos.destinosNeve,
+          caminhos.destinosUrbano,
+          caminhos.destinosTrilha,
+        ],
         icone: Compass,
       },
     ],
@@ -78,6 +79,12 @@ export const GRUPOS_NAVEGACAO: GrupoMenu[] = [
     id: 'search',
     titulo: 'Pesquisa e seleção',
     itens: [
+      {
+        id: 'trip',
+        rotulo: 'Dados da viagem',
+        caminho: caminhos.viagem,
+        icone: MapPin,
+      },
       {
         id: 'flights',
         rotulo: 'Pesquisa de voos',

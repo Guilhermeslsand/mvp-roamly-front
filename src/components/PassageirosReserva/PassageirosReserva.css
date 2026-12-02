@@ -1,0 +1,23 @@
+.passageiros-reserva,
+.passageiros-reserva__formulario {
+  display: grid;
+  gap: 16px;
+}
+.passageiros-reserva__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.passageiros-reserva__lista button {
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+}
+.passageiros-reserva__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}

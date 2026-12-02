@@ -2,3 +2,15 @@
   display: grid;
   gap: 24px;
 }
+
+/* Mantém cartões legíveis quando o menu lateral ocupa parte da tela. */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .destinos .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 950px) {
+  .destinos .grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

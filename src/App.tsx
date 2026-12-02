@@ -4,20 +4,19 @@ import {
   Outlet,
   Route,
   Routes,
-  useNavigate,
   useLocation,
   useParams,
 } from 'react-router-dom';
 import { LayoutPrincipal } from './layouts/LayoutPrincipal/LayoutPrincipal';
-import { caminhos, itensNavegacao } from './constantes/navegacao';
+import { caminhos } from './constantes/navegacao';
 import { Inicio } from './pages/Inicio/Inicio';
 import { DadosViagem } from './pages/DadosViagem/DadosViagem';
 import { Preferencias } from './pages/Preferencias/Preferencias';
 import { Destinos } from './pages/Destinos/Destinos';
 import { PesquisaVoos } from './pages/PesquisaVoos/PesquisaVoos';
 import { CompararVoos } from './pages/CompararVoos/CompararVoos';
-import Hospedagem from './pages/page07';
-import Passeios from './pages/page08';
+import { Hospedagem } from './pages/Hospedagem/Hospedagem';
+import { Passeios } from './pages/Passeiosetours/Passeiosetours';
 import { ResumoReserva } from './pages/Reserva/ResumoReserva/ResumoReserva';
 import { Confirmacao } from './pages/Reserva/Confirmacao/Confirmacao';
 import { ControleFinanceiro } from './pages/ControleFinanceiro/ControleFinanceiro';
@@ -48,7 +47,8 @@ function RotasPublicas() {
 /** O código na URL é obrigatório e a API valida se pertence ao usuário. */
 function ReservaSelecionada() {
   const { codigo } = useParams();
-  if (!codigoReservaValido(codigo)) return <Navigate to={caminhos.roteiro} replace />;
+  if (!codigoReservaValido(codigo))
+    return <Navigate to={caminhos.roteiro} replace />;
   return <DetalhesRoteiro key={codigo} codigo={codigo} />;
 }
 
@@ -63,12 +63,6 @@ function RotasPlanejamento() {
 }
 
 function Rotas() {
-  const navigate = useNavigate();
-  function mudarTela(tela: number) {
-    const item = itensNavegacao[tela - 1];
-    if (item) navigate(item.caminho);
-  }
-
   return (
     <Routes>
       <Route element={<RotasPublicas />}>
@@ -84,29 +78,28 @@ function Rotas() {
             <Route path={caminhos.destinos} element={<Destinos />} />
             <Route path={caminhos.destinosEstilo} element={<Destinos />} />
             <Route path={caminhos.voos} element={<PesquisaVoos />} />
-            <Route
-              path={caminhos.compararVoos}
-              element={<CompararVoos onMudarTela={mudarTela} />}
-            />
-            <Route
-              path={caminhos.hoteis}
-              element={<Hospedagem onMudarTela={mudarTela} />}
-            />
-            <Route
-              path={caminhos.passeios}
-              element={<Passeios onMudarTela={mudarTela} />}
-            />
+            <Route path={caminhos.compararVoos} element={<CompararVoos />} />
+            <Route path={caminhos.hoteis} element={<Hospedagem />} />
+            <Route path={caminhos.passeios} element={<Passeios />} />
             <Route path={caminhos.resumoReserva} element={<ResumoReserva />} />
             <Route path={caminhos.passageiros} element={<Passageiros />} />
             <Route path={caminhos.pagamento} element={<Pagamento />} />
-            <Route path={caminhos.confirmacao} element={<Confirmacao />} />
           </Route>
-          <Route path={caminhos.financeiro} element={<Navigate to={caminhos.roteiro} replace />} />
-          <Route path={caminhos.roteiroDetalhe} element={<ReservaSelecionada />} />
-          <Route path={caminhos.financeiroDetalhe} element={<ControleFinanceiro />} />
+          <Route path={caminhos.confirmacao} element={<Confirmacao />} />
+          <Route
+            path={caminhos.financeiro}
+            element={<Navigate to={caminhos.roteiro} replace />}
+          />
+          <Route
+            path={caminhos.roteiroDetalhe}
+            element={<ReservaSelecionada />}
+          />
+          <Route
+            path={caminhos.financeiroDetalhe}
+            element={<ControleFinanceiro />}
+          />
           <Route path={caminhos.minhaConta} element={<MinhaConta />} />
           <Route path={caminhos.roteiro} element={<MeuRoteiro />} />
-          
         </Route>
       </Route>
       <Route path="*" element={<NaoEncontrado />} />

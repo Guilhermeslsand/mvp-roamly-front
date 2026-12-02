@@ -1,3 +1,4 @@
+import type { FiltrosPesquisaVoos } from '../utils/filtrarVoos';
 import { createContext, useContext } from 'react';
 import type { DetalhesReserva } from '../services/contratos';
 import type { Viagem, Passageiro, MetodoPagamento } from '../types/viagem';
@@ -7,14 +8,14 @@ export interface AcoesReserva {
   iniciarReserva(): Promise<boolean>;
   atualizarViagem(
     dados: Partial<Viagem>,
-    aoConcluir?: () => void
+    aoConcluir?: (dados: DetalhesReserva) => void
   ): Promise<boolean>;
   selecionarVoo(id: string): Promise<boolean>;
   selecionarHotel(id: string): Promise<boolean>;
   alternarPasseio(id: string): Promise<boolean>;
   salvarPassageiros(
     passageiros: Passageiro[],
-    aoConcluir?: () => void
+    aoConcluir?: (dados: DetalhesReserva) => void
   ): Promise<boolean>;
   selecionarPagamento(
     metodo: MetodoPagamento,
@@ -23,13 +24,16 @@ export interface AcoesReserva {
   confirmarReserva(
     aceitouSimulacao: boolean,
     valorEsperado: number,
-    aoConcluir?: () => void
+    aoConcluir?: (dados: DetalhesReserva) => void
   ): Promise<boolean>;
 }
 
 /** Contrato do estado compartilhado; o backend permanece como fonte de verdade. */
 export interface EstadoReserva extends AcoesReserva {
   reserva: DetalhesReserva | null;
+  filtrosVoos: FiltrosPesquisaVoos;
+  alterarFiltrosVoos(dados: Partial<FiltrosPesquisaVoos>): void;
+  limparFiltrosVoos(): void;
   carregando: boolean;
   salvando: boolean;
   erro: string;

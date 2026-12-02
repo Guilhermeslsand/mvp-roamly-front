@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { SideBar } from '../../components/layout/Sidebar/Sidebar';
+import { Sidebar } from '../../components/layout/Sidebar/Sidebar';
 import { Header } from '../../components/layout/Header/Header';
 import { GRUPOS_NAVEGACAO } from '../../constantes/navegacao';
 import { obterMetadadosPagina } from '../../utils/obterMetadadosPagina';
@@ -16,6 +16,7 @@ export interface LayoutOutletContext {
 export function LayoutPrincipal() {
   const { pathname } = useLocation();
   const meta = obterMetadadosPagina(pathname);
+  const [menuAberto, setMenuAberto] = useState(false);
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   useEffect(() => {
     let ativo = true;
@@ -46,13 +47,17 @@ export function LayoutPrincipal() {
       >
         Ir para o conteúdo principal
       </a>
-      <SideBar
+      <Sidebar
+        aberto={menuAberto}
+        aoNavegar={() => setMenuAberto(false)}
         grupos={GRUPOS_NAVEGACAO}
         caminhoAtual={pathname}
         versao="MVP 1.0"
       />
       <div className="layout-principal__estrutura">
         <Header
+          menuAberto={menuAberto}
+          aoAlternarMenu={() => setMenuAberto((v) => !v)}
           titulo={meta.titulo}
           subtitulo={meta.descricao}
           perfil={perfil ? { nome: perfil.name } : undefined}
