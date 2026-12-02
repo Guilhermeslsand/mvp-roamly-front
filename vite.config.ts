@@ -5,5 +5,5 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   // Subdiretório utilizado pelo GitHub Pages.
-  base: '/mvp-roamly-front/',
+   base: './',
 })
