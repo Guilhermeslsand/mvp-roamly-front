@@ -1,6 +1,6 @@
-/*css específico para páginas do bloco reserva */
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
 
-.btn-continuar-passageiros {
+.resumo-financeiro-reserva__continuar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,35 +17,33 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn-continuar-passageiros:hover {
+.resumo-financeiro-reserva__continuar:hover {
   background-color: #10a388;
 }
 
-.btn-continuar-passageiros:active {
+.resumo-financeiro-reserva__continuar:active {
   transform: scale(0.99);
 }
 
-.card.reserva-pagina__card.resumo-reserva__card {
+.card.resumo-reserva__card {
   max-width: none;
   padding: 24px;
   container-type: inline-size;
 }
 
-.resumo-reserva-layout {
+.resumo-reserva__layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 24px;
 }
 
-@container (max-width: 760px) {
-  .resumo-reserva-layout {
-    grid-template-columns: 1fr;
+@container (min-width: 760px) {
+  .resumo-reserva__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
   }
 }
 
@@ -82,17 +80,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (max-width: 600px) {
-  .pagamento-pagina__conteudo {
-    max-width: 100%;
-  }
-
-  .metodos-pagamento .grupo-radio,
-  .pagamento-pagina__grupo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .confirmacao-pagina .cabecalho-pagina,
 .confirmacao-pagina .cabecalho-pagina__identificacao {
   justify-content: center;
@@ -106,7 +93,7 @@
   justify-content: center;
 }
 
-.card.reserva-pagina__card {
+.card.reserva-card {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -154,25 +141,14 @@
   margin-bottom: 0;
 }
 
-.passageiros__secao--titular .formulario__titulo {
+.passageiros__secao--titular .passageiros__titulo {
   color: #0d9488;
 }
 
-.passageiros__secao--secundario .formulario__titulo {
+.passageiros__secao--secundario .passageiros__titulo {
   color: #4b5563;
 }
 
-@media (max-width: 600px) {
-  .passageiros__grupo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card.reserva-pagina__card {
-    padding: 20px;
-  }
-}
-
-/* Mantém o espaçamento original dos cartões dentro do formulário dinâmico. */
 .passageiros__formulario {
   display: flex;
   flex-direction: column;
@@ -185,6 +161,222 @@
   align-items: end;
   gap: 16px;
 }
+
 .passageiros__quantidade > :first-child {
   min-width: 180px;
+}
+
+.passageiros__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.passageiros__entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.passageiros__entrada:disabled {
+  opacity: .65;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.pagamento-pagina__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.pagamento-pagina__entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.pagamento-pagina__entrada:disabled {
+  opacity: .65;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.passageiros__secao {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.passageiros__titulo {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.passageiros__grupo {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .passageiros__grupo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ajustes da interface no menor espaço disponível. */
+
+.pagamento-pagina__conteudo {
+  max-width: 100%;
+}
+
+.metodos-pagamento .grupo-radio,
+.pagamento-pagina__grupo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.passageiros__grupo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card.reserva-card {
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .pagamento-pagina__conteudo {
+    width: 100%;
+    max-width: 800px;
+    margin: 24px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .metodos-pagamento .grupo-radio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pagamento-pagina__grupo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .passageiros__grupo {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card.reserva-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+}
+
+.resumo-pacotes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.resumo-pacotes__cabecalho {
+  flex-wrap: wrap;
+}
+
+.resumo-pacotes__destaque {
+  font-weight: 600;
+  color: #0d9488;
+}
+
+.resumo-pacotes__descricao {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.resumo-pacotes__quantidade {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card.resumo-financeiro-reserva {
+  background: #16171d;
+  color: #f3f4f6;
+  border: 0;
+  min-width: 0;
+}
+
+.resumo-financeiro-reserva__titulo {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.resumo-financeiro-reserva__custos {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #2e303a;
+  padding-bottom: 20px;
+}
+
+.resumo-financeiro-reserva__linha, .resumo-financeiro-reserva__total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resumo-financeiro-reserva__total {
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #10b981;
+}
+
+.resumo-financeiro-reserva__continuar:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.passageiros__quantidade > :first-child {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .passageiros__quantidade > :first-child {
+    width: auto;
+    min-width: 180px;
+  }
+
+  .passageiros__grupo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

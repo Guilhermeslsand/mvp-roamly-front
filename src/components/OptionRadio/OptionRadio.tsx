@@ -17,6 +17,7 @@ export interface GrupoRadioProps {
   children: ReactNode;
 }
 
+/** Associa a opção nativa ao rótulo e mantém o grupo de seleção acessível. */
 export function OpcaoRadio({
   nome,
   valor,
@@ -44,6 +45,7 @@ export function OpcaoRadio({
   );
 }
 
+/** Agrupa opções relacionadas em um fieldset semântico com título próprio. */
 export function GrupoRadio({ titulo, children }: Readonly<GrupoRadioProps>) {
   return (
     <fieldset className="grupo-radio">

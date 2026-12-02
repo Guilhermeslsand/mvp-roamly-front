@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .card {
   display: flex;
   flex-direction: column;
@@ -7,32 +9,55 @@
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
 }
+
 .card--elevado {
   box-shadow: var(--sombra-md);
 }
+
 .card--selecionado {
   border-color: var(--cor-primaria-escura);
 }
+
 .card__cabecalho,
 .card__rodape {
   display: flex;
   gap: 12px;
   align-items: center;
 }
+
 .card__corpo {
   display: grid;
   gap: 12px;
-}
-
-/* Adaptação do cartão a telas pequenas. */
-@media (max-width: 480px) {
-  .card {
-    padding: 14px;
-  }
 }
 
 .card--sem-espacamento {
   padding: 0;
   gap: 0;
   overflow: hidden;
+}
+
+/* Ajustes da interface no menor espaço disponível. */
+
+.card {
+  padding: 14px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+  }
+}
+
+.card {
+  min-width: 0;
+}
+
+.card__cabecalho, .card__rodape {
+  flex-wrap: wrap;
 }

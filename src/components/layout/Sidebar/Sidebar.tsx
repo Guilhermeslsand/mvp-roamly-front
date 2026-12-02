@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import type { GrupoMenu } from '../../../types/navegacao.tipos';
 import { Logo } from '../Logo/Logo';
 import { GrupoNav } from '../GrupoNav/GrupoNav';
@@ -8,6 +9,7 @@ export interface SidebarProps {
   id?: string;
   aberto: boolean;
   aoNavegar: () => void;
+  aoFechar: () => void;
   grupos: readonly GrupoMenu[];
   caminhoAtual: string;
   imagemLogo?: string;
@@ -19,6 +21,7 @@ export function Sidebar({
   id = 'sidebar',
   aberto,
   aoNavegar,
+  aoFechar,
   grupos,
   caminhoAtual,
   imagemLogo,
@@ -28,6 +31,7 @@ export function Sidebar({
     <aside id={id} className={`sidebar${aberto ? ' sidebar--aberta' : ''}`}>
       <div className="sidebar__marca">
         <Logo imagem={imagemLogo} nome="ROAMLY" descricao="Travel Planner" />
+        <button type="button" className="sidebar__fechar" aria-label="Fechar menu" onClick={aoFechar}><X aria-hidden /></button>
       </div>
       <nav className="sidebar__navegacao" aria-label="Navegação principal">
         {grupos.map((grupo) => (

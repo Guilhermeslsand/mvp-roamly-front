@@ -7,6 +7,7 @@ export interface LogoProps {
   nome?: string;
   descricao?: string;
 }
+/** Apresenta a identidade da aplicação em versões completa ou compacta. */
 export function Logo({
   variante = 'completa',
   imagem,

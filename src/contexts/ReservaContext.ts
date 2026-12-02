@@ -1,6 +1,6 @@
 import type { FiltrosPesquisaVoos } from '../utils/filtrarVoos';
 import { createContext, useContext } from 'react';
-import type { DetalhesReserva } from '../services/contratos';
+import type { DetalhesReserva } from '../types/servicos';
 import type { Viagem, Passageiro, MetodoPagamento } from '../types/viagem';
 
 /** Ações de planejamento. O retorno indica se a operação foi concluída. */

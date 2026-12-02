@@ -11,6 +11,7 @@ export interface CarregamentoProps {
   centralizado?: boolean;
 }
 
+/** Comunica uma operação pendente sem exigir que cada página implemente seu próprio indicador. */
 export function Carregamento({
   tamanho = 'medio',
   mensagem = 'Carregando...',

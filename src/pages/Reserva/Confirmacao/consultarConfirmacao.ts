@@ -1,5 +1,5 @@
 import { servicos } from '../../../services';
-import type { DetalhesReserva } from '../../../services/contratos';
+import type { DetalhesReserva } from '../../../types/servicos';
 import { codigoReservaValido } from '../../../utils/codigoReserva';
 
 /** Consulta a compra recém-finalizada ou o planejamento atual, sem confirmar a reserva. */

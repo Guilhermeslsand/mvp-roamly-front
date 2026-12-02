@@ -1,15 +1,16 @@
 .autenticacao-layout {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   background: var(--cor-fundo);
 }
 .autenticacao-layout__apresentacao {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
-  padding: clamp(24px, 5vw, 72px);
+  gap: 16px;
+  padding: 20px;
   background: linear-gradient(145deg, #134e4a, #0f766e);
   color: white;
 }
@@ -74,4 +75,16 @@
 .autenticacao-layout__link a {
   color: var(--cor-primaria-escura);
   font-weight: 700;
+}
+
+.autenticacao-layout__apresentacao > div:not(.logo), .autenticacao-layout__apresentacao > small { display: none; }
+.autenticacao-layout__entrada { min-height: 44px; font-size: 1rem; }
+@media (min-width: 768px) {
+  .autenticacao-layout__apresentacao { padding: 32px; }
+  .autenticacao-layout__conteudo { padding: 36px; }
+}
+@media (min-width: 1024px) {
+  .autenticacao-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: auto; }
+  .autenticacao-layout__apresentacao { gap: 32px; padding: clamp(32px, 5vw, 72px); }
+  .autenticacao-layout__apresentacao > div:not(.logo), .autenticacao-layout__apresentacao > small { display: block; }
 }

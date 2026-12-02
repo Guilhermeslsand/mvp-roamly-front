@@ -1,0 +1,45 @@
+/* A tabela mantém suas colunas explícitas; a rolagem horizontal fica local. */
+
+.tabela-reservas {
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background: white;
+}
+
+.tabela-reservas__estrutura {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.tabela-reservas__titulo {
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.tabela-reservas__celula {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  overflow-wrap: anywhere;
+}
+
+.tabela-reservas__estrutura thead {
+  background: #f1f5f9;
+}
+
+.tabela-reservas__vazia {
+  padding: 24px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .tabela-reservas__celula {
+    padding: 16px;
+  }
+}

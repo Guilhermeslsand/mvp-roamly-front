@@ -1,6 +1,7 @@
 import { formatarMoeda } from '../../utils/formatacao';
 import './PriceRow.css';
 
+/** Apresenta um rótulo e seu valor monetário, evitando repetir a estrutura nas áreas de preço. */
 export function PriceRow({
   label,
   value,

@@ -1,0 +1,92 @@
+/* BLOCK: controle-financeiroiro-PAGE
+   Composição visual específica da página controle-financeiroiro. */
+
+.controle-financeiro-page {
+  display: grid;
+  gap: 24px;
+}
+
+.controle-financeiro-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.controle-financeiro-page__number {
+  font-size: 1.7rem;
+  color: var(--cor-primaria-escura);
+}
+
+.formulario-despesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.controle-orcamento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+/* Campos nativos: o formulário define seus próprios valores, validação e eventos. */
+.formulario-despesa__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .875rem;
+}
+.formulario-despesa__entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.formulario-despesa__entrada:disabled {
+  opacity: .65;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* Campos nativos: o formulário define seus próprios valores, validação e eventos. */
+.controle-orcamento__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .875rem;
+}
+.controle-orcamento__entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.controle-orcamento__entrada:disabled {
+  opacity: .65;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .controle-orcamento { grid-template-columns: minmax(0, 1fr) auto; }
+  .formulario-despesa { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+}

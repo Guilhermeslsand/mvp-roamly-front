@@ -2,7 +2,7 @@ import { CabecalhoPagina } from '../../../components/CabecalhoPagina/CabecalhoPa
 import { Button } from '../../../components/Button/Button';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import type { DetalhesReserva } from '../../../services/contratos';
+import type { DetalhesReserva } from '../../../types/servicos';
 import { Alert } from '../../../components/Alert/Alert';
 import { Carregamento } from '../../../components/Carregamento/Carregamento';
 import { codigoReservaValido } from '../../../utils/codigoReserva';
@@ -12,6 +12,7 @@ import { caminhos } from '../../../constantes/navegacao';
 import { Card, CardCorpo } from '../../../components/Card/Card';
 import '../Reserva.css';
 
+/** Consulta a confirmação e exibe somente a reserva efetivamente reconhecida pela API. */
 export function Confirmacao() {
   const navigate = useNavigate();
   const { state, key } = useLocation();
@@ -64,8 +65,8 @@ export function Confirmacao() {
   const reserva = consulta.reserva;
   if (!reserva)
     return (
-      <div className="container confirmacao-pagina">
-        <Card className="reserva-pagina__card confirmacao-pagina__card">
+      <div className="confirmacao-pagina">
+        <Card className="reserva-card confirmacao-pagina__card">
           <CabecalhoPagina
             titulo="Confirmação da reserva"
             descricao="A confirmação estará disponível após a conclusão da compra simulada."
@@ -90,8 +91,8 @@ export function Confirmacao() {
     );
 
   return (
-    <div className="container confirmacao-pagina">
-      <Card className="reserva-pagina__card confirmacao-pagina__card">
+    <div className="confirmacao-pagina">
+      <Card className="reserva-card confirmacao-pagina__card">
         <CabecalhoPagina
           titulo={`Sua viagem para ${reserva.destination.city} está confirmada!`}
           descricao="Compra simulada concluída. Consulte a reserva em Meu roteiro."

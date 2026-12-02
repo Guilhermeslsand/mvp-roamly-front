@@ -9,7 +9,7 @@ import { ReservaContext } from './ReservaContext';
 import type { EstadoReserva } from './ReservaContext';
 import { servicos } from '../services';
 import { codigoReservaValido } from '../utils/codigoReserva';
-import type { DetalhesReserva } from '../services/contratos';
+import type { DetalhesReserva } from '../types/servicos';
 
 /** Mantém um único rascunho durante o fluxo de planejamento e compra. */
 export function ReservaProvider({
@@ -128,24 +128,34 @@ export function ReservaProvider({
   const valor: EstadoReserva = {
     reserva,
     filtrosVoos,
+    // Mescla alterações parciais para preservar os demais filtros escolhidos.
     alterarFiltrosVoos: (dados: Partial<FiltrosPesquisaVoos>) =>
       setFiltrosVoos((anteriores) => ({ ...anteriores, ...dados })),
+    // Retorna ao conjunto de filtros inicial sem consultar novamente a API.
     limparFiltrosVoos: () => setFiltrosVoos(filtrosIniciais()),
     // Uma etapa aberta durante uma gravação espera os dados novos antes de montar seus formulários.
     carregando: carregando || (rotaSalvando !== null && rotaSalvando !== key),
     salvando: rotaSalvando !== null,
     erro,
     carregarReserva,
+    // Única operação permitida para substituir um rascunho já confirmado.
     iniciarReserva: () => executar(() => servico.iniciar(), undefined, true),
+    // O servidor reavalia ofertas, preços e disponibilidade após mudar o planejamento.
     atualizarViagem: (dados, aoConcluir) =>
       executar(() => servico.atualizarViagem(dados), aoConcluir),
+    // Persiste a oferta antes de refletir a seleção nas próximas etapas.
     selecionarVoo: (id) => executar(() => servico.selecionarVoo(id)),
+    // Mantém a diária e a cotação alinhadas com a hospedagem persistida.
     selecionarHotel: (id) => executar(() => servico.selecionarHotel(id)),
+    // A API decide o novo conjunto de extras e devolve o total atualizado.
     alternarPasseio: (id) => executar(() => servico.alternarPasseio(id)),
+    // Envia a coleção completa para validar a quantidade e os dados.
     salvarPassageiros: (passageiros, aoConcluir) =>
       executar(() => servico.salvarPassageiros(passageiros), aoConcluir),
+    // A condição de pagamento é calculada no servidor, nunca no navegador.
     selecionarPagamento: (metodo, parcelas) =>
       executar(() => servico.selecionarPagamento(metodo, parcelas)),
+    // Valida a confirmação e o código antes de liberar a navegação.
     confirmarReserva: (aceitou, valorEsperado, aoConcluir) =>
       executar(async () => {
         const dados = await servico.confirmar(aceitou, valorEsperado);

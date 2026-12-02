@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { servicos } from '../../services';
-import type { DetalhesReserva } from '../../services/contratos';
+import type { DetalhesReserva } from '../../types/servicos';
 import type { Destino } from '../../types/viagem';
 import type { DadosBusca } from '../../components/BarraBusca/BarraBusca';
 import { ESTILOS_DESTINO } from '../../constantes/destinos';
@@ -11,7 +11,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Hero } from '../../components/Hero/Hero';
 import { BarraBusca } from '../../components/BarraBusca/BarraBusca';
 import { caminhos } from '../../constantes/navegacao';
-import { obterUrlImagem, usarImagemAlternativa } from '../../utils/formatacao';
+import { usarImagemAlternativa } from '../../utils/imagem';
 import './Inicio.css';
 
 /** Página inicial: busca rápida e destinos populares. */
@@ -49,6 +49,7 @@ export function Inicio() {
       ativo.current = false;
     };
   }, [tentativa]);
+  /** Valida origem, destino e período; atualiza o rascunho antes de navegar para evitar pesquisas com dados antigos. */
   async function buscar(dados: DadosBusca) {
     if (!reserva || operando.current) return;
     if (!dados.origem.trim() || dados.volta <= dados.data) {
@@ -152,7 +153,7 @@ export function Inicio() {
               </span>
               <img
                 className="card__image"
-                src={obterUrlImagem(destino.image)}
+                src={destino.image}
                 onError={usarImagemAlternativa}
                 loading="lazy"
                 alt={`${destino.city}, ${destino.country}`}

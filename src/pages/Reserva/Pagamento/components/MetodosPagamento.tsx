@@ -4,6 +4,7 @@ import {
   OpcaoRadio,
 } from '../../../../components/OptionRadio/OptionRadio';
 
+/** Expõe apenas os métodos de pagamento disponíveis e comunica a seleção ao componente pai. */
 export function MetodosPagamento({ metodo, disponiveis, salvando, aoSelecionar }: Readonly<{ metodo: MetodoPagamento; disponiveis: MetodoPagamento[]; salvando: boolean; aoSelecionar: (metodo: MetodoPagamento) => void }>) {
 
   return (

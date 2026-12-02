@@ -1,13 +1,16 @@
 /* Visual do Sidebar legado, adaptado para o bloco BEM e o layout atual. */
+
 .sidebar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  z-index: 250;
   height: 100vh;
   height: 100dvh;
-  display: flex;
+  display: none;
   flex-direction: column;
   flex-shrink: 0;
-  width: var(--largura-sidebar);
+  width: min(85vw, var(--largura-sidebar));
   background-color: #070d1b;
   color: #94a3b8;
   border-right: 1px solid #1e293b;
@@ -17,6 +20,7 @@
   --cor-menu-ativo: #0f766e;
   --cor-menu-texto-ativo: #fff;
 }
+
 .sidebar__marca {
   height: 72px;
   padding: 0 12px;
@@ -25,6 +29,7 @@
   flex-shrink: 0;
   color: #fff;
 }
+
 .sidebar__navegacao {
   flex: 1;
   min-height: 0;
@@ -37,6 +42,7 @@
   flex-direction: column;
   gap: 24px;
 }
+
 .sidebar__rodape {
   padding: 12px;
   font-size: 11px;
@@ -44,19 +50,43 @@
   border-top: 1px solid #1e293b;
   flex-shrink: 0;
 }
-@media (max-width: 700px) {
+
+.sidebar--aberta {
+  display: flex;
+  box-shadow: var(--sombra-lg);
+}
+
+.sidebar__fechar {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
   .sidebar {
-    display: none;
-    position: fixed;
-    top: var(--altura-cabecalho);
-    left: 0;
-    bottom: 0;
-    height: auto;
-    width: min(85vw, var(--largura-sidebar));
-    z-index: 250;
-    box-shadow: var(--sombra-lg);
+    width: var(--largura-sidebar);
   }
-  .sidebar--aberta {
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
     display: flex;
+    position: sticky;
+    top: 0;
+    box-shadow: none;
+    width: var(--largura-sidebar);
+    z-index: 201;
+  }
+
+  .sidebar__fechar {
+    display: none;
   }
 }

@@ -19,26 +19,27 @@ import { Hospedagem } from './pages/Hospedagem/Hospedagem';
 import { Passeios } from './pages/Passeiosetours/Passeiosetours';
 import { ResumoReserva } from './pages/Reserva/ResumoReserva/ResumoReserva';
 import { Confirmacao } from './pages/Reserva/Confirmacao/Confirmacao';
-import { ControleFinanceiro } from './pages/ControleFinanceiro/ControleFinanceiro';
-import { MinhaConta } from './pages/MinhaConta/MinhaConta';
+import { ControleFinanceiro } from './pages/DadosPessoal/ControleFinanceiro/ControleFinanceiro';
+import { MinhaConta } from './pages/DadosPessoal/MinhaConta/MinhaConta';
 import { Passageiros } from './pages/Reserva/Passageiros/Passageiros';
 import { Pagamento } from './pages/Reserva/Pagamento/Pagamento';
 
-import { DetalhesRoteiro } from './pages/DetalhesRoteiro/DetalhesRoteiro';
+import { DetalhesRoteiro } from './pages/DadosPessoal/DetalhesRoteiro/DetalhesRoteiro';
 import { NaoEncontrado } from './pages/NaoEncontrado/NaoEncontrado';
-import { MeuRoteiro } from './pages/MeuRoteiro/MeuRoteiro';
-import { Login } from './pages/Login/Login';
-import { Cadastro } from './pages/Cadastro/Cadastro';
+import { MeuRoteiro } from './pages/DadosPessoal/MeuRoteiro/MeuRoteiro';
+import { Autenticacao } from './pages/Autenticacao/Autenticacao';
 import { AutenticacaoProvider } from './contexts/AutenticacaoProvider';
 import { useAutenticacao } from './contexts/AutenticacaoContext';
 import { ReservaProvider } from './contexts/ReservaProvider';
 import { codigoReservaValido } from './utils/codigoReserva';
 
+/** Restringe a navegação a usuários autenticados; mantém a verificação de autorização no backend. */
 function RotasProtegidas() {
   const { autenticado } = useAutenticacao();
   return autenticado ? <Outlet /> : <Navigate to={caminhos.login} replace />;
 }
 
+/** Redireciona usuários autenticados para evitar que retornem ao fluxo de login ou cadastro. */
 function RotasPublicas() {
   const { autenticado } = useAutenticacao();
   return autenticado ? <Navigate to={caminhos.inicio} replace /> : <Outlet />;
@@ -62,12 +63,20 @@ function RotasPlanejamento() {
   );
 }
 
+/** Define a relação entre URLs, layouts, páginas e providers em um único ponto. */
 function Rotas() {
   return (
     <Routes>
       <Route element={<RotasPublicas />}>
-        <Route path={caminhos.login} element={<Login />} />
-        <Route path={caminhos.cadastro} element={<Cadastro />} />
+        {/* As chaves reiniciam os campos e erros ao alternar entre os modos. */}
+        <Route
+          path={caminhos.login}
+          element={<Autenticacao key="login" modo="login" />}
+        />
+        <Route
+          path={caminhos.cadastro}
+          element={<Autenticacao key="cadastro" modo="cadastro" />}
+        />
       </Route>
       <Route element={<RotasProtegidas />}>
         <Route element={<LayoutPrincipal />}>
@@ -107,6 +116,7 @@ function Rotas() {
   );
 }
 
+/** Monta o roteador e o provider de sessão, garantindo que todas as rotas compartilhem a autenticação. */
 export function App() {
   return (
     <HashRouter>

@@ -4,13 +4,14 @@ import { Carregamento } from '../../components/Carregamento/Carregamento';
 import { Button } from '../../components/Button/Button';
 import { Navigate } from 'react-router-dom';
 import { caminhos } from '../../constantes/navegacao';
-import { obterUrlImagem, usarImagemAlternativa } from '../../utils/formatacao';
+import { usarImagemAlternativa } from '../../utils/imagem';
 // Hospedagem.tsx
 import { useNavigate } from 'react-router-dom';
 import './Hospedagem.css';
 
 const brl = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+/** Exibe as ofertas de hospedagem e solicita ao contexto a persistência da escolha. */
 export function Hospedagem() {
   const navigate = useNavigate();
   const {
@@ -79,7 +80,7 @@ export function Hospedagem() {
                 <div className="hospedagem__detalhes">
                   <img
                     className="hospedagem__imagem"
-                    src={obterUrlImagem(hotel.image)}
+                    src={hotel.image}
                     alt={`Foto de ${hotel.name}`}
                     loading="lazy"
                     onError={usarImagemAlternativa}

@@ -13,6 +13,7 @@ import { DadosPagamento } from './components/DadosPagamento';
 import { MetodosPagamento } from './components/MetodosPagamento';
 import '../Reserva.css';
 
+/** Apresenta as condições do servidor e coordena a confirmação da simulação. */
 export function Pagamento() {
   const navigate = useNavigate();
   const {
@@ -69,6 +70,7 @@ export function Pagamento() {
     condicao.method === reserva.payment &&
     condicao.installments === reserva.installments &&
     condicao.payable === reserva.payable;
+  /** Solicita uma nova cotação ao trocar a forma de pagamento, sem recalcular valores no navegador. */
   function alterarMetodo(metodo: MetodoPagamento) {
     const opcao =
       reserva?.paymentOptions.find(
@@ -81,7 +83,7 @@ export function Pagamento() {
   }
 
   return (
-    <div className="container pagamento-pagina" aria-busy={salvando}>
+    <div className="pagamento-pagina" aria-busy={salvando}>
       {erro && (
         <Alert variante="perigo">
           {erro}{' '}
@@ -98,7 +100,7 @@ export function Pagamento() {
           </Button>
         </Alert>
       )}
-      <Card className="reserva-pagina__card pagamento-pagina__card">
+      <Card className="reserva-card pagamento-pagina__card">
         <CabecalhoPagina
           titulo="Pagamento da reserva"
           descricao="Escolha o método de sua preferência para concluir a reserva."

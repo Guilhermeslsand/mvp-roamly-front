@@ -1,4 +1,4 @@
-import type { Servicos } from './contratos';
+import type { Servicos } from '../types/servicos';
 import { criarServicosHttp } from './http';
 
 /** Instância única dos serviços HTTP, usada pelas páginas e pelos layouts. */

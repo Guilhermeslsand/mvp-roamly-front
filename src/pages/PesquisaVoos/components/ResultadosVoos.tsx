@@ -9,6 +9,7 @@ interface ResultadosVoosProps {
 
 const brl = (valor: number) => `R$ ${valor.toLocaleString('pt-BR')}`;
 
+/** Renderiza a coleção filtrada e comunica a escolha do voo ao fluxo de planejamento. */
 export function ResultadosVoos({
   voos,
   selecionado,

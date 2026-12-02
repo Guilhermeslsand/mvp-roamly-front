@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .pesquisa-voos {
   width: 100%;
 }
@@ -141,10 +143,7 @@
 
 .pesquisa-voos__voo {
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1.2fr) minmax(
-      132px,
-      0.7fr
-    );
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1.2fr) minmax( 132px, 0.7fr );
   align-items: center;
   gap: 8px;
   min-height: 92px;
@@ -152,9 +151,7 @@
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 9px;
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .pesquisa-voos__voo--selecionado {
@@ -259,74 +256,156 @@
   text-align: center;
 }
 
-@media (max-width: 1200px) {
-  .pesquisa-voos__conteudo {
-    grid-template-columns: minmax(200px, 0.33fr) minmax(0, 1fr);
-    gap: 10px;
-  }
+/* Ajustes da interface no menor espaço disponível. */
 
+.pesquisa-voos__conteudo {
+  grid-template-columns: minmax(200px, 0.33fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.pesquisa-voos__voo {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 8px;
+}
+
+.pesquisa-voos__horario {
+  grid-column: 1;
+  grid-row: 2;
+  text-align: left;
+}
+
+.pesquisa-voos__preco {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.pesquisa-voos__trajeto {
+  white-space: normal;
+}
+
+.pesquisa-voos__painel {
+  padding: 16px;
+}
+
+.pesquisa-voos__conteudo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pesquisa-voos__filtros {
+  padding: 10px 12px;
+}
+
+.pesquisa-voos__grupo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+}
+
+.pesquisa-voos__grupo legend {
+  grid-column: 1 / -1;
+}
+
+.pesquisa-voos__voo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pesquisa-voos__horario,
+.pesquisa-voos__preco {
+  grid-column: 1;
+  grid-row: auto;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.pesquisa-voos__preco {
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
   .pesquisa-voos__voo {
+    display: grid;
+    align-items: center;
+    min-height: 92px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 5px 8px;
   }
 
   .pesquisa-voos__horario {
+    align-items: revert;
+    min-width: 0;
     grid-column: 1;
     grid-row: 2;
     text-align: left;
   }
 
   .pesquisa-voos__preco {
+    flex-wrap: revert;
+    justify-content: revert;
+    text-align: revert;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
     grid-column: 2;
     grid-row: 1 / span 2;
   }
-
-  .pesquisa-voos__trajeto {
-    white-space: normal;
-  }
 }
 
-@media (max-width: 1000px) {
-  .pesquisa-voos__painel {
-    padding: 16px;
+@media (min-width: 1024px) {
+  .pesquisa-voos__conteudo {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(200px, 0.33fr) minmax(0, 1fr);
+    gap: 10px;
   }
 
-  .pesquisa-voos__conteudo {
-    grid-template-columns: minmax(0, 1fr);
+  .pesquisa-voos__painel {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dbe3ec;
+    border-radius: 12px;
   }
 
   .pesquisa-voos__filtros {
-    padding: 10px 12px;
+    min-width: 0;
+    padding: 16px;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
   }
 
   .pesquisa-voos__grupo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 8px;
+    column-gap: revert;
+    display: revert;
+    grid-template-columns: revert;
+    min-width: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
   }
 
   .pesquisa-voos__grupo legend {
-    grid-column: 1 / -1;
+    grid-column: revert;
+    margin-bottom: 5px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
   }
 }
 
-@media (max-width: 520px) {
-  .pesquisa-voos__voo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pesquisa-voos__horario,
-  .pesquisa-voos__preco {
-    grid-column: 1;
-    grid-row: auto;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .pesquisa-voos__preco {
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
+.pesquisa-voos__conteudo, .pesquisa-voos__resultados {
+  min-width: 0;
 }

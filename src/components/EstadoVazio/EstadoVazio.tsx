@@ -9,6 +9,7 @@ export interface EstadoVazioProps {
   acao?: ReactNode;
 }
 
+/** Comunica que não há registros a apresentar, distinguindo ausência de dados de falha de carregamento. */
 export function EstadoVazio({
   titulo,
   descricao,

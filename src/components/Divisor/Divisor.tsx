@@ -5,6 +5,7 @@ export interface DivisorProps {
   decorativo?: boolean;
 }
 
+/** Separa grupos de conteúdo e permite identificar quando a divisão é apenas decorativa. */
 export function Divisor({ texto, decorativo = false }: Readonly<DivisorProps>) {
   return (
     <div

@@ -11,6 +11,7 @@ export interface ModalProps {
   rodape?: ReactNode;
 }
 
+/** Controla uma janela de diálogo nativa e seu ciclo de abertura/fechamento, isolando a interação. */
 export function Modal({
   aberto,
   titulo,

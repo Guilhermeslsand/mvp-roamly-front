@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { servicos } from '../../services';
-import type { DetalhesReserva } from '../../services/contratos';
+import type { DetalhesReserva } from '../../types/servicos';
 import type { Passageiro } from '../../types/viagem';
 import { Button } from '../Button/Button';
 import { Alert } from '../Alert/Alert';
-import { Campo } from '../Field';
 import { Carregamento } from '../Carregamento/Carregamento';
 import './PassageirosReserva.css';
 
@@ -49,11 +48,13 @@ export function PassageirosReserva({ codigo }: Readonly<{ codigo: string }>) {
     };
   }, [codigo, tentativa]);
 
+  /** Substitui somente o campo do passageiro selecionado por meio de estado imutável. */
   function alterar(campo: keyof Passageiro, valor: string) {
     setEdicao((atual) =>
       atual ? { ...atual, dados: { ...atual.dados, [campo]: valor } } : null
     );
   }
+  /** Impede o envio HTML padrão e persiste os dados do formulário antes de avançar ou atualizar a interface. */
   async function salvar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!edicao || gravando.current) return;
@@ -113,37 +114,41 @@ export function PassageirosReserva({ codigo }: Readonly<{ codigo: string }>) {
       {edicao ? (
         <form className="passageiros-reserva__formulario" onSubmit={salvar}>
           <h3>Passageiro {edicao.indice + 1}</h3>
-          <Campo
-            rotulo="Nome completo"
-            required
-            maxLength={200}
-            value={edicao.dados.name}
-            disabled={salvando}
-            onChange={(e) => alterar('name', e.target.value)}
-          />
-          <Campo
-            rotulo="Passaporte"
-            required
-            maxLength={200}
-            value={edicao.dados.passport}
-            disabled={salvando}
-            onChange={(e) => alterar('passport', e.target.value)}
-          />
-          <Campo
-            rotulo="Data de nascimento"
-            type="date"
-            required
-            value={edicao.dados.birth}
-            disabled={salvando}
-            onChange={(e) => alterar('birth', e.target.value)}
-          />
-          <Campo
-            rotulo="E-mail (opcional)"
-            type="email"
-            value={edicao.dados.email}
-            disabled={salvando}
-            onChange={(e) => alterar('email', e.target.value)}
-          />
+          <label className="passageiros-reserva__campo">
+            <span className="passageiros-reserva__rotulo">Nome completo</span>
+            <input className="passageiros-reserva__entrada"
+              required
+              maxLength={200}
+              value={edicao.dados.name}
+              disabled={salvando}
+              onChange={(e) => alterar('name', e.target.value)} />
+          </label>
+          <label className="passageiros-reserva__campo">
+            <span className="passageiros-reserva__rotulo">Passaporte</span>
+            <input className="passageiros-reserva__entrada"
+              required
+              maxLength={200}
+              value={edicao.dados.passport}
+              disabled={salvando}
+              onChange={(e) => alterar('passport', e.target.value)} />
+          </label>
+          <label className="passageiros-reserva__campo">
+            <span className="passageiros-reserva__rotulo">Data de nascimento</span>
+            <input className="passageiros-reserva__entrada"
+              type="date"
+              required
+              value={edicao.dados.birth}
+              disabled={salvando}
+              onChange={(e) => alterar('birth', e.target.value)} />
+          </label>
+          <label className="passageiros-reserva__campo">
+            <span className="passageiros-reserva__rotulo">E-mail (opcional)</span>
+            <input className="passageiros-reserva__entrada"
+              type="email"
+              value={edicao.dados.email}
+              disabled={salvando}
+              onChange={(e) => alterar('email', e.target.value)} />
+          </label>
           <div className="passageiros-reserva__acoes">
             <Button
               variante="contorno"

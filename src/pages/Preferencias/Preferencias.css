@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .preferencias {
   display: grid;
   gap: 24px;
@@ -16,8 +18,15 @@
   border-top: 1px solid var(--cor-borda);
 }
 
-@media (max-width: 768px) {
+/* Ajustes da interface no menor espaço disponível. */
+
+.preferencias__painel {
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
   .preferencias__painel {
-    padding: 24px;
+    gap: 32px;
+    padding: 40px;
   }
 }

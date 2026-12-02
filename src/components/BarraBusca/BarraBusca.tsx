@@ -23,6 +23,7 @@ export function BarraBusca({
   destinos,
   salvando = false,
 }: Readonly<BarraBuscaProps>) {
+  /** Evita a submissão padrão do navegador e encaminha os dados validados à operação responsável. */
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);

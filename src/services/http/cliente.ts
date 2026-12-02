@@ -1,20 +1,13 @@
-/** Cliente REST, com renovação single-flight para JWT rotativo. Tokens em memória. */
-export interface Tokens {
-  access_token: string;
-  refresh_token: string;
-}
+import { enviar, ler } from './transporte';
+export { urlApi } from './transporte';
+
+import type { Tokens } from '../../types/api/autenticacao';
+export type { Tokens } from '../../types/api/autenticacao';
+
 let tokens: Tokens | null = null;
 let renovacao: Promise<Tokens> | null = null;
 let geracao = 0;
-const endereco = 'https://api-a3-usab.duckdns.org'
-  .trim()
-  .replace(/\/+$/, '');
-// Aceita tanto o domínio quanto a URL completa com /api/v1.
-export const urlApi = endereco.endsWith('/api/v1')
-  ? endereco
-  : `${endereco}/api/v1`;
-
-//** Troca os tokens e invalida renovações iniciadas na sessão anterior. */
+/** Troca os tokens e invalida renovações iniciadas na sessão anterior. */
 export function definirSessao(novos: Tokens | null) {
   geracao++;
   tokens = novos;
@@ -29,52 +22,6 @@ export function temSessao() {
 function expirar() {
   definirSessao(null);
   window.dispatchEvent(new Event('roamly:sessao-expirada'));
-}
-
-/** Interpreta JSON da resposta e converte erros HTTP em mensagens para a interface. */
-async function ler<T>(res: Response): Promise<T> {
-  if (res.ok) return res.json() as Promise<T>;
-  const erro = await res.json().catch(() => ({}));
-  const detalhe = erro.detail;
-  if (Array.isArray(detalhe)) {
-    throw new Error(
-      detalhe
-        .map(
-          (e: { loc?: string[]; msg?: string }) =>
-            `${e.loc?.slice(1).join('.') || 'Dados'}: ${e.msg || 'inválidos'}`
-        )
-        .join('; ')
-    );
-  }
-  throw new Error(
-    typeof detalhe === 'string' ? detalhe : `Falha na API (${res.status}).`
-  );
-}
-
-/** Executa fetch com URL, método, cabeçalhos e corpo JSON quando necessário. */
-async function enviar(
-  caminho: string,
-  metodo: string,
-  corpo?: unknown,
-  token?: string
-) {
-  try {
-    return await fetch(`${urlApi}${caminho}`, {
-      method: metodo,
-      // Não envia nem recebe cookies de autenticação.
-      credentials: 'omit',
-      cache: 'no-store',
-      headers: {
-        ...(corpo !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      ...(corpo !== undefined ? { body: JSON.stringify(corpo) } : {}),
-    });
-  } catch {
-    throw new Error(
-      'Não foi possível conectar à API Roamly. Verifique o backend e o endereço configurado.'
-    );
-  }
 }
 
 /** Compartilha uma única renovação simultânea para respeitar o refresh token rotativo. */

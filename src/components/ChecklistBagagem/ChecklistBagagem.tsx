@@ -10,6 +10,7 @@ import { servicos } from '../../services';
 import type { ItemBagagem } from '../../types/viagem';
 import './ChecklistBagagem.css';
 
+/** Carrega o checklist da reserva indicada e mantém as alterações isoladas pelo código. */
 export function ChecklistBagagem({ codigo }: Readonly<{ codigo: string }>) {
   const [checklist, setChecklist] = useState<ItemBagagem[] | null>(null);
   const [label, setLabel] = useState('');
@@ -42,6 +43,7 @@ export function ChecklistBagagem({ codigo }: Readonly<{ codigo: string }>) {
     };
   }, [tentativa, codigo]);
 
+  /** Persiste a mudança de conclusão do item de bagagem antes de atualizar a coleção local. */
   async function alternar(id: string) {
     if (gravando.current) return;
     gravando.current = true;
@@ -59,6 +61,7 @@ export function ChecklistBagagem({ codigo }: Readonly<{ codigo: string }>) {
     }
   }
 
+  /** Valida o novo item e persiste a inclusão antes de limpar o campo. */
   async function adicionar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (gravando.current) return;

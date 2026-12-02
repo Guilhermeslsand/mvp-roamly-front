@@ -1,0 +1,45 @@
+/* A tabela mantém suas colunas explícitas; a rolagem horizontal fica local. */
+
+.tabela-programacao {
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background: white;
+}
+
+.tabela-programacao__estrutura {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.tabela-programacao__titulo {
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.tabela-programacao__celula {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  overflow-wrap: anywhere;
+}
+
+.tabela-programacao__estrutura thead {
+  background: #f1f5f9;
+}
+
+.tabela-programacao__vazia {
+  padding: 24px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .tabela-programacao__celula {
+    padding: 16px;
+  }
+}

@@ -14,6 +14,7 @@ interface FiltrosVoosProps {
   onLimpar: () => void;
 }
 
+/** Exibe os filtros de pesquisa e comunica alterações sem modificar diretamente os dados da API. */
 export function FiltrosVoos({
   precoMaximo,
   limitePreco,
@@ -25,6 +26,7 @@ export function FiltrosVoos({
   onCompanhiasSelecionadasChange,
   onLimpar,
 }: FiltrosVoosProps) {
+  /** Adiciona ou remove uma companhia dos filtros sem alterar o array original. */
   function alternarCompanhia(companhia: string) {
     onCompanhiasSelecionadasChange(
       companhiasSelecionadas.includes(companhia)

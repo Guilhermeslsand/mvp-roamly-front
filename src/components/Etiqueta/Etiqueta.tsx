@@ -8,6 +8,7 @@ export interface EtiquetaProps {
   icone?: ReactNode;
 }
 
+/** Apresenta um estado visual com variante semântica, sem assumir a regra de negócio. */
 export function Etiqueta({
   children,
   variante = 'neutra',

@@ -69,6 +69,7 @@ const TABLE_ROWS: {
   },
 ];
 
+/** Compara as ofertas aéreas com os mesmos dados do planejamento para evitar inconsistências na seleção. */
 export function CompararVoos() {
   const navigate = useNavigate();
   const {

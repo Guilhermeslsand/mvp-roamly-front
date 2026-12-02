@@ -1,64 +1,44 @@
-import type { DetalhesReserva } from '../../../../services/contratos';
+import type { DetalhesReserva } from '../../../../types/servicos';
 import { formatarMoeda } from '../../../../utils/formatacao';
 import { useNavigate } from 'react-router-dom';
 import { caminhos } from '../../../../constantes/navegacao';
 import '../../Reserva.css';
 
+/** Apresenta os valores calculados pelo servidor; os totais não são recalculados pelo componente. */
 export function ResumoFinanceiro({ reserva, salvando }: Readonly<{ reserva: DetalhesReserva; salvando: boolean }>) {
   const navigate = useNavigate();
 
   return (
     <div
-      className="card"
-      style={{
-        backgroundColor: '#16171d',
-        color: '#f3f4f6',
-        border: 'none',
-      }}
+      className="card resumo-financeiro-reserva"
     >
-      <h3 style={{ color: '#fff', marginBottom: '20px', fontSize: '18px' }}>
+      <h3 className="resumo-financeiro-reserva__titulo">
         Resumo Financeiro
       </h3>
 
       <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-          fontSize: '14px',
-          marginBottom: '24px',
-          borderBottom: '1px solid #2e303a',
-          paddingBottom: '20px',
-        }}
+        className="resumo-financeiro-reserva__custos"
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="resumo-financeiro-reserva__linha">
           <span>Passagens ({reserva.trip.passengers}x):</span>
           <span>{formatarMoeda(reserva.costs.flights)}</span>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="resumo-financeiro-reserva__linha">
           <span>Hospedagem ({reserva.nights}nts):</span>
           <span>{formatarMoeda(reserva.costs.hotel)}</span>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="resumo-financeiro-reserva__linha">
           <span>Passeios Adicionais:</span>
           <span>{formatarMoeda(reserva.costs.tours)}</span>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="resumo-financeiro-reserva__linha">
           <span>Taxas de Embarque:</span>
           <span>{formatarMoeda(reserva.costs.fees)}</span>
         </div>
       </div>
 
       <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '24px',
-          fontSize: '18px',
-          fontWeight: 'bold',
-          color: '#10b981',
-        }}
+        className="resumo-financeiro-reserva__total"
       >
         <span>TOTAL DA VIAGEM:</span>
         <span>{formatarMoeda(reserva.total)}</span>
@@ -66,7 +46,7 @@ export function ResumoFinanceiro({ reserva, salvando }: Readonly<{ reserva: Deta
 
       <button
         type="button"
-        className="btn-continuar-passageiros"
+        className="resumo-financeiro-reserva__continuar"
         disabled={salvando} onClick={() => navigate(caminhos.passageiros)}
       >
         Continuar para Passageiros

@@ -69,7 +69,9 @@ export function AutenticacaoProvider({
         autenticado,
         mensagem,
         entrando,
+        // O mesmo fluxo controla login e cadastro, evitando duplicar o estado de sessão.
         entrar: (email, senha) => iniciar({ email, senha }, false),
+        // Cadastro utiliza o mesmo mecanismo de proteção contra submissões duplicadas.
         cadastrar: (dados: DadosCadastro) => iniciar(dados, true),
         sair,
       }}

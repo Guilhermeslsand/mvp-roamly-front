@@ -10,6 +10,7 @@ import { FiltrosVoos } from './components/FiltrosVoos';
 import { ResultadosVoos } from './components/ResultadosVoos';
 import './PesquisaVoos.css';
 
+/** Combina os filtros compartilhados e as ofertas de voo, mantendo a seleção sincronizada com o rascunho. */
 export function PesquisaVoos() {
   const navigate = useNavigate();
   const {

@@ -2,7 +2,7 @@ import { useReserva } from '../../contexts/ReservaContext';
 import { Alert } from '../../components/Alert/Alert';
 import { Carregamento } from '../../components/Carregamento/Carregamento';
 import { Navigate } from 'react-router-dom';
-import type { DetalhesReserva } from '../../services/contratos';
+import type { DetalhesReserva } from '../../types/servicos';
 import type { AcoesReserva } from '../../contexts/ReservaContext';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';

@@ -1,8 +1,8 @@
 .cabecalho-pagina {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 .cabecalho-pagina__identificacao {
   display: flex;
@@ -25,3 +25,8 @@
   display: flex;
   gap: 12px;
 }
+
+.cabecalho-pagina__identificacao { min-width: 0; }
+.cabecalho-pagina__icone { flex-shrink: 0; }
+.cabecalho-pagina__acoes { flex-wrap: wrap; }
+@media (min-width: 768px) { .cabecalho-pagina { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; } }

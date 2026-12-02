@@ -10,6 +10,7 @@ export interface AlertProps {
   aoFechar?: () => void;
 }
 
+/** Apresenta feedback de uma operação e diferencia mensagens urgentes das informativas por semântica acessível. */
 export function Alert({
   variante = 'informacao',
   titulo,

@@ -1,0 +1,10 @@
+export type * from './destino';
+export type * from './voo';
+export type * from './hotel';
+export type * from './passeio';
+export type * from './passageiro';
+export type * from './planejamento';
+export type * from './financeiro';
+export type * from './bagagem';
+export type * from './perfil';
+export type * from './pagamento';

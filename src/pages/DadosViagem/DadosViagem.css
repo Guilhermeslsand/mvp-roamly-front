@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .dados-viagem {
   display: grid;
   gap: 24px;
@@ -14,8 +16,48 @@
   margin-top: 40px;
 }
 
-@media (max-width: 768px) {
+.dados-viagem__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.dados-viagem__entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.dados-viagem__entrada:disabled {
+  opacity: .65;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.dados-viagem__formulario {
+  display: grid;
+  gap: 24px;
+}
+
+/* Ajustes da interface no menor espaço disponível. */
+
+.dados-viagem__painel {
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
   .dados-viagem__painel {
-    padding: 24px;
+    gap: 32px;
+    padding: 40px;
   }
 }

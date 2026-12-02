@@ -7,6 +7,7 @@ export interface AvatarProps {
   imagem?: string;
   tamanho?: 'pequeno' | 'medio' | 'grande';
 }
+/** Representa o usuário com imagem ou alternativa textual, mantendo a identificação visível. */
 export function Avatar({
   nome = '',
   imagem,

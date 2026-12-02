@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .hospedagem {
   color: #172033;
 }
@@ -169,37 +171,94 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 1000px) {
+/* Ajustes da interface no menor espaço disponível. */
+
+.hospedagem__painel {
+  min-height: 0;
+}
+
+.hospedagem__cabecalho {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.hospedagem__grade {
+  grid-template-columns: 1fr;
+}
+
+.hospedagem__hotel {
+  min-height: 0;
+}
+
+.hospedagem__imagem {
+  height: clamp(180px, 25vh, 220px);
+}
+
+@media (min-width: 1024px) {
   .hospedagem__painel {
+    display: flex;
     min-height: 0;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid #e3e8ee;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 1px 3px #0f172a0a;
   }
 
   .hospedagem__cabecalho {
-    flex-wrap: wrap;
+    display: flex;
     align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
   }
 
   .hospedagem__grade {
-    grid-template-columns: 1fr;
+    display: grid;
+    flex: 1;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hospedagem__hotel {
-    min-height: 0;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 360px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px;
+    border: 1px solid #dfe5eb;
+    border-radius: 9px;
+    background: #fff;
   }
 
   .hospedagem__imagem {
-    height: clamp(180px, 25vh, 220px);
+    display: block;
+    width: 100%;
+    height: clamp(180px, 26vh, 240px);
+    object-fit: cover;
+    background: #f1f5f9;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hospedagem__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding-top: 9px;
+    border-top: 1px solid #edf0f3;
+    flex-wrap: wrap;
   }
 }
 
-@media (min-width: 1001px) and (max-width: 1200px) {
+@media (min-width: 768px) {
   .hospedagem__grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hospedagem__cabecalho {
-    flex-wrap: wrap;
-  }
-  .hospedagem__rodape {
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   }
 }

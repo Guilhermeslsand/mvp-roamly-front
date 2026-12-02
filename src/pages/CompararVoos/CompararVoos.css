@@ -1,3 +1,5 @@
+/* Mobile First: estilos base para celulares; ampliações em 768px e 1024px. */
+
 .comparar-voos {
   width: 100%;
   color: #1e293b;
@@ -209,14 +211,17 @@
   background: #dfe6ec;
   color: #334155;
 }
+
 .comparar-voos__escolher--selecionado {
   background: #0f766e;
   color: #fff;
 }
+
 .comparar-voos__escolher:disabled {
   cursor: wait;
   opacity: 0.7;
 }
+
 .comparar-voos__filtros {
   display: flex;
   align-items: center;
@@ -224,51 +229,118 @@
   gap: 12px;
   margin-bottom: 16px;
 }
+
 .comparar-voos__filtros span {
   margin-right: auto;
   color: #64748b;
 }
+
 .comparar-voos__escolher:focus-visible {
   outline: 3px solid #0f766e;
   outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
-  .comparar-voos__painel {
-    margin-top: 24px;
-  }
+/* Ajustes da interface no menor espaço disponível. */
+
+.comparar-voos__painel {
+  margin-top: 24px;
 }
 
-@media (max-width: 700px) {
-  .comparar-voos__topo {
-    height: auto;
-    margin-bottom: 16px;
+.comparar-voos__topo {
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.comparar-voos__painel {
+  margin-top: 0;
+  padding: 18px 16px;
+}
+
+.comparar-voos__cabecalho {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.comparar-voos__topo {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.comparar-voos__tabela thead th:first-child,
+.comparar-voos__tabela tbody th {
+  min-width: 120px;
+  width: 120px;
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  .comparar-voos__painel {
+    min-height: 0;
+    padding: 24px 27px 28px;
+    border: 1px solid #eef1f4;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    margin-top: 24px;
   }
 
-  .comparar-voos__painel {
-    margin-top: 0;
-    padding: 18px 16px;
+  .comparar-voos__topo {
+    margin-bottom: revert;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .comparar-voos__cabecalho {
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-wrap: revert;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
   }
-}
 
-@media (max-width: 1200px) {
-  .comparar-voos__topo {
-    height: auto;
-    flex-wrap: wrap;
-    gap: 12px;
+  .comparar-voos__tabela thead th:first-child {
+    padding: revert;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 160px;
+    width: 185px;
+    color: #475569;
+    font-weight: 700;
   }
-}
 
-@media (max-width: 700px) {
-  .comparar-voos__tabela thead th:first-child,
   .comparar-voos__tabela tbody th {
-    min-width: 120px;
-    width: 120px;
-    padding: 10px;
+    padding: revert;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 160px;
+    width: 185px;
+    font-weight: 700;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
   }
+}
+
+@media (min-width: 1024px) {
+  .comparar-voos__painel {
+    margin-top: 20px;
+    min-height: 0;
+    padding: 24px 27px 28px;
+    border: 1px solid #eef1f4;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.comparar-voos__navegacao {
+  flex-wrap: wrap;
 }

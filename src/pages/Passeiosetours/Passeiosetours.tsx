@@ -10,6 +10,7 @@ import './Passeiosetours.css';
 
 const brl = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+/** Apresenta os passeios disponíveis e reflete os itens selecionados pelo backend. */
 export function Passeios() {
   const navigate = useNavigate();
   const {
@@ -107,7 +108,7 @@ export function Passeios() {
                   <button
                     type="button"
                     aria-pressed={isAdded}
-                    className={isAdded ? 'passeios__adicionado' : ''}
+                    className={`passeios__botao${isAdded ? ' passeios__botao--adicionado' : ''}`}
                     disabled={salvando}
                     onClick={() => void alternarPasseio(tour.id)}
                   >

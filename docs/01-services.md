@@ -1,6 +1,6 @@
 # Services — camada de comunicação com a API
 
-A página não precisa construir URLs, enviar cabeçalhos JWT ou converter os nomes de campos. As páginas de gestão consultam o objeto `servicos`, importado de `src/services/index.ts`. Durante o planejamento, `ReservaProvider` concentra as chamadas de gravação e a leitura do rascunho; as etapas solicitam ações nomeadas ao contexto.
+A página não precisa construir URLs, enviar cabeçalhos JWT ou converter os nomes de campos. As páginas de gestão consultam o objeto `servicos`, importado de `src/servicess/index.ts`. Durante o planejamento, `ReservaProvider` concentra as chamadas de gravação e a leitura do rascunho; as etapas solicitam ações nomeadas ao contexto.
 
 ```text
 Página / componente → ReservaProvider (planejamento) → servicos → cliente HTTP (fetch) → FastAPI
